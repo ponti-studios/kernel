@@ -38,6 +38,7 @@ const MODULES = {
   }),
   editorial: () => import(join(SKILLS, "scene-schema", "schema.mjs")),
   universe: () => import(join(SKILLS, "studio-universe", "scripts/lib/compile.mjs")),
+  "universe-registry": () => import(join(SKILLS, "studio-universe", "scripts/lib/registry.mjs")),
 };
 
 export async function load(which) {

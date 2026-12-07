@@ -104,10 +104,11 @@ for (const scene of selectedRaw) {
       const raw = JSON.parse(readFileSync(scene.specPath, "utf8"));
       const spec = raw?.frameSpec ?? raw?.draft ?? raw;
       const prompt = compileSpec(spec, registry, root);
+      const { referenceImagesForSpec } = await load("universe-registry");
       prepared.push({
         ...scene,
         renderPrompt: prompt,
-        refPaths: spec.references ?? [],
+        refPaths: referenceImagesForSpec(spec, registry),
         aspect: values.aspect ?? "16:9",
         fromSpec: true,
       });

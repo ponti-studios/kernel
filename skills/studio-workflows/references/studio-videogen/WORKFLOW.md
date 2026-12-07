@@ -115,7 +115,7 @@ scripts/deliver.sh --video ~/Documents/studio/output/final.mp4 \
 | `id`               | yes      | output filenames (`<id>.mp3`, `<id>.mp4`) and concat order       |
 | `prompt`           | one of   | the clip prompt, used verbatim                                   |
 | `spec`             | one of   | path to a frame spec; the prompt is compiled from canon (studio-universe). Use this for character scenes |
-| `references`       | no       | image paths relative to the scenes file for a verbatim-prompt keyframe |
+| `references`       | no       | extra image paths; prompt scenes resolve them beside the scenes file, while spec scenes resolve them from the universe root. Cast references come from the registry automatically. |
 | `voiceover`        | no       | narration text; scenes without one are skipped by `voiceover.sh` |
 | `voice`            | no       | `peter` / `stewie`, or falls back to `DEFAULT_VOICE_ID`          |
 | `voice_id`         | no       | an explicit provider voice id; wins over `voice`                 |

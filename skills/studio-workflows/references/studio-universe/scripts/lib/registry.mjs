@@ -124,6 +124,18 @@ export function listTails(registry, id) {
 }
 
 /**
+ * Character references required by a frame, followed by scene-specific refs.
+ * Character refs travel with every generation containing that character.
+ */
+export function referenceImagesForSpec(spec, registry) {
+  const paths = [...(spec.references ?? [])];
+  for (const member of spec.cast ?? []) {
+    paths.push(...(character(registry, member.character).reference_images ?? []));
+  }
+  return [...new Set(paths)];
+}
+
+/**
  * Every file the registry points at, as { character, kind, id, relpath }.
  * Used by the tests and `registry-report.sh` to prove the canon data set is
  * complete without compiling anything.

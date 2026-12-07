@@ -50,7 +50,7 @@ Per the spec, mirroring the app's image stage:
 | endpoint   | `POST /api/v1/images` (raw JSON with base64 output)                                                                              |
 | model      | `--model`, else `OPENROUTER_IMAGE_MODEL` (default `qwen/qwen-image-2.1-turbo`)                                                   |
 | prompt     | `compileSpec(spec, registry, universeRoot)`                                                                                      |
-| references | each `spec.references` path, resolved against the universe root, as base64 data URLs with the MIME from the extension            |
+| references | the cast’s registry `reference_images` plus each `spec.references` path, resolved against the universe root, as base64 data URLs            |
 | aspect     | `spec.master.aspect_ratio` (override with `--aspect`)                                                                            |
 | resolution | `2K` by default (override with `--resolution`; qwen turbo supports 1K and 2K, **not 4K**)                                        |
 | format     | `webp` requested, but the returned bytes are trusted — a request for webp can come back `png`, and the file is named accordingly |

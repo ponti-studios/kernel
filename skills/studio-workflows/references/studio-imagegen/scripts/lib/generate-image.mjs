@@ -85,6 +85,7 @@ let provenance;
 
 if (values.spec) {
   const { compileSpec, loadRegistry } = await load("universe");
+  const { referenceImagesForSpec } = await import("../../../studio-universe/scripts/lib/registry.mjs");
   let spec;
   try {
     spec = await readSpec(values.spec);
@@ -114,7 +115,7 @@ if (values.spec) {
   // Reference images travel with the spec, resolved against the universe root —
   // a character with references must be generated with them attached.
   const missing = [];
-  references = (spec.references ?? [])
+  references = referenceImagesForSpec(spec, registry)
     .map((relPath) => {
       const abs = resolve(root, relPath);
       if (!existsSync(abs)) {
