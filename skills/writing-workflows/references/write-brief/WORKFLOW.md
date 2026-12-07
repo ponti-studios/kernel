@@ -14,4 +14,3 @@ Read [transcript.md](references/transcript.md) and [document-contract.md](refere
 Read the applicable canon file before acting:
 
 - [canon-brand-editing.md](references/canon-brand-editing.md)
-- [canon-maintenance-contract.md](references/canon-maintenance-contract.md)

@@ -16,7 +16,6 @@ Read the applicable canon file before acting:
 
 - [canon-brand-copy.md](canon-brand-copy.md)
 - [canon-style-contract.md](canon-style-contract.md)
-- [canon-voice-foundation.md](canon-voice-foundation.md)
 
 ## Definition of done
 

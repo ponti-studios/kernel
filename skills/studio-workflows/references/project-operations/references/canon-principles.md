@@ -1,13 +1,13 @@
 ---
-title: Operating Principles | Ponti Studios
-id: ponti.principles
+title: Operating Principles
+id: studio.principles
 knowledge_type: standard
-domain: ponti-studios/vision
+domain: studio/vision
 scope: making-decisions-by-principles
 status: active
 updated: 2026-08-25
-slug: operating-principles-ponti-studios
-description: The five principles that govern how Ponti Studios designs, builds, and operates.
+slug: operating-principles
+description: The five principles that govern how the studio designs, builds, and operates.
 applies_to: []
 ---
 

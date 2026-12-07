@@ -1,11 +1,11 @@
 ---
-title: Film Production Design | Ponti Studios
+title: Film Production Design
 knowledge_type: process
-domain: ponti-studios/film
+domain: studio/film
 scope: doing-production-design
 status: active
 updated: 2026-08-25
-slug: film-production-design-ponti-studios
+slug: film-production-design
 description: World-building — environments, plannametric composition, wardrobe, and props.
 applies_to: []
 ---
@@ -14,7 +14,7 @@ applies_to: []
 
 _The environment is the character's psychology made physical._
 
-This document covers the world-building craft of Ponti Studios film work: how environments define character, when to use plannametric composition, and the rules for wardrobe and props. It assumes the philosophy established in [[film-philosophy]].
+This document covers the world-building craft of studio film work: how environments define character, when to use plannametric composition, and the rules for wardrobe and props. It assumes the philosophy established in [[film-philosophy]].
 
 For on-set capture, see [[film-capture]]. For post-production, see [[film-editing]] and [[film-sound]].
 

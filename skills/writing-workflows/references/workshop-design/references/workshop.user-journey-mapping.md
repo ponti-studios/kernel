@@ -14,7 +14,7 @@ tags:
   - "unknown"
 title: workshop.user-journey-mapping
 knowledge_type: playbook
-domain: ponti-studios/workshops
+domain: studio/workshops
 scope: running-product-workshops
 updated: 2026-08-25
 applies_to:
@@ -31,13 +31,13 @@ User journey mapping is a process of laying out the steps customers take to achi
 ## **Steps**
 
 - &nbsp;
-  - _Identify the primary persona_ - guests and shows
-    - How would we describe the product's ideal guest?
-    - How would we describe the product's ideal show?
+  - _Identify the primary persona_ - who the product serves
+    - How would we describe the product's ideal customer?
+    - How would we describe the product's ideal use?
 
 ## The Map
 
-- **Awareness** - How can users learn that Collab exists?
+- **Awareness** - How can users learn that the product exists?
 - **Research** -
   - What do users want to hear when they arrive on the product's landing page?
 - **Selection** - how do users choose to use our product?

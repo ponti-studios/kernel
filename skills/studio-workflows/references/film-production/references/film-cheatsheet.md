@@ -1,11 +1,11 @@
 ---
-title: Film Craft Cheatsheet | Ponti Studios
+title: Film Craft Cheatsheet
 knowledge_type: reference
-domain: ponti-studios/film
+domain: studio/film
 scope: checking-camera-or-audio-settings
 status: active
 updated: 2026-08-25
-slug: film-craft-cheatsheet-ponti-studios
+slug: film-craft-cheatsheet
 description: Quick reference cards for composing frames, approaching scenes, and editing.
 applies_to: []
 ---

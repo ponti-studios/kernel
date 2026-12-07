@@ -13,4 +13,3 @@ Read [full-playbook.md](references/full-playbook.md). Keep the Hook / Point / Wr
 
 Read the applicable canon file before acting:
 
-- [canon-voice-foundation.md](../essay/canon-voice-foundation.md)

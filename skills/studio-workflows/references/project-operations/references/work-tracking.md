@@ -1,6 +1,6 @@
 # Project work tracking
 
-This convention applies to projects that use the Ponti Studios vault layout.
+This convention applies to projects that use the studio vault layout.
 Inspect the project's actual index and current files first. Use
 [the convention](convention.md) and [frontmatter contract](project-frontmatter-contract.md)
 for lifecycle decisions. A code repository with another tracker keeps its own

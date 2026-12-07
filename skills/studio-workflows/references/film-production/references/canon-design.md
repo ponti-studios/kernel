@@ -1,16 +1,15 @@
 ---
 title: Design
-id: ponti.design
+id: studio.design
 knowledge_type: standard
-domain: ponti-studios/brand
+domain: studio/brand
 scope: making-design-decisions
 status: active
 updated: 2026-08-25
-slug: ponti-studios-design-playbook
+slug: design-playbook
 description: Operational standards for designing products, interfaces, environments, and visual systems.
-project: ponti-studios
 owner: maintainer
-tags: [ponti-studios, playbook, design]
+tags: [playbook, design]
 applies_to: []
 ---
 

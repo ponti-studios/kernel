@@ -1,30 +1,30 @@
 ---
 title: Project Documentation Convention
 knowledge_type: standard
-domain: ponti-studios/projects
+domain: studio/projects
 scope: organizing-project-documentation
 status: active
 updated: 2026-08-25
 applies_to:
-  - "ponti-studios/projects/**"
+  - "studio/projects/**"
 ---
 
 ***
 
 title: Project Documentation Convention
 knowledge_type: standard
-domain: ponti-studios/projects
+domain: studio/projects
 scope: organizing-project-documentation
 status: active
 updated: 2026-08-25
 applies_to:
 
-- "ponti-studios/projects/**"
+- "studio/projects/**"
 
 # Project Documentation Convention
 
 This is the full convention this skill enforces. It exists because
-an earlier attempt at organizing `ponti-studios/projects/` docs went
+an earlier attempt at organizing `studio/projects/` docs went
 through several rounds of churn: status duplicated as prose across 4-5
 files per project, decision docs rewritten in place (destroying the record
 of what was believed before), a hand-maintained tracker table that went
@@ -42,7 +42,7 @@ other file is not kept in sync by anything and will drift; this happened
 repeatedly before this convention existed.
 
 Fixed vocabulary — don't invent new values without updating this file and
-`ponti-studios-projects.base`'s views:
+`studio-projects.base`'s views:
 
 - `idea` — not yet a real product concept, just a wish or observation
 - `brainstorm` — actively being defined, no decisions locked yet
@@ -53,7 +53,7 @@ Fixed vocabulary — don't invent new values without updating this file and
 
 ## The tracker is a query, not a table
 
-`ponti-studios-projects.base` (vault root, matching where this vault's
+`studio-projects.base` (vault root, matching where this vault's
 other `.base` files already live) queries every file with `type: index`
 and renders status automatically. This can't go stale the way a
 hand-written markdown table did — there's nothing to forget to update.

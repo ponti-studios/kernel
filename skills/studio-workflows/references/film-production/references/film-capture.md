@@ -1,11 +1,11 @@
 ---
-title: Film Capture | Ponti Studios
+title: Film Capture
 knowledge_type: process
-domain: ponti-studios/film
+domain: studio/film
 scope: capturing-film-footage
 status: active
 updated: 2026-08-25
-slug: film-capture-ponti-studios
+slug: film-capture
 description: On-set craft — composition, color, camera work, and movement.
 applies_to: []
 ---

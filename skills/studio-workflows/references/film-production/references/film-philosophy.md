@@ -1,12 +1,12 @@
 ---
-title: Film Philosophy | Ponti Studios
+title: Film Philosophy
 knowledge_type: reference
-domain: ponti-studios/film
+domain: studio/film
 scope: understanding-film-philosophy
 status: active
 updated: 2026-08-25
-slug: film-philosophy-ponti-studios
-description: The visual philosophy, directorial modes, and canonical references that guide every Ponti Studios film project.
+slug: film-philosophy
+description: The visual philosophy, directorial modes, and canonical references that guide every studio film project.
 applies_to: []
 ---
 
@@ -14,7 +14,7 @@ applies_to: []
 
 _Why we see the way we do._
 
-This document is the philosophical foundation of Ponti Studios' film work. It states the principles that govern every frame we build, every cut we make, and every sound we choose. It does not tell you how to operate a camera or edit a timeline — it tells you why you should.
+This document is the philosophical foundation of the studio's film work. It states the principles that govern every frame we build, every cut we make, and every sound we choose. It does not tell you how to operate a camera or edit a timeline — it tells you why you should.
 
 For on-set craft (composition, color, camera), see [[film-capture]]. For post-production, see [[film-editing]] and [[film-sound]]. For world-building, see [[film-production-design]].
 
@@ -137,7 +137,6 @@ These are not rules. They are voices in our vocabulary. Every project chooses it
 ## References
 
 - [[manifesto]] — Studio philosophy and principles
-- [[brand-voice]] — Verbal craft: how we speak
 - [[film-capture]] — Composition, color, camera craft
 - [[film-editing]] — Subjective cutting, rhythm, punctuation
 - [[film-sound]] — Diegetic sound, silence, music

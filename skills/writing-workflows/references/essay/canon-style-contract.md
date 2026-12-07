@@ -1,13 +1,13 @@
 ---
 title: Style Contract
-id: ponti.style-contract
+id: studio.style-contract
 knowledge_type: contract
-domain: ponti-studios/brand
+domain: studio/brand
 scope: writing-or-editing-creative-output
 status: active
 updated: 2026-08-25
 applies_to:
-  - "ponti-studios/**"
+  - "studio/**"
   - "notes/**"
 ---
 

@@ -13,4 +13,3 @@ Read [original-prompt.md](references/original-prompt.md) before creating task fi
 
 Read the applicable canon file before acting:
 
-- [canon-maintenance-contract.md](../write-brief/references/canon-maintenance-contract.md)

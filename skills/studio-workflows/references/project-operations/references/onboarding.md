@@ -1,14 +1,13 @@
 ---
 title: Onboarding
 knowledge_type: process
-domain: ponti-studios/projects
+domain: studio/projects
 scope: onboarding-new-team-members
 status: active
 updated: 2026-08-25
 slug: onboarding
-project: ponti-studios
 owner: maintainer
-tags: [ponti-studios, playbook, onboarding]
+tags: [playbook, onboarding]
 applies_to: []
 ---
 
@@ -16,7 +15,7 @@ applies_to: []
 
 **A user's first-day experience is the product's first proof that its promise is real.**
 
-Use [[design]] to make the first useful action legible and [[voice]] to explain it without teaching jargon.
+Use [[design]] to make the first useful action legible and plain language to explain it without teaching jargon.
 
 ## Outcome standard
 

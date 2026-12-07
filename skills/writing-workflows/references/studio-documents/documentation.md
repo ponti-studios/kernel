@@ -1,16 +1,16 @@
 ---
-title: Ponti Studios Documentation System
+title: Studio Documentation System
 knowledge_type: standard
-domain: ponti-studios/projects
+domain: studio/projects
 scope: writing-documentation
 status: active
 updated: 2026-08-25
-slug: ponti-studios-documentation-system
+slug: documentation-system
 owner: maintainer
 applies_to: []
 ---
 
-# Ponti Studios Documentation System
+# Studio Documentation System
 
 > **Boundary with essay:** this reference owns WHAT documentation must exist and where (structure, naming, one-home-per-fact). writing-workflows owns HOW to write a document once you know it is needed (choosing shapes, filling content). Structure questions come here; writing-craft questions go there.
 

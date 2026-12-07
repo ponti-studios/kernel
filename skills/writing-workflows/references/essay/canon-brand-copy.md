@@ -1,12 +1,12 @@
 ---
-title: Brand Copy | Ponti Studios
-id: ponti.brand.copy
+title: Brand Copy
+id: studio.brand.copy
 knowledge_type: standard
-domain: ponti-studios/brand
+domain: studio/brand
 scope: writing-on-brand-copy
 status: active
 updated: 2026-08-25
-slug: brand-copy-ponti-studios
+slug: brand-copy
 description: The mechanics — naming, headlines, body copy, CTAs, and context-specific writing standards.
 applies_to: []
 ---
@@ -15,9 +15,9 @@ applies_to: []
 
 _The mechanics._
 
-This document covers the practical standards for Ponti Studios copy: how we name things, structure headlines, write body copy, design calls to action, and adapt for different contexts.
+This document covers the practical standards for studio copy: how we name things, structure headlines, write body copy, design calls to action, and adapt for different contexts.
 
-For the philosophy and voice that underpin these rules, see [[brand-voice]]. For the editing hierarchy and quality gate, see [[brand-editing]].
+For the philosophy and voice that underpin these rules, see the project's brand voice. For the editing hierarchy and quality gate, see [[brand-editing]].
 
 ---
 
@@ -27,7 +27,7 @@ For the philosophy and voice that underpin these rules, see [[brand-voice]]. For
 
 - A name is a container. It should hold the concept without leaking.
 - One word is better than two. Two is better than three. If the name needs a hyphen or a compound, keep looking.
-- Names are not descriptors. "Hominem" is better than "PersonalAI." A name is a flag planted in the mind; a descriptor is coordinates on a map.
+- Names are not descriptors. "Linear" is better than "IssueTracker." A name is a flag planted in the mind; a descriptor is coordinates on a map.
 - Before naming, ask: does this improve clarity, desirability, memorability, or strategic coherence? If not, the name has not earned its place.
 
 ### Headlines
@@ -60,7 +60,7 @@ A product description follows a pattern:
 3. **How it works** — three sentences max. The mechanism, not the architecture.
 4. **What it costs** — clear. If it is free, say "Free." If it has a price, state it. If it is not yet available, say "In development."
 
-(Ponti Studios does not have pricing pages that require a sales call to reveal the number.)
+(The studio does not have pricing pages that require a sales call to reveal the number.)
 
 ---
 
@@ -96,5 +96,4 @@ A product description follows a pattern:
 
 ## References
 
-- [[brand-voice]] — Verbal philosophy and tonal identity
 - [[brand-editing]] — Editing hierarchy, checklist, and cut list

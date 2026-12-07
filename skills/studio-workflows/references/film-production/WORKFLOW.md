@@ -5,7 +5,7 @@
 ## Definition of done
 
 - relevant craft reference (capture, sound, design, edit, philosophy) is applied
-- decisions are consistent with Ponti Studios film philosophy
+- decisions are consistent with studio film philosophy
 
 Load the relevant craft reference only: capture, sound, production design, editing, philosophy, or the quick settings card.
 

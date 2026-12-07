@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Scans ponti-studios/projects/*/changes/ for in-progress change folders and
+Scans studio/projects/*/changes/ for in-progress change folders and
 reports their task completion, or archives a single finished change.
 
 Usage:
@@ -29,10 +29,10 @@ DEPENDS_MARK = "(depends on"
 
 
 def find_vault_root(start: Path) -> Path:
-    """Walk upward looking for ponti-studios/ as a landmark."""
+    """Walk upward looking for studio/ as a landmark."""
     current = start.resolve()
     for candidate in [current, *current.parents]:
-        if (candidate / "ponti-studios").is_dir():
+        if (candidate / "studio").is_dir():
             return candidate
     return start.resolve()
 
@@ -87,7 +87,7 @@ def scan_project_changes(project_dir: Path):
 
 
 def report(vault_root: Path, project_filter: str | None):
-    projects_dir = vault_root / "ponti-studios" / "projects"
+    projects_dir = vault_root / "studio" / "projects"
     if not projects_dir.is_dir():
         print(f"No projects directory found at {projects_dir}", file=sys.stderr)
         return 1
@@ -124,7 +124,7 @@ def report(vault_root: Path, project_filter: str | None):
 
 
 def archive(vault_root: Path, project: str, slug: str):
-    project_dir = vault_root / "ponti-studios" / "projects" / project
+    project_dir = vault_root / "studio" / "projects" / project
     change_dir = project_dir / "changes" / slug
     if not change_dir.is_dir():
         print(f"No such change folder: {change_dir}", file=sys.stderr)

@@ -1,7 +1,7 @@
 ---
 title: Project Document
 knowledge_type: template
-domain: ponti-studios/projects
+domain: studio/projects
 scope: authoring-project-documents
 status: active
 updated: 2026-08-26
