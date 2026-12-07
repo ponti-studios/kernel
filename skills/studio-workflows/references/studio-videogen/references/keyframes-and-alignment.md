@@ -1,57 +1,21 @@
-# Keyframe hosting and shot alignment
+# Keyframes and shot alignment
 
 Depth for stages 3-6 of the order: getting a still in front of the video model, and making the
 narration sit on the right pictures.
 
-## Hosting a keyframe without a public bucket
+## Sending a keyframe
 
-`frame_images` and `input_references` take URLs the provider downloads. A presigned GET solves it:
-the object stays private and the URL expires.
+The still goes inline in the clip request, so there is no bucket, upload or signed URL:
 
 ```js
-// upload, then hand back a time-limited URL
-await putObject({ key, body, contentType: "image/png" }); // S3 PutObject, SigV4
-const url = await presignGet({ key, expiresSeconds: 3600 }); // GET with X-Amz-Signature
-
-// and into the clip request
-submit({ model, prompt, duration, frame_images: [{ type: "first_frame", url }] });
+const url = `data:image/png;base64,${readFileSync("shot-1.png").toString("base64")}`;
+submit({
+  model,
+  prompt,
+  duration,
+  frame_images: [{ type: "image_url", image_url: { url }, frame_type: "first_frame" }],
+});
 ```
-
-SigV4 is ~80 lines of `node:crypto` HMAC plus a canonical request; it does not need an SDK, and a
-skill that requires `npm install` before it can render is not a skill. Fields that must be exactly
-right: canonical URI encoded per RFC 3986 (encode `!'()*` too, and encode each path segment without
-encoding the `/` separators), query parameters sorted, signed headers lowercased and `host` first,
-and the credential scope `<date>/<region>/s3/aws4_request`.
-
-### Prove the signer before trusting it
-
-A signature mismatch is indistinguishable from a bad key, so verify the algorithm independently:
-sign the _same_ request with the AWS CLI and compare. The CLI has no clock override, so take its
-timestamp out of the presigned URL and re-sign with it.
-
-```bash
-AWS_ACCESS_KEY_ID=AKIDEXAMPLE AWS_SECRET_ACCESS_KEY=<known-secret> AWS_DEFAULT_REGION=auto \
-  aws s3 presign s3://bucket/key.png --endpoint-url https://acct.r2.cloudflarestorage.com --expires-in 3600
-# parse X-Amz-Date and X-Amz-Signature, then call your presignGet with now=new Date(that date)
-```
-
-Matching signatures prove the canonical request, key derivation and encoding. If they differ, the
-usual culprits are double-encoding the path, unsorted query parameters, or a region that differs
-between signer and URL. Keep the matched value as a test vector — it pins the implementation and
-catches a regression without network access.
-
-### Credential shapes that don't work for S3
-
-| Value                                 | Usable for S3?               |
-| ------------------------------------- | ---------------------------- |
-| Access Key ID, 32 chars               | yes, as the access key       |
-| Secret Access Key, 64 chars           | yes                          |
-| API token ID, ~34 chars starting `ID` | no — it identifies the token |
-| Cloudflare REST API token, 53 chars   | no — different API entirely  |
-
-R2 reports a length mismatch (`Credential access key has length 34, should be 32`) on the _first_
-request, so check the shape of the credentials before debugging the endpoint, the bucket or the
-clock. The bucket name is a separate, often-forgotten input.
 
 ## Shot timing from the audio
 

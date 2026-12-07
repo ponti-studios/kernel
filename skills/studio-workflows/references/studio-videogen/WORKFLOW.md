@@ -66,7 +66,7 @@ scripts/animatic.sh --scenes scenes.timed.json --keyframes keyframes/ \
                     --voiceover ~/Documents/studio/output/voiceover --out animatic.mp4
 
 # 5. clips — dry run first, always. Pass --keyframes for image-to-video:
-#    each still is published to R2 and anchors its shot's first frame.
+#    each still is sent inline with the request and anchors its shot's first frame.
 scripts/clips.sh --scenes scenes.timed.json --keyframes keyframes/      # estimate only
 scripts/clips.sh --scenes scenes.timed.json --keyframes keyframes/ --animatic animatic.mp4 --animatic-approved --yes
 scripts/clips.sh --scenes scenes.json --only scene-2 --text-to-video --yes # iterate one scene

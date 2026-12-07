@@ -43,7 +43,7 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Blockers: any non-dry-run image/speech/video spends real money (~$0.018/image 2K, ~$0.084/s video); weights are GBs; quality assertions are dimensional/file-based only.
 
 ### studio-workflows: studio-videogen procedure [H+$]
-- Test: `ffprobe` duration math (`ceil((measured+0.5)*2)/2`); `ffmpeg -af apad` pad + concat; `silencedetect=noise=-35dB:d=0.25` alignment check; `curl openrouter.ai/api/v1/videos/models` schema (`supported_durations`, `supported_frame_images`, `pricing_skus`); SigV4 presign vs `aws s3 presign` differential; frame-0/last-frame RMSE anchoring; final delivery contains only `audio.mp3` and `video.mp4` with non-silent audio.
+- Test: `ffprobe` duration math (`ceil((measured+0.5)*2)/2`); `ffmpeg -af apad` pad + concat; `silencedetect=noise=-35dB:d=0.25` alignment check; `curl openrouter.ai/api/v1/videos/models` schema (`supported_durations`, `supported_frame_images`, `pricing_skus`); keyframe sent as a `data:` URL; frame-0/last-frame RMSE anchoring; final delivery contains only `audio.mp3` and `video.mp4` with non-silent audio.
 - Prereqs: `ffmpeg/ffprobe`, `OPENROUTER_API_KEY`, R2 creds, `aws` CLI.
 - Pass: numeric duration; models JSON has listed fields; signatures match; cost printed before submit.
 - Blockers: no key → provider check untestable; full e2e ~$3–9; `frame_images` needs public HTTPS URL.

@@ -92,7 +92,7 @@ test('approved image-to-video submits a keyframe and records a selectable take',
         throw new Error('unexpected request '+url);
       };`);
     const out = join(dir,'clips');
-    const env = {NODE_OPTIONS:`--import=${preload}`, OPENROUTER_API_KEY:'test', R2_S3_API_ENDPOINT:'https://r2.example', R2_ACCESS_KEY_ID:'a'.repeat(32), R2_SECRET_ACCESS_KEY:'b'.repeat(64), R2_BUCKET:'test', STUDIO_USAGE_DIR:join(dir,'usage'), STUDIO_JOBS_DIR:join(dir,'jobs'), STUDIO_VIDEO_RUNS:join(dir,'runs.jsonl'), REQUEST_CAPTURE:join(dir,'request.json'), VIDEO_FIXTURE:fixture};
+    const env = {NODE_OPTIONS:`--import=${preload}`, OPENROUTER_API_KEY:'test', STUDIO_USAGE_DIR:join(dir,'usage'), STUDIO_JOBS_DIR:join(dir,'jobs'), STUDIO_VIDEO_RUNS:join(dir,'runs.jsonl'), REQUEST_CAPTURE:join(dir,'request.json'), VIDEO_FIXTURE:fixture};
     const mismatch = run(join(scripts,'clips.sh'), ['--scenes',scenes,'--model','test/model','--keyframes',keyframes,'--animatic',animatic,'--animatic-approved','--vertical','--out',out,'--yes'], env);
     assert.equal(mismatch.status,2); assert.match(mismatch.stderr,/readable 9:16 video/);
     const r = run(join(scripts,'clips.sh'), ['--scenes',scenes,'--model','test/model','--keyframes',keyframes,'--animatic',animatic,'--animatic-approved','--out',out,'--yes'], env);
@@ -100,6 +100,9 @@ test('approved image-to-video submits a keyframe and records a selectable take',
     const request = JSON.parse(readFileSync(join(dir,'request.json'),'utf8'));
     assert.equal(request.frame_images[0].frame_type,'first_frame');
     assert.equal(request.generate_audio,false);
+    const [head, body] = request.frame_images[0].image_url.url.split(',');
+    assert.equal(head,'data:image/png;base64');
+    assert.deepEqual(Buffer.from(body,'base64'), readFileSync(join(keyframes,'one.png')));
     const selection = JSON.parse(readFileSync(join(out,'selection.json'),'utf8'));
     assert.match(selection.one.path,/^takes\/.+\.mp4$/); assert.equal(selection.one.test_capped,false);
     assert.equal(readdirSync(join(out,'takes')).length,1);

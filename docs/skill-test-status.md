@@ -41,13 +41,12 @@ Updated: 2026-11-15. Tested-good commits already on `main` through `118d5eb6`.
     - [x] `ffmpeg` pad and concat place narration and silent scenes in their own shot windows
     - [x] `silencedetect=noise=-35dB:d=0.25` confirms line/silence alignment
     - [x] Live provider schema exposes `supported_durations`, `supported_frame_images`, and `pricing_skus` on all 32 listed models
-    - [x] SigV4 presign signature matches `aws s3 presign` for the same fixture request
     - [x] Frame-0/last-frame RMSE logic distinguishes the approved keyframe from later motion on a synthetic clip
     - [x] Dry run displayed a per-shot quote before submission; provider reported $0.42 for the 5-second render
     - [x] Generate and assemble one real 5-second video; verify MP4 streams, duration, and `truncated: no` (artifacts in `qa-output/studio-workflows/ai-video-production/`)
     - [x] Add per-scene voiceover, verify audio signal is non-silent, and confirm final assembly is not truncated
     - [x] Final output directory contains exactly `audio.mp3` and `video.mp4` with audio; no intermediates
-    - [x] Generate from a keyframe via R2 presigned HTTPS URL and compare first and last frames (RMS 3.34 and 17.20; provider reported $0.42)
+    - [x] Generate from an inline `data:` URL keyframe on `google/veo-3.1-lite` and compare first and last frames (PSNR 30.7 and 18.8 dB; provider reported $0.12)
     - [x] Generate real narration, assemble and verify non-silent audio and two-file delivery under `qa-output/studio-workflows/studio-videogen/delivery/`; decoded audio and video tracks correlate at 0.997
     - [x] Check that speech and clip generation default to dry runs
     - [x] Refuse unpriced or unsupported paid clip requests, ambiguous modes and missing animatic approval
