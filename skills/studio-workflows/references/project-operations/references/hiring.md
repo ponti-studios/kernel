@@ -1,15 +1,14 @@
 ---
-title: Hiring Principles | Ponti Studios
+title: Hiring Principles
 knowledge_type: process
-domain: ponti-studios/projects
+domain: studio/projects
 scope: hiring
 status: active
 updated: 2026-08-25
-slug: hiring-principles-ponti-studios
-description: How Ponti Studios evaluates and hires people across disciplines.
-project: ponti-studios
-owner: charlesponti
-tags: [ponti-studios, playbook, hiring]
+slug: hiring-principles
+description: How the studio evaluates and hires people across disciplines.
+owner: maintainer
+tags: [playbook, hiring]
 applies_to: []
 ---
 
@@ -49,7 +48,7 @@ Ask what they are looking for, what they want to learn, what they are doing now,
 
 ### Translation
 
-At Ponti Studios, people move between founders, designers, engineers, and end users. Test whether the candidate can preserve the idea while changing the language.
+At the studio, people move between founders, designers, engineers, and end users. Test whether the candidate can preserve the idea while changing the language.
 
 ### Perspective
 

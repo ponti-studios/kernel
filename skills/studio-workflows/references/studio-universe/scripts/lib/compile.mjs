@@ -10,6 +10,7 @@
 // CompileError code when the spec violates the contract.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { registryPath } from "./registry.mjs";
 
 export class CompileError extends Error {
   constructor(code, message) {
@@ -20,7 +21,7 @@ export class CompileError extends Error {
 }
 
 export function loadRegistry(rootDir) {
-  return JSON.parse(readFileSync(join(rootDir, "registry", "registry.json"), "utf8"));
+  return JSON.parse(readFileSync(registryPath(rootDir), "utf8"));
 }
 
 export function loadSpec(specPath) {

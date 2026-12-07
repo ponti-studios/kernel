@@ -2,7 +2,7 @@
 name: subsystem-removal
 description: "Use when deleting a whole subsystem from a codebase."
 version: 1.0.0
-author: Charles Ponti, Hermes Agent
+author: Hermes Agent
 license: MIT
 platforms: [linux, macos]
 metadata:

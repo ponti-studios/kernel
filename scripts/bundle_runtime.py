@@ -10,8 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 IGNORED = shutil.ignore_patterns('__pycache__', '.venv', '.DS_Store', '*.pyc')
 
 
+# Every package that writes to the shared ledger carries its own copy of studio-core.
+LEDGER_PACKAGES = ('writing-workflows', 'studio-workflows')
+
+
 def bundles():
-    for package in ('writing-workflows', 'studio-workflows'):
+    for package in LEDGER_PACKAGES:
         yield ROOT / 'runtime/studio-core', ROOT / 'skills' / package / 'references/studio-core'
     yield ROOT / 'runtime/scene-schema', ROOT / 'skills/studio-workflows/references/scene-schema'
 

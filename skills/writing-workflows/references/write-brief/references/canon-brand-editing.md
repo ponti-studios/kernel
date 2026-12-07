@@ -1,15 +1,15 @@
 ---
-title: Brand Editing | Ponti Studios
-id: ponti.brand.editing
+title: Brand Editing
+id: studio.brand.editing
 knowledge_type: process
-domain: ponti-studios/brand
+domain: studio/brand
 scope: editing-copy-for-brand-voice
 status: active
 updated: 2026-08-25
-slug: brand-editing-ponti-studios
+slug: brand-editing
 description: The quality gate — editing hierarchy, self-editing checklist, and the cut list.
 applies_to:
-  - "ponti-studios/**"
+  - "studio/**"
   - "notes/**"
 ---
 
@@ -19,7 +19,7 @@ _The quality gate._
 
 This document is the standard against which we measure every piece of copy before it ships. It exists to be placed in front of anyone reviewing output — including yourself.
 
-For the philosophy and voice that inform these rules, see [[brand-voice]]. For copy mechanics and context-specific guidance, see [[brand-copy]].
+For the philosophy and voice that inform these rules, see the project's brand voice. For copy mechanics and context-specific guidance, see [[brand-copy]].
 
 ---
 
@@ -37,7 +37,7 @@ When editing, evaluate in this order. Do not skip to polish before truth is conf
 
 ## Self-Editing Checklist
 
-Before any Ponti Studios copy ships, run this checklist:
+Before any studio copy ships, run this checklist:
 
 ```
 □ Is this true?
@@ -113,5 +113,4 @@ These words and phrases are removed without hesitation. No exceptions in externa
 
 ## References
 
-- [[brand-voice]] — Verbal philosophy and tonal identity
 - [[brand-copy]] — Copy mechanics: naming, headlines, CTAs, context

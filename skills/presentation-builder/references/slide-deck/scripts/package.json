@@ -1,0 +1,10 @@
+{
+  "name": "slide-deck-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Dependencies for the slide-deck merge scripts. Run `bun install` here once.",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pptxgenjs": "^4.0.1"
+  }
+}

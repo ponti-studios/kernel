@@ -1,11 +1,11 @@
 ---
-title: Film Editing | Ponti Studios
+title: Film Editing
 knowledge_type: process
-domain: ponti-studios/film
+domain: studio/film
 scope: editing-films
 status: active
 updated: 2026-08-25
-slug: film-editing-ponti-studios
+slug: film-editing
 description: Post-production craft — subjective cutting, rhythm, and punctuation.
 applies_to: []
 ---
@@ -14,7 +14,7 @@ applies_to: []
 
 _The cut is where the meaning lives._
 
-This document covers the editorial craft of Ponti Studios film work: how we cut subjectively, build rhythm through negative space, and use punctuation. It assumes the philosophy established in [[film-philosophy]].
+This document covers the editorial craft of studio film work: how we cut subjectively, build rhythm through negative space, and use punctuation. It assumes the philosophy established in [[film-philosophy]].
 
 For on-set craft, see [[film-capture]]. For audio, see [[film-sound]].
 

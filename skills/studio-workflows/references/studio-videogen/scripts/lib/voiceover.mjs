@@ -13,6 +13,7 @@ import { outputDir } from "../../../studio-core/scripts/lib/config.mjs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 
+import { recordSpeech } from "./ledger-bridge.mjs";
 import { apiKey, load, readScenes, voiceIdForScene } from "./resolve.mjs";
 
 const USAGE_DIR = setting("STUDIO_USAGE_DIR", "usage_dir", () =>
@@ -88,14 +89,39 @@ for (const scene of work) {
       continue;
     }
     const speech = new OpenRouterSpeechModel(apiKey());
-    const res = await speech.synthesize({
-      model: speechModel,
-      voice: voice.id,
-      text: scene.voiceover,
-    });
-    mkdirSync(outDir, { recursive: true });
+    const call = { model: speechModel, voice: voice.id, text: scene.voiceover };
+    const submitted = Date.now();
+    let res;
+    try {
+      res = await speech.synthesize({ model: speechModel, voice: voice.id, text: scene.voiceover });
+    } catch (err) {
+      await recordSpeech({
+        ...call,
+        ok: false,
+        error: err,
+        generationId: err.providerRequestId,
+        latencyMs: Date.now() - submitted,
+      });
+      throw err;
+    }
+    const latencyMs = Date.now() - submitted;
     const path = join(outDir, `${scene.id}.mp3`);
-    writeFileSync(path, res.audio);
+    let written;
+    let recorded;
+    // Paid for as soon as it returns, so it is recorded even if saving fails.
+    try {
+      mkdirSync(outDir, { recursive: true });
+      writeFileSync(path, res.audio);
+      written = path;
+    } finally {
+      // speech responses carry no price; reprice-speech fills it in later
+      recorded = await recordSpeech({
+        ...call,
+        generationId: res.providerRequestId,
+        latencyMs,
+        outputPath: written,
+      });
+    }
     bytes += res.byteLength;
     spoken += 1;
     charactersSubmitted += res.characters;
@@ -103,6 +129,7 @@ for (const scene of work) {
       id: scene.id,
       characters: res.characters,
       provider_request_id: res.providerRequestId ?? null,
+      ledger_event_id: recorded?.eventId ?? null,
     });
     console.log(
       `  ${scene.id.padEnd(12)} ${String(chars).padStart(5)} chars  voice ${voice.id}  -> ${path}`,

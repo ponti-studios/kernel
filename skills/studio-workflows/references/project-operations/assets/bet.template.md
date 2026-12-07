@@ -1,12 +1,12 @@
 ---
 title: Bet Template
 knowledge_type: reference
-domain: ponti-studios/projects
+domain: studio/projects
 scope: idea-bets
 status: active
 updated: 2026-08-26
 slug: bet-template
-owner: charlesponti
+owner: <github username>
 project: { { project } }
 stage: exploration
 status: draft

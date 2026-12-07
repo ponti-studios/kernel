@@ -25,6 +25,7 @@ import { spawnSync } from "node:child_process";
 
 import { apiKey, load, readPodcastSource, speechPricePerToken, setting } from "./resolve.mjs";
 import { outputDir } from "../../../studio-core/scripts/lib/config.mjs";
+import { recordSpeech } from "../../../studio-core/scripts/lib/ledger-bridge.mjs";
 
 const USAGE_DIR = setting("STUDIO_USAGE_DIR", "usage_dir", () =>
   join(homedir(), ".hominem", "ai_usage"),
@@ -145,13 +146,46 @@ const failures = [];
 let charactersBilled = 0;
 for (const seg of planned) {
   const file = join(workDir, `${seg.id}.mp3`);
+  const call = {
+    tool: "studio-podcastgen",
+    model: speechModel,
+    voice: seg.resolvedVoice,
+    text: seg.text,
+  };
+  const started = Date.now();
   try {
-    const res = await speech.synthesize({
-      model: speechModel,
-      voice: seg.resolvedVoice,
-      text: seg.text,
-    });
-    writeFileSync(file, res.audio);
+    let res;
+    try {
+      res = await speech.synthesize({
+        model: speechModel,
+        voice: seg.resolvedVoice,
+        text: seg.text,
+      });
+    } catch (err) {
+      await recordSpeech({
+        ...call,
+        ok: false,
+        error: err,
+        generationId: err.providerRequestId,
+        latencyMs: Date.now() - started,
+      });
+      throw err;
+    }
+    const latencyMs = Date.now() - started;
+    let written;
+    let recorded;
+    // Paid for as soon as it returns, so it is recorded even if saving fails.
+    try {
+      writeFileSync(file, res.audio);
+      written = file;
+    } finally {
+      recorded = await recordSpeech({
+        ...call,
+        generationId: res.providerRequestId,
+        latencyMs,
+        outputPath: written,
+      });
+    }
     charactersBilled += res.characters;
     made.push({
       ...seg,
@@ -159,6 +193,7 @@ for (const seg of planned) {
       bytes: res.byteLength,
       characters: res.characters,
       providerRequestId: res.providerRequestId,
+      ledgerEventId: recorded?.eventId ?? null,
     });
     console.log(`  ${seg.id.padEnd(12)} ${(res.byteLength / 1024).toFixed(0).padStart(5)} KiB  ok`);
   } catch (err) {
@@ -252,7 +287,7 @@ const manifest = {
     model: speechModel,
   },
   segments: made.map(
-    ({ id, label, text, resolvedVoice, why, bytes, characters, providerRequestId }) => ({
+    ({ id, label, text, resolvedVoice, why, bytes, characters, providerRequestId, ledgerEventId }) => ({
       id,
       label,
       voice: resolvedVoice,
@@ -261,6 +296,7 @@ const manifest = {
       chars: characters ?? text.length,
       bytes,
       provider_request_id: providerRequestId ?? null,
+      ledger_event_id: ledgerEventId,
     }),
   ),
   failed: failures,

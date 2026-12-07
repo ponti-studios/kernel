@@ -1,16 +1,16 @@
 ---
 title: Project Frontmatter Contract
-slug: ponti-studios-project-frontmatter-contract
-description: Canonical metadata contract for Ponti Studios project records and project documents.
+slug: project-frontmatter-contract
+description: Canonical metadata contract for studio project records and project documents.
 knowledge_type: contract
-domain: ponti-studios/projects
+domain: studio/projects
 scope: creating-or-editing-project-docs
 applies_to:
-  - "ponti-studios/**"
+  - "studio/**"
 status: active
 visibility: private
-owner: charlesponti
-tags: [ponti-studios, projects, frontmatter, metadata]
+owner: maintainer
+tags: [projects, frontmatter, metadata]
 updated: 2026-08-25
 ---
 
@@ -37,7 +37,7 @@ Optional project fields:
 ```yaml
 repository: <path-to-repo>
 canonical_docs: <path-to-repo>/README.md
-owner: charlesponti
+owner: maintainer
 client: <client-or-null>
 start_date: YYYY-MM-DD
 end_date: YYYY-MM-DD

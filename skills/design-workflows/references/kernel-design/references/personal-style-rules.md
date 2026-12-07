@@ -1,8 +1,8 @@
 # Personal Style Rules
 
-Rules Charles has stated while building. This reference ships in the Kernel
+Rules the user has stated while building. This reference ships in the Kernel
 design-workflows skill, so every agent follows the same rules. Follow them
-in every design and layout change, and do not re-litigate them. When Charles
+in every design and layout change, and do not re-litigate them. When the user
 states a new design preference or corrects a layout, add it right away, with
 the reason, so it applies to future work. Edit it in the Kernel source repo
 (`skills/design-workflows/references/kernel-design/references/personal-style-rules.md`),
@@ -12,7 +12,7 @@ consuming repo.
 ## How to add a rule
 
 One entry per rule: the rule, **Why**, and **How to apply**. Keep it to what
-Charles decided; do not invent preferences. Group by area.
+The user decided; do not invent preferences. Group by area.
 
 ## Headers and vertical space
 
@@ -22,7 +22,7 @@ Tab and screen titles go in the standard inline native header (centered in the
 top bar). Do not set `headerLargeTitle`.
 
 **Why:** a large title spends a band of vertical space on a name the tab bar
-already shows; Charles wants that space for content.
+already shows; the user wants that space for content.
 
 **How to apply:** in a stack `_layout.tsx`, give `Stack.Screen` a `title` and
 header buttons only. Omit `headerLargeTitle`. Status: applied to the
@@ -48,16 +48,16 @@ Keep `adjustForHeader` off for lists inside sheets.
 
 ## Custom UI is fine
 
-Do not default to a native control just because it is native. Charles finds many
+Do not default to a native control just because it is native. The user finds many
 native elements poor, so a designed custom component (such as Omiro's
 `ActionSheet`) is acceptable. Keep native navigation chrome that already works
-(`NativeTabs`, native stack headers via `useNativeHeaderOptions`) unless he
+(`NativeTabs`, native stack headers via `useNativeHeaderOptions`) unless they
 asks otherwise.
 
 ## UI copy and quiet interfaces
 
-Copied from the Thames review notes, now folded into `ponti-principles`. Charles's preferences as inferred
-from how he steered that work, not a style guide he wrote; what he says in the
+Copied from the Thames review notes, now folded into `ponti-principles`. The user's preferences as inferred
+from how they steered that work, not a style guide they wrote; what they say in the
 moment wins, and this file should be updated. Drafting and revising the strings
 themselves goes through writing-workflows (interface-copy procedure); feed it
 these preferences as inputs.
@@ -109,7 +109,7 @@ design (checkmark for Done, ♀ ♂ filter).
 ### Error and status messages settle in and out, and clear on edit
 
 Every message about a form field (a problem, a hint that appears on demand) uses the
-"Settle" motion Charles chose for Thames sign-in:
+"Settle" motion the user chose for Thames sign-in:
 
 - Enter: 300 ms ease-out, fade in with an 8 px drop while the space it needs opens
   (height animates, so what is below moves smoothly, not with a jump).
@@ -125,7 +125,7 @@ Every message about a form field (a problem, a hint that appears on demand) uses
   page.
 
 **Why:** an error that pops in, lingers after the person fixes the input, or paints a
-normal condition red feels harsh. Charles picked this over two other motions.
+normal condition red feels harsh. The user picked this over two other motions.
 
 **How to apply:** Thames reference implementation: `src/ui/FormMessage.tsx`
 (`useMessageMotion`, `tintedBorder`, `FormMessage`), used in `src/ui/MemorySheets.tsx`;
@@ -140,7 +140,7 @@ first few rows, selection feedback, and the detail drawer. Keep transaction
 values still after entry, keep interaction responses quick, and provide a
 reduced-motion version without positional movement.
 
-**Why:** Charles wants the transactions experience to feel more alive while
+**Why:** the user wants the transactions experience to feel more alive while
 keeping the ledger easy to scan and act on.
 
 **How to apply:** stage brief opacity and transform feedback for the ledger's
@@ -158,7 +158,7 @@ motion tokens and reduced-motion behavior.
 
 **Note:** Omiro's current code still has some inline style objects (for
 example in `TaskList`); this rule came from Thames. Apply it to new work and
-confirm with Charles before sweeping existing Omiro code.
+confirm with the user before sweeping existing Omiro code.
 
 ## Design canvas conventions
 
@@ -168,7 +168,7 @@ On a design canvas, a board title carries a label only for what is not yet
 shipped: `[In PR]` while a change is open, `[Partial]`, `[Not built]`,
 `[Notes]`. A board that is built and deployed has no label.
 
-**Why:** Charles wants the canvas to show what is left to do, not repeat that
+**Why:** the user wants the canvas to show what is left to do, not repeat that
 most things are done.
 
 **How to apply:** when a change merges and ships, delete its boards' labels in
@@ -197,7 +197,7 @@ and icons, violet `#6C4DFF` Chat chip. It does not use the theme's inverted
 ground it carries a 1px white 10% ring so its edge reads; on a light ground the
 ring is invisible, so there is one style.
 
-**Why:** Charles wants the composer to look identical whatever the appearance.
+**Why:** the user wants the composer to look identical whatever the appearance.
 
 **How to apply:** the same fixed bar applies to the surfaces that take the
 composer's place in the dock (the chat search bar), the Notes tool bar, and

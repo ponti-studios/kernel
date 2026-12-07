@@ -2,7 +2,6 @@
 name: app-configuration
 description: "Use when configuring an app, CLI, or skill stack."
 version: 1.0.0
-author: Charles Ponti
 license: MIT
 metadata:
   author: ponti-studios

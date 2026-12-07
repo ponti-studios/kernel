@@ -1,6 +1,6 @@
 # Studio Imagegen — frame spec to image
 
-> **HARD RULES.** Every generated image goes to `$STUDIO_INBOX` (default `~/Documents/studio/output/images`), named
+> **HARD RULES.** Every generated image goes to `$STUDIO_INBOX` (default `~/Pictures/_inbox`), named
 > `<timestamp>_<model>_<what>` (timestamp first, so the inbox sorts) — the renderer does this by default. And **no model
 > judges an image**: never run image analysis, scoring or quality checks on generated
 > output. Report model, prompt hash, size and cost; the user judges quality.
@@ -28,7 +28,7 @@ scripts/check-imagegen.sh --specs frames.json --resolution 2K
 scripts/generate-image.sh --spec frame3.json --dry-run
 
 # the real thing
-scripts/generate-image.sh --spec frame3.json --out ~/Documents/studio/output/images/frame3.png --meta
+scripts/generate-image.sh --spec frame3.json --out ~/Pictures/_inbox/frame3.png --meta
 
 # cheaper iteration: 1K, and a verbatim prompt when no spec applies
 scripts/generate-image.sh --spec frame3.json --resolution 1K
@@ -50,7 +50,7 @@ Per the spec, mirroring the app's image stage:
 | endpoint   | `POST /api/v1/images` (raw JSON with base64 output)                                                                              |
 | model      | `--model`, else `OPENROUTER_IMAGE_MODEL` (default `qwen/qwen-image-2.1-turbo`)                                                   |
 | prompt     | `compileSpec(spec, registry, universeRoot)`                                                                                      |
-| references | each `spec.references` path, resolved against the universe root, as base64 data URLs with the MIME from the extension            |
+| references | the cast’s registry `reference_images` plus each `spec.references` path, resolved against the universe root, as base64 data URLs            |
 | aspect     | `spec.master.aspect_ratio` (override with `--aspect`)                                                                            |
 | resolution | `2K` by default (override with `--resolution`; qwen turbo supports 1K and 2K, **not 4K**)                                        |
 | format     | `webp` requested, but the returned bytes are trusted — a request for webp can come back `png`, and the file is named accordingly |
@@ -87,6 +87,7 @@ Check the key before a batch:
 ## References
 
 - [output-and-provenance.md](references/output-and-provenance.md) — sidecar fields, format/parallels with the app, cost measurement recipe.
+- [Model craft notes](references/model-craft/MODEL-CRAFT.md) — measured prompt behavior, failure modes, and model capabilities used by this workflow.
 
 ## Configuration
 
@@ -130,7 +131,7 @@ generation and reference handling.
 - `qwen/qwen-image-2.1-turbo` supports 4:5 (which universe specs use) but only
   1K/2K; `--resolution 4K` will fail on this model. `google/gemini-3-pro-image`
   supports 4K but is ruled out as a workhorse on cost (decision recorded in
-  [costs-and-capabilities.md](../image-model-craft/references/costs-and-capabilities.md)),
+  [costs-and-capabilities.md](references/model-craft/references/costs-and-capabilities.md)),
   so stay at 2K or pick another model.
 - The registry version is recorded per image, so a render can be traced back to
   the canon state that produced it — keep the sidecar when a frame matters.

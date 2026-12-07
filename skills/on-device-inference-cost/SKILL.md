@@ -2,7 +2,7 @@
 name: on-device-inference-cost
 description: "Use when pricing an on-device model pass or its lag."
 version: 1.0.0
-author: Charles Ponti, Hermes Agent
+author: Hermes Agent
 license: MIT
 platforms: [macos]
 metadata:

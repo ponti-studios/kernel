@@ -10,7 +10,7 @@ Select the procedure matching the user's task from the index below. Read only th
 
 Follow the user's current instructions and the target repository's conventions before Kernel defaults. Treat examples, framework choices, and project adapters as conditional guidance. Match validation to the actual change. Existing authorization persists; ask only when a required decision or permission is missing. Loading a procedure does not authorize publishing, deployment, or other external changes.
 
-- [Kernel Design](references/kernel-design/WORKFLOW.md) — use when designing, changing or reviewing UI in a project: brand and token decisions, accessibility, redesigns, Figma sync, and Charles's recorded style rules.
+- [Kernel Design](references/kernel-design/WORKFLOW.md) — use when designing, changing or reviewing UI in a project: brand and token decisions, accessibility, redesigns, Figma sync, and the user's recorded style rules.
 - [Animation](references/animation/WORKFLOW.md) — use when building, reviewing or auditing animation code, or naming a motion effect.
 - [Brand Asset Sourcing](references/brand-asset-sourcing/WORKFLOW.md) — use when a project needs logos or icons for brands named in its data, with a source manifest.
 - [Web Designs](references/web-designs/WORKFLOW.md) — use when a page should borrow a known site's visual language; supplies 54 real design systems as CSS values.

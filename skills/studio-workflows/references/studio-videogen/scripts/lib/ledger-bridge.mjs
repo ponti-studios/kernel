@@ -1,4 +1,11 @@
 // studio-videogen's ledger entry point. The bridge itself lives in studio-core.
-import { recordRender as record } from "../../../studio-core/scripts/lib/ledger-bridge.mjs";
+import {
+  recordCall as call,
+  recordImageCall as image,
+  recordSpeech as speech,
+} from "../../../studio-core/scripts/lib/ledger-bridge.mjs";
 
-export const recordRender = (args) => record({ tool: "studio-videogen", ...args });
+const tool = "studio-videogen";
+export const recordCall = (args) => call({ tool, ...args });
+export const recordImageCall = (args) => image({ tool, ...args });
+export const recordSpeech = (args) => speech({ tool, ...args });

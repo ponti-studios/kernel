@@ -36,7 +36,7 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Blockers: entirely LLM-judgment, no oracle; full exploit validation needs auth scope.
 
 ### studio-workflows [$+H]
-- Entrypoints: 12 `WORKFLOW.md` (`studio-universe`, `studio-imagegen`, `studio-upscale`, `image-transparent`, `studio-videogen`, `studio-podcastgen`, `studio-ledger`, `film-production`, `image-model-craft`, `programmatic-video`, `kernel-ops-production`, `project-operations`).
+- Entrypoints: 11 `WORKFLOW.md` (`studio-universe`, `studio-imagegen`, `studio-upscale`, `image-transparent`, `studio-videogen`, `studio-podcastgen`, `studio-ledger`, `film-production`, `programmatic-video`, `kernel-ops-production`, `project-operations`).
 - Test (free, hermetic first): `studio-universe/scripts/check-fixtures.sh` → "9 byte-exact, 0 failed"; `test.sh` exit 0; `compile-frame.sh <spec> --out /tmp/x.prompt.txt` byte-identical to `test/fixtures/expected/`; refusal exits 1/2 with named field. Ledger: `cli.mjs emit|asset|index|report|verify|backfill|gc|reprice` round-trip (delete + rebuild identical). Imagegen/podcastgen/videogen: `--dry-run` / `check-*.sh` exit 0 with $0 spend. `image-transparent`: `pytest tests/test_remove_background.py`; corners alpha 0 / centre 255, overwrite refused. `upscale.py`: output dims = `--outscale 2`.
 - Prereqs: Node 24; `OPENROUTER_API_KEY`, `STUDIO_UNIVERSE_ROOT`, `STUDIO_INBOX`, `STUDIO_USAGE_DIR`; `ffmpeg/ffprobe`; rembg venv + model weights; upscale external venv + `weights/*.pth`.
 - Pass: universe byte-exact; ledger `verify` pure function of JSONL; dry-runs print prompt hash + cost upper bound with no spend; episode mp3 duration = Σsegments + gap×(n−1).
@@ -297,12 +297,6 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Pass: shortlist JSON parses; cart lists added ASIN; subtotal arithmetic holds.
 - Blockers: live network + logged-in session; bot-wall on manufacturer sites; layout drift; purchase path forbidden.
 
-### openrouter-image-generation [$]
-- Test: scripts `or_image_gen.py <out.png> "<prompt>" [model] [aspect] [resolution]` (or `@file.txt`); `GET /api/v1/images/models` enum check; `--dry-run` spends $0; output naming `<YYYYMMDD-HHMMSS>_<model>_<what>.<ext>` + `_index.md`; `sips -g pixelWidth` real-size; negation audit `grep -oiE '\b(no|never|not|none|without|…)\b'`; log line in `~/.hominem/ai_usage/<ts>.json` (model/prompt-sha/elapsed/status/cost/path); edit flow pins→annotated→composite diff; `render_sweep.sh` resume-safe.
-- Prereqs: `OPENROUTER_API_KEY`; network; `~/Documents/studio/output/images` writable; Python stdlib.
-- Pass: file exists at quoted path (read back off disk); JSON log with `usage.cost`; pixels match request; cost line reported.
-- Blockers: paid + latency (18–178s); provider 400 content-filters (don't bisect, switch model); no-model-judges-image — only params/cost/paths assertable; `google/gemini-3-pro-image` banned.
-
 ### p5js [H]
 - Test: `node scripts/export-frames.js sketch.html --width 3840 --height 2160 --frames 1` exits 0 + PNG non-empty (needs `noLoop()`+`window._p5Ready`); `bash scripts/render.sh sketch.html out.mp4 --duration 2 --fps 30` produces MP4; `python -m http.server` serves + CDN p5 1.11.3 loads; bindings `keyPressed` s/g/r/space; `p5.disableFriendlyErrors=true` + `pixelDensity(1)` + seeded `randomSeed/noiseSeed`.
 - Prereqs: Node + Puppeteer/Chromium, ffmpeg, headless Chrome; CDN network.
@@ -319,7 +313,7 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Test: review runner on a fixture diff: read full diff → repo checks → open only touched refs → violations as `file:line:rule:fix`; Final checklist 10 boxes (schema validation, ternary lint, unused scan, formatter/lint/typecheck clean, no secrets via grep, tests run with skipped-named); 26 laws spot-check (plan-first/YAGNI/blast-radius, API-owns-logic, mock-before-integrate, price-before-pick, verify-before-asserting).
 - Prereqs: repo with `AGENT.md`/lint/type/test tooling; none external.
 - Pass: cites real violations only, no praise filler; behavior preserved; report states verified vs unverified.
-- Blockers: almost entirely judgment (naming, YAGNI, reuse); no harness; "Charles in the moment wins" on conflicts.
+- Blockers: almost entirely judgment (naming, YAGNI, reuse); no harness; "the user in the moment wins" on conflicts.
 
 ### design-workflows: web-designs procedure [H+J]
 - Test: 54 `templates/<site>.md`: each has palette/typography/components/shadows + font `<link>` + Hermes Implementation Notes; generate single HTML (`write_file`) with `:root` custom props + font stack; serve via `generative-widgets` cloudflared tunnel → HTTP 200; `browser_vision` screenshot without missing-font boxes; dashboard uses sidebar/stat-cards not hero.

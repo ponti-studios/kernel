@@ -2,7 +2,7 @@
 name: hermes-gateway-messaging
 description: Set up Hermes gateway messaging with security lockdown.
 version: 0.1.0
-author: Charles Ponti, Hermes Agent
+author: Hermes Agent
 license: MIT
 platforms: [macos, linux]
 metadata:

@@ -1,7 +1,7 @@
 ---
 title: Engineering Documentation Contract
 knowledge_type: contract
-domain: ponti-studios/projects
+domain: studio/projects
 scope: documenting-engineering-work
 status: active
 updated: 2026-08-25

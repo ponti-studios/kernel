@@ -1,6 +1,6 @@
 # Kernel Design — consolidated UI, brand, and personal style skill
 
-One skill routing across the consolidated reference workflows plus Charles's
+One skill routing across the consolidated reference workflows plus the user's
 recorded style rules. Invoke with the UI task or screen to work on. Pick the
 reference that matches the task and follow it end-to-end.
 
@@ -108,21 +108,21 @@ decision, validation results, and any missing export or required approval.
 
 ## Personal Style Rules
 
-Charles's recorded preferences live in [personal-style-rules.md](references/personal-style-rules.md).
+The user's recorded preferences live in [personal-style-rules.md](references/personal-style-rules.md).
 Load it before designing, changing, or reviewing any screen, header, list, or
 layout. Where a recorded rule speaks to the task, it wins over a generic
-default — do not re-litigate it. When Charles states a new preference or
+default — do not re-litigate it. When the user states a new preference or
 corrects a layout, record it with the rule, the why, and how to apply, so it
 governs future work. Make that edit in the Kernel source repo
 (`skills/design-workflows/references/kernel-design/references/personal-style-rules.md`),
 not in an installed copy, which a reinstall overwrites; if the source repo is
-not available, give Charles the entry to add.
+not available, give the user the entry to add.
 
 ## References
 
 | Task                                                    | Reference                                                                 |
 | ------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Charles's recorded style rules, headers, copy, canvas   | [personal-style-rules.md](references/personal-style-rules.md)             |
+| The user's recorded style rules, headers, copy, canvas   | [personal-style-rules.md](references/personal-style-rules.md)             |
 | Apple-style fluid motion, springs, gesture UI           | [apple.md](references/apple.md)                                           |
 | Distinctive visual direction, typography, layout        | [frontend-design.md](references/frontend-design.md)                       |
 | Component audit against product philosophy + code style | [component-philosophy-audit.md](references/component-philosophy-audit.md) |

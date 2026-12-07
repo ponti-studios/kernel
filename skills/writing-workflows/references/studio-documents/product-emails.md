@@ -1,14 +1,13 @@
 ---
 title: Product Emails
 knowledge_type: standard
-domain: ponti-studios/projects
+domain: studio/projects
 scope: writing-product-emails
 status: active
 updated: 2026-08-25
 slug: product-emails
-project: ponti-studios
-owner: charlesponti
-tags: [ponti-studios, playbook, product-emails]
+owner: maintainer
+tags: [playbook, product-emails]
 applies_to: []
 ---
 

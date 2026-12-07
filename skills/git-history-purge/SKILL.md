@@ -3,7 +3,6 @@ name: git-history-purge
 description: "Use when purging a project from published git history."
 license: MIT
 metadata:
-  author: charlesponti
   version: "1.0"
   hermes:
     tags: [git, github, history, purge, secrets]

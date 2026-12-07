@@ -16,7 +16,6 @@ Codex installation uses this local source. Publication to GitHub is separate.
 | Preserve functioning scripts                | Writing/runtime/canon/ledger test suites run from isolated copies; real podcast CLI startup checked; segment traversal regression added            | check_isolated_packages.py; eight validator tests; 126-script syntax pass before unused helper removal  |
 | Keep catalog and docs consistent            | README and contribution rules describe current packages, ownership and checks                                                                      | catalog parity; format validation for all nine packages; git diff --check                               |
 | Migrate consumers                           | Nine canonical packages installed through npx skills; obsolete global names removed; source audit clean                                            | installed audit: nine installed/locked, zero drift, stale entries, collisions or unprovenanced packages |
-| Check project consumers                     | Six project locks use only retained ship-ios and studio-dev entrypoints; both installed entrypoints exist                                          | project-consumers.json                                                                                  |
 
 ## Content decisions
 

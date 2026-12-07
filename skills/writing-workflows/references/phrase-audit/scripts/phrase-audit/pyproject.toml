@@ -5,7 +5,6 @@ description = "Phrase-rate audit over a personal writing corpus: find stock phra
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Charles Ponti" }]
 keywords = ["writing", "style", "nlp", "corpus"]
 classifiers = [
   "Development Status :: 3 - Alpha",
@@ -21,7 +20,6 @@ dependencies = []
 phrase-audit = "phrase_audit.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/charlesponti/phrase-audit"
 
 [dependency-groups]
 dev = ["pytest>=8"]

@@ -1,22 +1,21 @@
 ---
 title: Marketing
 knowledge_type: playbook
-domain: ponti-studios/projects
+domain: studio/projects
 scope: planning-marketing
 status: active
 updated: 2026-08-25
 slug: marketing
-project: ponti-studios
-owner: charlesponti
-tags: [ponti-studios, playbook, marketing]
+owner: maintainer
+tags: [playbook, marketing]
 applies_to: []
 ---
 
 # Marketing
 
-**Ponti Studios markets its products by demonstrating value, not by manufacturing attention.**
+**The studio markets its products by demonstrating value, not by manufacturing attention.**
 
-Use [[voice]] for copy quality and [[design]] for the evidence, hierarchy, and visual form of the thing being promoted.
+Hold the copy to a plain, honest standard and use [[design]] for the evidence, hierarchy, and visual form of the thing being promoted.
 
 Marketing is part of the product promise. The audience should leave with a clearer understanding of the problem, the product's actual usefulness, and the next sensible action.
 
@@ -49,7 +48,7 @@ Share where the audience genuinely gathers. Participate in communities as a part
 
 ### No attention arbitrage
 
-Ponti Studios will not use advertising as a revenue model or run paid campaigns that exploit attention mechanics. Time spent is not the same as value delivered.
+The studio will not use advertising as a revenue model or run paid campaigns that exploit attention mechanics. Time spent is not the same as value delivered.
 
 ## Channel test
 

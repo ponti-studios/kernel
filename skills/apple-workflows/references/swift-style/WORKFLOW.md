@@ -2,15 +2,15 @@
 
 > Invoke with: Swift you are about to write, review or refactor.
 
-Charles's rules for Swift, drafted from how Software Mansion's Swift is written
+The user's rules for Swift, drafted from how Software Mansion's Swift is written
 (enriched-markdown-ios, starknet.swift, pulsar) plus Apple's API Design
-Guidelines and his own preferences. A draft: what Charles says in the moment
-wins, and this file should be updated right away when he corrects something.
+Guidelines and the user's own preferences. A draft: what the user says in the moment
+wins, and this file should be updated right away when they correct something.
 Enforced by tools where possible (see the end); this file holds the rest.
 
 ## 0. Layout
 
-- Indent with 2 spaces (Charles's choice; Software Mansion uses 4). Let swift-format
+- Indent with 2 spaces (the user's choice; Software Mansion uses 4). Let swift-format
   decide everything else about layout.
 
 ## 1. Nothing unnecessary

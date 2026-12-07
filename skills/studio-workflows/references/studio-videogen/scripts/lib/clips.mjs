@@ -24,6 +24,7 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
+import { recordCall } from "./ledger-bridge.mjs";
 import { setting } from "./resolve.mjs";
 import { outputDir } from "../../../studio-core/scripts/lib/config.mjs";
 import { extname, join } from "node:path";
@@ -361,7 +362,14 @@ const run = async (scene, runId) => {
   const video = new OpenRouterVideoModel(apiKey());
   const duration = clipSeconds(scene);
   const started = Date.now();
-  const result = await withJob({ kind: "video", label: scene.id, model: clipModel }, () =>
+  const call = {
+    stage: "video",
+    model: clipModel,
+    prompt: scenePrompt(scene),
+    params: { aspect, resolution, duration, scene: scene.id },
+    assetKind: "video",
+  };
+  const submitted = withJob({ kind: "video", label: scene.id, model: clipModel }, () =>
     video.generateClipWithUsage(
     {
       model: clipModel,
@@ -379,13 +387,45 @@ const run = async (scene, runId) => {
     { timeoutMs },
     ),
   );
+  let result;
+  try {
+    result = await submitted;
+  } catch (err) {
+    // a job that was accepted can bill even if it fails or we stop waiting for it
+    await recordCall({
+      ...call,
+      ok: false,
+      error: err,
+      requestId: err.jobId,
+      costUsd: err.usage?.costUsd,
+      costBasis: "provider job usage",
+      latencyMs: Date.now() - started,
+    });
+    throw err;
+  }
+  const latencyMs = Date.now() - started;
   // Every take stays where it is, in the same folder, named by its run id, so a re-run
   // never hides or overwrites an earlier one. The current take is also written under the
   // scene id, which assembly reads.
   const takesDir = join(outDir, "takes");
   mkdirSync(takesDir, { recursive: true });
   const path = join(takesDir, `${runId}.mp4`);
-  writeFileSync(path, result.bytes);
+  let written;
+  let recorded;
+  // Paid for as soon as it returns, so it is recorded even if saving fails.
+  try {
+    writeFileSync(path, result.bytes);
+    written = path;
+  } finally {
+    recorded = await recordCall({
+      ...call,
+      requestId: result.jobId,
+      costUsd: result.usage?.costUsd,
+      costBasis: "provider job usage",
+      latencyMs,
+      outputPath: written,
+    });
+  }
   const selectionPath = join(outDir, "selection.json");
   const selection = existsSync(selectionPath) ? JSON.parse(readFileSync(selectionPath, "utf8")) : {};
   selection[scene.id] = { path: `takes/${runId}.mp4`, test_capped: duration < Math.ceil(scene.duration_seconds ?? 8) };
@@ -397,6 +437,7 @@ const run = async (scene, runId) => {
     // What OpenRouter said it cost. Absent means unpriced, never free.
     costUsd: result.usage?.costUsd,
     jobId: result.jobId,
+    ledgerEventId: recorded?.eventId ?? null,
   };
 };
 
@@ -490,7 +531,7 @@ writeFileSync(
         id: s.id,
         duration_seconds: clipSeconds(s),
       })),
-      generated: done.map(({ id, bytes, seconds, path, costUsd, jobId }) => ({
+      generated: done.map(({ id, bytes, seconds, path, costUsd, jobId, ledgerEventId }) => ({
         id,
         bytes,
         seconds: Math.round(seconds),
@@ -498,6 +539,7 @@ writeFileSync(
         cost_usd: costUsd ?? null,
         cost_source: costUsd === undefined ? null : "reported",
         provider_request_id: jobId ?? null,
+        ledger_event_id: ledgerEventId,
       })),
       failed: failures,
     },

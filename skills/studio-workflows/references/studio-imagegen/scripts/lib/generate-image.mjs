@@ -17,7 +17,6 @@ import { homedir } from "node:os";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { setting } from "./resolve.mjs";
-import { outputDir } from "../../../studio-core/scripts/lib/config.mjs";
 import { withJob } from "../../../studio-core/scripts/lib/progress.mjs";
 import {
   imageCost,
@@ -26,11 +25,11 @@ import {
   RefStager,
 } from "../../../studio-core/scripts/lib/images.mjs";
 
-import { recordRender } from "./ledger-bridge.mjs";
+import { recordImageCall } from "./ledger-bridge.mjs";
 import { IMAGE_MIME, apiKey, load, readSpec, universeRoot } from "./resolve.mjs";
 
 const INBOX = setting("STUDIO_INBOX", "inbox", () =>
-  outputDir("images"),
+  join(homedir(), "Pictures", "_inbox"),
 );
 const USAGE_DIR = setting("STUDIO_USAGE_DIR", "usage_dir", () =>
   join(homedir(), ".hominem", "ai_usage"),
@@ -86,6 +85,7 @@ let provenance;
 
 if (values.spec) {
   const { compileSpec, loadRegistry } = await load("universe");
+  const { referenceImagesForSpec } = await import("../../../studio-universe/scripts/lib/registry.mjs");
   let spec;
   try {
     spec = await readSpec(values.spec);
@@ -115,7 +115,7 @@ if (values.spec) {
   // Reference images travel with the spec, resolved against the universe root —
   // a character with references must be generated with them attached.
   const missing = [];
-  references = (spec.references ?? [])
+  references = referenceImagesForSpec(spec, registry)
     .map((relPath) => {
       const abs = resolve(root, relPath);
       if (!existsSync(abs)) {
@@ -246,6 +246,18 @@ if (values["dry-run"]) {
 }
 
 const model = new OpenRouterImageModel(apiKey(), modelName);
+const call = {
+  model: modelName,
+  promptSha256: provenance.prompt_sha256,
+  params: {
+    aspect,
+    resolution: values.resolution,
+    spec: provenance.spec ?? null,
+    frame: provenance.frame ?? null,
+    references: references.length,
+  },
+};
+const started = Date.now();
 let res;
 try {
   res = await withJob(
@@ -263,13 +275,12 @@ try {
 } catch (err) {
   const kind = err instanceof OpenRouterImageError ? err.code : "error";
   console.error(`\nimage failed (${kind}): ${err.message}`);
+  // a refused or filtered render can still be billed, so it goes in the books too
+  await recordImageCall({ ...call, ok: false, error: err, latencyMs: Date.now() - started });
   process.exit(1);
 }
 
-// Actual cost, not an estimate. OpenRouter returns a usage block on the image
-// response itself (cost + image tokens); /generation does not serve image
-// generations, which is why every render used to log cost_usd: null.
-const cost = await imageCost(res, (generationId) => model.generationCost(generationId));
+const latencyMs = Date.now() - started;
 
 // Trust the returned bytes over the requested format.
 const actualMime = res.mediaType ?? res.mimeType;
@@ -281,6 +292,14 @@ const finalPath =
 
 mkdirSync(dirname(finalPath), { recursive: true });
 writeFileSync(finalPath, res.bytes);
+
+// Actual cost, not an estimate. OpenRouter returns a usage block on the image
+// response itself (cost + image tokens); /generation does not serve image
+// generations, which is why every render used to log cost_usd: null.
+// The image is already on disk: a cost lookup never gets to lose it.
+const cost = await imageCost(res, (generationId) => model.generationCost(generationId)).catch(
+  () => ({}),
+);
 
 const record = {
   ...provenance,
@@ -309,31 +328,29 @@ if (values.meta) {
   console.log(`meta:        ${metaPath}`);
 }
 
+const recorded = await recordImageCall({
+  ...call,
+  latencyMs,
+  requestId: res.generationId,
+  costUsd: cost.totalCost,
+  costBasis:
+    res.usage?.costUsd !== undefined
+      ? "provider response usage.cost"
+      : "provider generation record",
+  tokens: { in: cost.promptTokens ?? 0, out: cost.completionTokens ?? 0 },
+  outputPath: finalPath,
+});
+
 mkdirSync(USAGE_DIR, { recursive: true });
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 writeFileSync(
   join(USAGE_DIR, `${stamp}-imagegen.json`),
-  JSON.stringify({ kind: "imagegen", ...record }, null, 2),
+  JSON.stringify(
+    { kind: "imagegen", ...record, ledger_event_id: recorded?.eventId ?? null },
+    null,
+    2,
+  ),
 );
-
-const recorded = await recordRender({
-  model: modelName,
-  resolution: values.resolution,
-  promptSha256: record.prompt_sha256 ?? null,
-  params: {
-    aspect: record.aspect_ratio ?? null,
-    resolution: record.resolution_requested ?? null,
-    spec: record.spec ?? null,
-    frame: record.frame ?? null,
-    references: Array.isArray(record.references) ? record.references.length : 0,
-  },
-  generationId: res.generationId ?? null,
-  costUsd: cost.totalCost ?? null,
-  outputPath: finalPath,
-  idempotencyKey: record.prompt_sha256
-    ? `${record.prompt_sha256}:${modelName}:${values.resolution}:${record.aspect_ratio}`
-    : null,
-});
 
 console.log(
   `\nwrote:       ${finalPath} (${(res.bytes.length / 1024).toFixed(0)} KiB, ${actualFormat})`,

@@ -1,14 +1,13 @@
 ---
 title: Product Metrics
 knowledge_type: standard
-domain: ponti-studios/projects
+domain: studio/projects
 scope: defining-product-metrics
 status: active
 updated: 2026-08-25
 slug: product-metrics
-project: ponti-studios
-owner: charlesponti
-tags: [ponti-studios, playbook, product-metrics]
+owner: maintainer
+tags: [playbook, product-metrics]
 applies_to: []
 ---
 

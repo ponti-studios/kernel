@@ -1,0 +1,8 @@
+#!/bin/sh
+# Resolve symlinks so the command works when linked onto PATH.
+target="$0"
+while [ -L "$target" ]; do
+  link=$(readlink "$target")
+  case "$link" in /*) target="$link" ;; *) target="$(dirname "$target")/$link" ;; esac
+done
+exec python3 "$(cd "$(dirname "$target")" && pwd)/../scripts/ponti_skill.py" "$@"

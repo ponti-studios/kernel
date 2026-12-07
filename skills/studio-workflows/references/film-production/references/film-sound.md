@@ -1,11 +1,11 @@
 ---
-title: Film Sound | Ponti Studios
+title: Film Sound
 knowledge_type: process
-domain: ponti-studios/film
+domain: studio/film
 scope: recording-film-sound
 status: active
 updated: 2026-08-25
-slug: film-sound-ponti-studios
+slug: film-sound
 description: Audio craft — diegetic sound, silence, and music as structure.
 applies_to: []
 ---
@@ -14,7 +14,7 @@ applies_to: []
 
 _The audience hears what the character feels._
 
-This document covers the sonic craft of Ponti Studios film work: how we exaggerate sound for story, use silence as structure, and deploy music with restraint. It assumes the philosophy established in [[film-philosophy]].
+This document covers the sonic craft of studio film work: how we exaggerate sound for story, use silence as structure, and deploy music with restraint. It assumes the philosophy established in [[film-philosophy]].
 
 For the visual edit, see [[film-editing]]. For on-set craft, see [[film-capture]].
 

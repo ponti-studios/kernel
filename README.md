@@ -17,7 +17,7 @@ below when that is all you need.
 | writing-workflows     | All writing: documents, briefs, essays, scripts, social posts, written scenes, workshops and text extraction |
 | studio-workflows      | Image/audio/video production, film craft, physical editions, character canon, costs and project operations   |
 | computer-workflows    | File organization, disk space recovery and macOS uninstall procedures                                        |
-| ponti-principles      | Charles's engineering preferences                                                                            |
+| ponti-principles      | Engineering preferences                                                                                   |
 | ship-ios              | Executable iOS release integration used by project automation                                                |
 | studio-dev            | Executable repository setup and shared development conventions                                               |
 

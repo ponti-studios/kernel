@@ -3,7 +3,7 @@ title: { { Project Title } }
 project: { { project-slug } }
 type: index
 status: idea
-owner: charlesponti
+owner: <github username>
 tags:
   - { { project-slug } }
 ---

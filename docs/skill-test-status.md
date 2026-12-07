@@ -101,7 +101,6 @@ Updated: 2026-11-15. Tested-good commits already on `main` through `118d5eb6`.
 - [ ] notion
 - [ ] on-device-inference-cost
 - [ ] online-shopping
-- [ ] openrouter-image-generation
 - [ ] p5js
 - [ ] pdf
 - [ ] ponti-principles

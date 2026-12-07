@@ -25,7 +25,7 @@ import {
   OpenRouterImageModel,
   RefStager,
 } from "../../../studio-core/scripts/lib/images.mjs";
-import { recordRender } from "./ledger-bridge.mjs";
+import { recordImageCall } from "./ledger-bridge.mjs";
 import { load, readScenes, universeRoot } from "./resolve.mjs";
 
 const USAGE_DIR = setting("STUDIO_USAGE_DIR", "usage_dir", () =>
@@ -104,10 +104,11 @@ for (const scene of selectedRaw) {
       const raw = JSON.parse(readFileSync(scene.specPath, "utf8"));
       const spec = raw?.frameSpec ?? raw?.draft ?? raw;
       const prompt = compileSpec(spec, registry, root);
+      const { referenceImagesForSpec } = await load("universe-registry");
       prepared.push({
         ...scene,
         renderPrompt: prompt,
-        refPaths: spec.references ?? [],
+        refPaths: referenceImagesForSpec(spec, registry),
         aspect: values.aspect ?? "16:9",
         fromSpec: true,
       });
@@ -186,17 +187,59 @@ const results = await executor.run(selected, async (scene) => {
         staged?.dataUrl ?? `data:${mime};base64,${readFileSync(path).toString("base64")}`;
       references.push({ dataUrl });
     }
-    const res = await image.generate({
+    const promptSha256 = createHash("sha256").update(scene.renderPrompt).digest("hex");
+    const call = {
       model,
-      prompt: scene.renderPrompt,
-      references,
-      aspectRatio: scene.aspect,
-      resolution: values.resolution,
-      outputFormat: "png",
-    });
-    writeFileSync(file, res.bytes);
-    const cost = await imageCost(res, (generationId) => image.generationCost(generationId));
-    const costUsd = cost.totalCost;
+      promptSha256,
+      params: {
+        aspect: scene.aspect,
+        resolution: values.resolution,
+        references: references.length,
+        scene: scene.id,
+        ...(scene.specPath ? { spec: scene.specPath } : {}),
+      },
+    };
+    const submitted = Date.now();
+    let res;
+    try {
+      res = await image.generate({
+        model,
+        prompt: scene.renderPrompt,
+        references,
+        aspectRatio: scene.aspect,
+        resolution: values.resolution,
+        outputFormat: "png",
+      });
+    } catch (err) {
+      // a refused or filtered render can still be billed, so it goes in the books too
+      await recordImageCall({ ...call, ok: false, error: err, latencyMs: Date.now() - submitted });
+      throw err;
+    }
+    const latencyMs = Date.now() - submitted;
+    let written;
+    let costUsd;
+    let recorded;
+    // The call is paid for as soon as it returns, so it is recorded even if saving fails.
+    try {
+      writeFileSync(file, res.bytes);
+      written = file;
+    } finally {
+      const cost = await imageCost(res, (generationId) => image.generationCost(generationId)).catch(
+        () => ({}),
+      );
+      costUsd = cost.totalCost;
+      recorded = await recordImageCall({
+        ...call,
+        latencyMs,
+        requestId: res.generationId,
+        costUsd,
+        costBasis:
+          res.usage?.costUsd !== undefined
+            ? "provider response usage.cost"
+            : "provider generation record",
+        outputPath: written,
+      });
+    }
     const record = {
       id: scene.id,
       output: file,
@@ -207,7 +250,8 @@ const results = await executor.run(selected, async (scene) => {
       references: references.length,
       aspect: scene.aspect,
       spec: scene.specPath ?? null,
-      promptSha256: createHash("sha256").update(scene.renderPrompt).digest("hex"),
+      promptSha256,
+      ledger_event_id: recorded?.eventId ?? null,
     };
     calls.push(record);
     console.log(
@@ -248,25 +292,6 @@ writeFileSync(
     2,
   ),
 );
-
-for (const call of calls) {
-  await recordRender({
-    model,
-    resolution: values.resolution,
-    promptSha256: call.promptSha256,
-    params: {
-      aspect: call.aspect,
-      resolution: values.resolution,
-      references: call.references,
-      scene: call.id,
-      ...(call.spec ? { spec: call.spec } : {}),
-    },
-    generationId: call.requestId ?? null,
-    costUsd: call.costUsd ?? null,
-    outputPath: call.output,
-    idempotencyKey: null,
-  });
-}
 
 console.log(`\ngenerated: ${calls.length}/${selected.length}`);
 if (reported.length)
