@@ -345,34 +345,16 @@ if (!values.yes || values["dry-run"]) {
 
 mkdirSync(outDir, { recursive: true });
 
-// Image-to-video: a keyframe per scene, published to R2 so the provider can fetch it.
-// Without one the clip falls back to text-to-video, which is the drift we are fixing —
-// so say which mode is in force rather than silently degrading.
-let keyframeUrls = new Map();
-if (values.keyframes) {
-  const { publishFile } = await import(join(SKILLS, "studio-core", "scripts/lib/r2.mjs"));
-  const keyDir = values.keyframes;
-  const files = readdirSync(keyDir).filter((f) =>
-    [".png", ".jpg", ".jpeg", ".webp"].includes(extname(f).toLowerCase()),
-  );
-  console.log(`keyframes: ${files.length} in ${keyDir}`);
-  for (const scene of selected) {
-    const match = files.find((f) => f.replace(/\.[^.]+$/, "") === scene.id);
-    if (!match) {
-      console.log(`  ${scene.id.padEnd(12)} no keyframe — text-to-video fallback`);
-      continue;
-    }
-    const path = join(keyDir, match);
-    const contentType = match.endsWith(".png")
-      ? "image/png"
-      : match.endsWith(".webp")
-        ? "image/webp"
-        : "image/jpeg";
-    const key = `keyframes/${Date.now()}-${scene.id}${extname(match)}`;
-    const url = await publishFile({ path, key, contentType });
-    keyframeUrls.set(scene.id, url);
-    console.log(`  ${scene.id.padEnd(12)} keyframe -> ${url.slice(0, 70)}…`);
-  }
+// Image-to-video: each keyframe rides inline in the request as a data: URL, so the
+// still never has to be hosted anywhere.
+const MIME = { ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg" };
+const keyframeUrls = new Map();
+for (const scene of selected) {
+  const path = extrasById.get(scene.id).keyPath;
+  if (!path) continue;
+  const mime = MIME[extname(path).toLowerCase()];
+  keyframeUrls.set(scene.id, `data:${mime};base64,${readFileSync(path).toString("base64")}`);
+  console.log(`  ${scene.id.padEnd(12)} keyframe ${path}`);
 }
 
 const run = async (scene, runId) => {

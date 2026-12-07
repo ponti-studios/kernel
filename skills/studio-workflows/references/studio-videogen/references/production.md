@@ -71,11 +71,10 @@ Three fields decide the plan: `supported_durations` (clip limits), `supported_fr
 (`first_frame` / `last_frame` means image-to-video is available), `pricing_skus` (per-second rate,
 split by resolution and by audio on/off).
 
-**`frame_images` and `input_references` require a publicly downloadable HTTPS URL.** A local file path
-is rejected, so keyframe conditioning needs an asset-serving path before any of it can be promised.
-The cheapest path that needs no public bucket is a **presigned GET**: upload the still to S3-compatible
-storage (Cloudflare R2), hand the provider a time-limited signed URL, keep the object private. Recipe,
-credential shapes and the differential test that proves the signer: `keyframe-hosting-and-alignment.md`.
+**Keyframes need no hosting.** `clips.sh` sends each still inline as a `data:image/…;base64,` URL in
+`frame_images`. A bare local path is rejected. OpenRouter's docs only show `https://` examples and
+providers can differ, so if a model rejects the inline image, read the 400 body and pick another model
+rather than standing up storage. Details: `keyframes-and-alignment.md`.
 
 ## Pitfalls
 
@@ -90,10 +89,6 @@ credential shapes and the differential test that proves the signer: `keyframe-ho
   third shot. Verify with
   `ffmpeg -af silencedetect=noise=-35dB:d=0.25 -f null - narration.mp3` — every line should begin
   inside its own shot window.
-- **An API token is not an S3 access key.** Cloudflare R2 (and S3 generally) wants a 32-character
-  Access Key ID and a 64-character secret; a 34-character `ID…` value is the token's identifier and
-  the 53-character REST token cannot sign S3 requests at all. The error names the length, so read it
-  as a credential-shape problem rather than an endpoint problem.
 - **Native audio in AI clips is a trap for narrated work.** Speech welded into the clip cannot be
   reworded without regenerating the scene, and cannot be mixed under music with intent. Generate
   silent clips and lay narration separately.
@@ -110,7 +105,7 @@ credential shapes and the differential test that proves the signer: `keyframe-ho
 - **A clip that "worked" may not be anchored.** Confirm image-to-video actually conditioned the shot
   before judging the take: extract frame 0 and the last frame and compare both against the keyframe.
   Anchored looks like a few percent RMSE at frame 0 and a large divergence by the end — recipe in
-  `keyframe-hosting-and-alignment.md`.
+  `keyframes-and-alignment.md`.
 - **A video probe that returns a bare status hides the real failure.** Provider 4xx bodies carry the
   schema complaint; a swallowed body turns a wrong field name into an afternoon of guessing at a
   payload that was already correct.
@@ -121,6 +116,5 @@ credential shapes and the differential test that proves the signer: `keyframe-ho
 
 - `model-and-price-notes.md` — measured model table, billing behaviour, iteration
   economics, and the sources this order is distilled from.
-- `keyframe-hosting-and-alignment.md` — presigned-URL keyframe hosting (SigV4 without an
-  SDK, verified against the AWS CLI), audio-derived shot timing, per-shot narration alignment, and
+- `keyframes-and-alignment.md` — inline keyframes, audio-derived shot timing, per-shot narration alignment, and
   the free animatic recipe.
