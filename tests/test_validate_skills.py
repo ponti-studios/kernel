@@ -103,3 +103,17 @@ class PackageLinkTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AuthoredFilesTests(unittest.TestCase):
+    def test_leaves_out_installed_dependency_folders(self):
+        from scripts.validate_skills import authored_files
+
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "scripts" / "node_modules" / "dep").mkdir(parents=True)
+            (root / "scripts" / "node_modules" / "dep" / "README.md").write_text("[gone](docs/x.md)")
+            (root / "SKILL.md").write_text("entry")
+            (root / "scripts" / "tool.ts").write_text("code")
+            kept = sorted(path.relative_to(root).as_posix() for path in authored_files(root))
+            self.assertEqual(kept, ["SKILL.md", "scripts", "scripts/tool.ts"])

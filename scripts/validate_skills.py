@@ -63,6 +63,11 @@ def frontmatter_contract(values: dict[str, str]) -> list[str]:
     return errors
 
 
+def authored_files(root: Path):
+    """Every file a skill owns, leaving out installed dependency folders."""
+    return (path for path in root.rglob("*") if "node_modules" not in path.relative_to(root).parts)
+
+
 def local_link_errors(path: Path) -> list[str]:
     errors: list[str] = []
     # Vendored datasets (OWASP ASVS/MASVS/MASTG exports) reference upstream
@@ -109,9 +114,9 @@ def main(argv: list[str] | None = None) -> int:
             errors.append(f"{skill_dir.relative_to(ROOT)} has no SKILL.md")
             continue
         values, parse_errors = frontmatter(entrypoint)
-        nested = [p for p in skill_dir.rglob('SKILL.md') if p != entrypoint]
+        nested = [p for p in authored_files(skill_dir) if p.name == 'SKILL.md' and p != entrypoint]
         errors.extend(f"{p.relative_to(ROOT)}: nested discoverable skill; use WORKFLOW.md" for p in nested)
-        errors.extend(f"{p.relative_to(ROOT)}: symlink is not a portable package resource" for p in skill_dir.rglob('*') if p.is_symlink())
+        errors.extend(f"{p.relative_to(ROOT)}: symlink is not a portable package resource" for p in authored_files(skill_dir) if p.is_symlink())
         errors.extend(f"{entrypoint.relative_to(ROOT)}: {error}" for error in parse_errors)
         errors.extend(
             f"{entrypoint.relative_to(ROOT)}: {error}" for error in frontmatter_contract(values)
@@ -123,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
             errors.append(f"duplicate skill name: {declared}")
         seen_names.add(declared)
         errors.extend(local_link_errors(entrypoint))
-        for markdown in skill_dir.rglob("*.md"):
+        for markdown in (p for p in authored_files(skill_dir) if p.suffix == ".md"):
             if markdown != entrypoint:
                 errors.extend(local_link_errors(markdown))
 
