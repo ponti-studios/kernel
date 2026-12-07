@@ -72,14 +72,22 @@ let open = null; // { path, db } — one connection per process and root
 function openStore() {
   const r = roots();
   if (open && open.path === r.indexPath) return open.db;
-  if (open) open.db.close();
+  // Forget the old connection first: if the new one fails to open, nothing may
+  // keep pointing at a closed database.
+  open?.db.close();
+  open = null;
   mkdirSync(r.root, { recursive: true });
   mkdirSync(r.blobDir, { recursive: true });
   const db = new DatabaseSync(r.indexPath);
-  db.exec("pragma journal_mode = wal; pragma busy_timeout = 5000;");
-  db.exec(STORE_SCHEMA);
+  try {
+    db.exec("pragma busy_timeout = 5000; pragma journal_mode = wal;");
+    db.exec(STORE_SCHEMA);
+    importLegacy(db, r.legacyDir);
+  } catch (err) {
+    db.close();
+    throw err;
+  }
   open = { path: r.indexPath, db };
-  importLegacy(db, r.legacyDir);
   return db;
 }
 
@@ -268,11 +276,13 @@ export function registerAsset(input, { copyBlob = false } = {}) {
   const digest = input.sha256 ?? sha256File(input.path);
   const db = openStore();
   const existing = latestAsset(db, digest);
+  // a file registered before it moves into place is listed where it will end up
+  const shown = input.display_path ?? input.path;
 
   if (existing) {
     const display = new Set(existing.display_paths ?? []);
-    if (!display.has(input.path)) {
-      display.add(input.path);
+    if (!display.has(shown)) {
+      display.add(shown);
       const merged = { ...existing, display_paths: [...display] };
       insertAsset(db, merged);
       return { asset: merged, duplicate: true };
@@ -292,13 +302,13 @@ export function registerAsset(input, { copyBlob = false } = {}) {
   const asset = {
     v: LEDGER_VERSION,
     sha256: digest,
-    kind: input.kind ?? guessKind(input.path),
-    mime: input.mime ?? guessMime(input.path),
+    kind: input.kind ?? guessKind(shown),
+    mime: input.mime ?? guessMime(shown),
     bytes: input.bytes ?? readFileSync(input.path).length,
     dims: input.dims ?? null,
     duration_s: input.duration_s ?? null,
     blob: blobPath,
-    display_paths: [input.path],
+    display_paths: [shown],
     created_ts: input.created_ts ?? new Date().toISOString(),
     run_id: input.run_id ?? null,
     model: input.model ?? null,

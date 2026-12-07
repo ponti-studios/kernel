@@ -35,17 +35,18 @@ describe("image ledger bridge", () => {
       model: "m",
       promptSha256: "hash",
       params: {},
-      generationId: "g",
+      requestId: "g",
+      costBasis: "provider generation record",
       outputPath: "/tmp/out.png",
     };
-    const priced = await bridge.recordRender({ ...base, costUsd: 0.042 });
+    const priced = await bridge.recordImageCall({ ...base, costUsd: 0.042 });
     assert.deepEqual(priced.cost, {
       usd: 0.042,
       source: "reported",
       price_book: "test",
       basis: "provider generation record",
     });
-    const unpriced = await bridge.recordRender({ ...base, costUsd: null });
+    const unpriced = await bridge.recordImageCall({ ...base, costUsd: null });
     assert.deepEqual(unpriced.cost, {
       usd: null,
       source: "unknown",

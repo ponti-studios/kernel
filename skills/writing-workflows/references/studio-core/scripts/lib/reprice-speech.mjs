@@ -6,8 +6,6 @@ import { generationCost } from "./speech.mjs";
 import { appendEvent as defaultAppend, readEvents as defaultRead } from "./ledger.mjs";
 import { PRICE_BOOK } from "./prices.mjs";
 
-const SPEECH_TOOL = "studio-speech";
-
 export async function repriceSpeech({
   apiKey,
   dryRun = false,
@@ -21,7 +19,7 @@ export async function repriceSpeech({
   const repriced = new Set(events.filter((e) => e.kind === "repricing").map((e) => e.ref));
   const gaps = events.filter(
     (e) =>
-      e.tool === SPEECH_TOOL &&
+      e.provider === "openrouter" &&
       e.stage === "speech" &&
       e.kind !== "repricing" &&
       e.cost?.usd == null &&
@@ -40,7 +38,7 @@ export async function repriceSpeech({
       appendEvent({
         kind: "repricing",
         ref: gap.id,
-        tool: SPEECH_TOOL,
+        tool: gap.tool,
         stage: "speech",
         provider: gap.provider,
         model: gap.model,

@@ -39,6 +39,12 @@ describe("repriceSpeech", () => {
     );
   });
 
+  it("reprices speech from any studio tool and keeps that tool's name", async () => {
+    const ledger = fakeLedger([gap("vo", { tool: "studio-videogen" })]);
+    await repriceSpeech({ apiKey: "k", ...ledger, lookup: async () => 0.001 });
+    assert.equal(ledger.appended[0].tool, "studio-videogen");
+  });
+
   it("leaves a call unpriced, and says so, when its record never appears", async () => {
     const ledger = fakeLedger([gap("late")]);
     const result = await repriceSpeech({ apiKey: "k", ...ledger, lookup: async () => undefined });
@@ -54,10 +60,10 @@ describe("repriceSpeech", () => {
     assert.equal(ledger.appended.length, 1);
   });
 
-  it("skips calls that already have a cost, other tools, and non-speech events", async () => {
+  it("skips calls that already have a cost, have no id, or are not speech", async () => {
     const ledger = fakeLedger([
       gap("priced", { cost: { usd: 0.01, source: "reported" } }),
-      gap("other", { tool: "studio-imagegen" }),
+      gap("elsewhere", { provider: "other" }),
       gap("image", { stage: "render" }),
       gap("no-id", { provider_request_id: null }),
     ]);

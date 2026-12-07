@@ -164,9 +164,10 @@ export class OpenRouterVideoModel {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     let submitted;
+    let usage;
     try {
       submitted = await this.submit(input, { signal: controller.signal });
-      let usage = submitted.usage;
+      usage = submitted.usage;
       for (;;) {
         const job = await this.poll(submitted.pollingUrl, { signal: controller.signal });
         usage = mergeUsage(usage, job.usage);
@@ -189,8 +190,10 @@ export class OpenRouterVideoModel {
     } catch (cause) {
       if (controller.signal.aborted) {
         const detail = submitted ? `job ${submitted.id}` : "submission";
-        throw new OpenRouterVideoError("timeout", `${detail} timed out; check provider status and usage before retrying`);
+        const timeout = new OpenRouterVideoError("timeout", `${detail} timed out; check provider status and usage before retrying`);
+        throw Object.assign(timeout, { jobId: submitted?.id });
       }
+      if (submitted) Object.assign(cause, { jobId: submitted.id, usage });
       throw cause;
     } finally {
       clearTimeout(timer);

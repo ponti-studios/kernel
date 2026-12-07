@@ -125,20 +125,28 @@ export class OpenRouterSpeechModel {
       response.headers.get("X-Generation-Id") ??
       response.headers.get("x-generation-id") ??
       undefined;
+    // Past this point the call may be billed, so errors carry the id that proves it.
+    const billed = (error) => Object.assign(error, { providerRequestId });
     let audio = new Uint8Array(await response.arrayBuffer());
     if (audio.length === 0) {
-      throw new OpenRouterSpeechError("empty", "speech returned no audio");
+      throw billed(new OpenRouterSpeechError("empty", "speech returned no audio"));
     }
     let format = requested;
     if (requested === "pcm" && !input.responseFormat) {
       // 16-bit samples are two bytes each, so an odd length is not the format we asked for.
       if (audio.length % 2 !== 0) {
-        throw new OpenRouterSpeechError(
-          "format",
-          `pcm length ${audio.length} is not a whole number of 16-bit samples`,
+        throw billed(
+          new OpenRouterSpeechError(
+            "format",
+            `pcm length ${audio.length} is not a whole number of 16-bit samples`,
+          ),
         );
       }
-      audio = this.#toMp3(audio, pcmFormat(response.headers.get("content-type") ?? ""));
+      try {
+        audio = this.#toMp3(audio, pcmFormat(response.headers.get("content-type") ?? ""));
+      } catch (error) {
+        throw billed(error);
+      }
       format = "mp3";
     }
     return {

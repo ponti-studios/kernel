@@ -4,7 +4,12 @@
 import { writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { recordSpeech } from "./ledger-bridge.mjs";
-import { OpenRouterSpeechModel, checkVoice, generationCost } from "./speech.mjs";
+import {
+  OpenRouterSpeechError,
+  OpenRouterSpeechModel,
+  checkVoice,
+  generationCost,
+} from "./speech.mjs";
 
 const TOOL = "studio-speech";
 
@@ -15,6 +20,7 @@ export function usage(message) {
 /**
  * payload: { text, out, voice?, model?, responseFormat? }
  * deps:    { apiKey, defaults: { model, voice }, fetchImpl?, record?, toMp3? }
+ * Every call that reaches the provider is recorded, including ones that fail.
  */
 export async function speak(payload, { apiKey, defaults, fetchImpl = globalThis.fetch, record = recordSpeech, toMp3 }) {
   if (!payload.out) throw usage("out is required");
@@ -25,24 +31,33 @@ export async function speak(payload, { apiKey, defaults, fetchImpl = globalThis.
   const voice = payload.voice ?? defaults.voice;
   checkVoice(model, voice);
   const text = (payload.text ?? "").trim();
+  if (!text) throw new OpenRouterSpeechError("empty", "nothing to synthesize");
   const speechModel = new OpenRouterSpeechModel(apiKey, fetchImpl, toMp3);
-  const result = await speechModel.synthesize({
-    model,
-    voice,
-    text,
-    responseFormat: payload.responseFormat,
-    instructions: payload.instructions,
-  });
-  await writeFile(payload.out, result.audio);
+  const call = { tool: TOOL, model, voice, text };
+  const started = Date.now();
+  let result;
+  try {
+    result = await speechModel.synthesize({
+      model,
+      voice,
+      text,
+      responseFormat: payload.responseFormat,
+      instructions: payload.instructions,
+    });
+    await writeFile(payload.out, result.audio);
+  } catch (error) {
+    const generationId = result?.providerRequestId ?? error.providerRequestId;
+    await record({ ...call, ok: false, error, latencyMs: Date.now() - started, generationId });
+    throw error;
+  }
+  const latencyMs = Date.now() - started;
 
   // The generation record can lag the response, so the cost may be unknown; the
   // ledger keeps that call as unpriced rather than inventing a price.
   const costUsd = await generationCost(result.providerRequestId, apiKey, fetchImpl);
   const recorded = await record({
-    tool: TOOL,
-    model,
-    voice,
-    text,
+    ...call,
+    latencyMs,
     generationId: result.providerRequestId,
     costUsd,
     outputPath: payload.out,
