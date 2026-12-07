@@ -9,7 +9,7 @@ applies_to:
   - "ponti-studios/**"
 status: active
 visibility: private
-owner: charlesponti
+owner: maintainer
 tags: [ponti-studios, projects, frontmatter, metadata]
 updated: 2026-08-25
 ---
@@ -37,7 +37,7 @@ Optional project fields:
 ```yaml
 repository: <path-to-repo>
 canonical_docs: <path-to-repo>/README.md
-owner: charlesponti
+owner: maintainer
 client: <client-or-null>
 start_date: YYYY-MM-DD
 end_date: YYYY-MM-DD

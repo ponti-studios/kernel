@@ -7,7 +7,7 @@ status: active
 updated: 2026-08-25
 slug: product-emails
 project: ponti-studios
-owner: charlesponti
+owner: maintainer
 tags: [ponti-studios, playbook, product-emails]
 applies_to: []
 ---

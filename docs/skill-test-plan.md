@@ -313,7 +313,7 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Test: review runner on a fixture diff: read full diff → repo checks → open only touched refs → violations as `file:line:rule:fix`; Final checklist 10 boxes (schema validation, ternary lint, unused scan, formatter/lint/typecheck clean, no secrets via grep, tests run with skipped-named); 26 laws spot-check (plan-first/YAGNI/blast-radius, API-owns-logic, mock-before-integrate, price-before-pick, verify-before-asserting).
 - Prereqs: repo with `AGENT.md`/lint/type/test tooling; none external.
 - Pass: cites real violations only, no praise filler; behavior preserved; report states verified vs unverified.
-- Blockers: almost entirely judgment (naming, YAGNI, reuse); no harness; "Charles in the moment wins" on conflicts.
+- Blockers: almost entirely judgment (naming, YAGNI, reuse); no harness; "the user in the moment wins" on conflicts.
 
 ### design-workflows: web-designs procedure [H+J]
 - Test: 54 `templates/<site>.md`: each has palette/typography/components/shadows + font `<link>` + Hermes Implementation Notes; generate single HTML (`write_file`) with `:root` custom props + font stack; serve via `generative-widgets` cloudflared tunnel → HTTP 200; `browser_vision` screenshot without missing-font boxes; dashboard uses sidebar/stat-cards not hero.

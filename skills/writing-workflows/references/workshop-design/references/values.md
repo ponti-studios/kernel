@@ -2,12 +2,12 @@
 domains:
   - "general"
 end_date: ongoing
-owner: charlesponti
+owner: maintainer
 project: unknown
 start_date: 2026-02-12T00:00:00Z
 status: active
 team:
-  - "charlesponti"
+  - "maintainer"
 type: technical
 tags:
   - "technical"

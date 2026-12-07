@@ -2,7 +2,7 @@
 name: uber-eats
 description: "Order food for delivery on Uber Eats in the user's own Chrome session: find the best store for a cuisine, build a vegetarian basket for two at £35–45, take the bundle deals, then stop at the payment screen with the total and ETA for a yes or no. Use whenever the user asks to order takeaway, dinner or food, names a cuisine or dish (Indian, Thai, Chinese, sushi, ramen, tacos, burritos, burgers, falafel, pizza, curry, noodles), says 'order me something', 'get us dinner', '/uber-eats', or asks what to get from a delivery app — even when they never say Uber Eats."
 version: 0.1.0
-author: Charles Ponti, Hermes Agent
+author: Hermes Agent
 license: MIT
 platforms: [macos]
 metadata:

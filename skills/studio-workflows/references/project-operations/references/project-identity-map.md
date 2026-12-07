@@ -8,7 +8,7 @@ updated: 2026-08-25
 slug: ponti-studios-project-identity-map
 description: Canonical identities, aliases, ownership boundaries, and migration destinations for the studio project archive.
 project: ponti-studios
-owner: charlesponti
+owner: maintainer
 tags: [ponti-studios, projects, identity, migration]
 applies_to:
   - "ponti-studios/**"
@@ -63,7 +63,6 @@ Project state belongs in metadata, not in the path. Every canonical project gets
 | `11-lumina`          | Lumina             | EdTech Platform Rebuild                              | Client work                             | archived  | `projects/lumina/`                                      | high       |
 | `altar`              | Altar              | Real Estate Discovery                                | Ponti Studios venture                   | active    | `projects/altar/`                                       | high       |
 | `career`             | Career             | Guild, Vouch, Crafd, job-scrape                      | Hominem product surface                 | active    | `projects/hominem/surfaces/career/` (`surface: career`) | high       |
-| `charlesponti`       | Charles Ponti      | Personal site / identity surface                     | Personal studio surface                 | active    | `projects/charlesponti/`                                | medium     |
 | `common-goods`       | Common Goods       | Los Angeles, clothing, food, home goods              | Ponti Studios venture / brand           | active    | `projects/common-goods/` (`series: los-angeles`)        | high       |
 | `commune`            | Commune            | —                                                    | Ponti Studios product                   | active    | `projects/commune/`                                     | high       |
 | `earth`              | Meridian           | Earth, Rocco                                         | Ponti Studios product                   | active    | `projects/meridian/`                                    | medium     |

@@ -15,7 +15,7 @@ Follow the user's current instructions and the target repository's conventions b
 - [Swift package verification](references/swift-package/WORKFLOW.md) — a package shared by a Mac app and an iPhone app, and the false "build complete" that proves nothing about iOS.
 - [macOS app work](references/macos-app/WORKFLOW.md) — building or changing a macOS app, menu bar/accessory apps above all: SwiftPM + AppKit bundles, hotkeys, mic capture, TCC, settings windows, Liquid Glass, and verifying a GUI you cannot screenshot.
 - [macOS distribution](references/macos-distribution/WORKFLOW.md) — Developer ID, hardened runtime, notarization, DMG, Sparkle and licensing for apps sold outside the App Store.
-- [Swift style](references/swift-style/WORKFLOW.md) — Charles's Swift rules: naming, access control, value types, isolation, library-grade API design. Load it before writing or reviewing Swift.
+- [Swift style](references/swift-style/WORKFLOW.md) — the user's Swift rules: naming, access control, value types, isolation, library-grade API design. Load it before writing or reviewing Swift.
 
 Releasing an iOS app to TestFlight is the executable `ship-ios` package, which project automation installs and pins separately. This router does not restate that pipeline.
 

@@ -2,7 +2,7 @@
 name: linear-tickets
 description: "Use when creating or updating Linear issues."
 version: 1.0.0
-author: Charles Ponti, Hermes Agent
+author: Hermes Agent
 license: MIT
 platforms: [macos, linux]
 metadata:

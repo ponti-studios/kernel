@@ -6,7 +6,7 @@ scope: writing-documentation
 status: active
 updated: 2026-08-25
 slug: ponti-studios-documentation-system
-owner: charlesponti
+owner: maintainer
 applies_to: []
 ---
 

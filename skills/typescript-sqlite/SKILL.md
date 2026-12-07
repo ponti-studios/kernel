@@ -2,7 +2,7 @@
 name: typescript-sqlite
 description: "SQLite in TypeScript: node:sqlite, Kysely, memory systems."
 version: 0.1.0
-author: Charles Ponti, Hermes Agent
+author: Hermes Agent
 license: MIT
 platforms: [macos, linux]
 metadata:
@@ -305,18 +305,18 @@ private isSupersede(candidate: VGCandidate, incumbent: Memory): boolean {
 
 **Pitfall:** The `findNeighbours` function returns ALL active memories (not just same-slot) when the candidate has no slot or when querying across slots. The `isSupersede` check is the ONLY gate preventing cross-slot supersession. If it's missing, the sleep job and extraction pipeline will silently merge unrelated memories.
 
-**Symptom:** User says "My name is Charles and I live in London." The name memory gets superseded by the home_city memory, so retrieval for "What is my name?" returns nothing.
+**Symptom:** User says "My name is Alex and I live in London." The name memory gets superseded by the home_city memory, so retrieval for "What is my name?" returns nothing.
 
 ## Memory Value Text: Atomic Claim Sentences
 
 When extracting memories from conversations, `value_text` should be an **atomic claim sentence**, not a raw value:
 
-- ✅ `"The user's name is Charles."` — self-contained claim
+- ✅ `"The user's name is Alex."` — self-contained claim
 - ✅ `"The user lives in London."` — self-contained claim
-- ❌ `"Charles"` — ambiguous without context
+- ❌ `"Alex"` — ambiguous without context
 - ❌ `"London"` — ambiguous without context
 
-**Why:** The retrieval system returns claim sentences to the LLM, which synthesizes the final answer. A bare value loses the semantic relationship (is it a name? a city? a company?). The LLM can easily extract "Charles" from "The user's name is Charles."
+**Why:** The retrieval system returns claim sentences to the LLM, which synthesizes the final answer. A bare value loses the semantic relationship (is it a name? a city? a company?). The LLM can easily extract "Alex" from "The user's name is Alex."
 
 **Pitfall:** If you change the extraction prompt to produce raw values, the LLM reading the context block won't know what the value refers to. Keep claim sentences for atomicity.
 
@@ -533,10 +533,10 @@ For each matched entity, the system traverses 2 hops to find related entities an
 **Pattern:**
 
 ```typescript
-const ctx = seme.retrieveContext("s2", "Charles");
+const ctx = seme.retrieveContext("s2", "Alex");
 // ctx.graph_summary = {
-//   entities: [{ name: 'Charles', type: 'person' }],
-//   relationships: [{ relation_type: 'works_at', source: 'Charles', target: 'Ponti Studios' }]
+//   entities: [{ name: 'Alex', type: 'person' }],
+//   relationships: [{ relation_type: 'works_at', source: 'Alex', target: 'Acme' }]
 // }
 ```
 

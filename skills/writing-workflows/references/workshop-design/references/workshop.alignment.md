@@ -2,12 +2,12 @@
 domains:
   - "general"
 end_date: ongoing
-owner: charlesponti
+owner: maintainer
 project: unknown
 start_date: 2026-02-12T00:00:00Z
 status: active
 team:
-  - "charlesponti"
+  - "maintainer"
 type: technical
 tags:
   - "technical"
@@ -304,7 +304,7 @@ Help the team develop better communication practices.
 
 Ready to resolve conflicts and align your team?
 
-1. [Schedule a confidential call](mailto:charles@ponti.io)
+1. Schedule a confidential call
 2. Share the nature of the misalignment (confidentially)
 3. We'll design the right workshop format
 4. We'll facilitate the difficult conversations

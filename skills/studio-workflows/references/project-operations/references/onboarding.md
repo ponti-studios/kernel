@@ -7,7 +7,7 @@ status: active
 updated: 2026-08-25
 slug: onboarding
 project: ponti-studios
-owner: charlesponti
+owner: maintainer
 tags: [ponti-studios, playbook, onboarding]
 applies_to: []
 ---

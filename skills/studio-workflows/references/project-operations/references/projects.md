@@ -37,7 +37,6 @@ Ponti Studios runs on a four-lane model: **Studio Platform** (compounding intern
 | `toolbox`          | Rust/Go/Swift/Python/TS | Supporting   | Polyglot CLI and local-app monorepo                          |
 | `public-data`      | TypeScript              | Supporting   | Public reference-data build and publishing pipeline          |
 | `pipeline`         | Python                  | Experimental | Architecture-first content-production scaffold               |
-| `charlesponti`     | —                       | Brand        | Public brand/profile site                                    |
 
 ---
 

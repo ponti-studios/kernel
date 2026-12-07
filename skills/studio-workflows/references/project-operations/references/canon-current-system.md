@@ -7,7 +7,7 @@ scope: understanding-current-operations
 status: active
 updated: 2026-08-25
 slug: ponti-studios-current-system
-owner: charlesponti
+owner: maintainer
 applies_to: []
 ---
 
@@ -49,7 +49,6 @@ Toolbox / Pipeline / Public Data → supporting workflows
 - Toolbox — local CLIs and applications.
 - Public Data — reference dataset build and publication.
 - Pipeline — experimental content-production scaffold.
-- Charles Ponti — public brand and portfolio surface.
 
 ## Ownership rule
 

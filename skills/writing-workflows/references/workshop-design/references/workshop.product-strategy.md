@@ -2,12 +2,12 @@
 domains:
   - "general"
 end_date: ongoing
-owner: charlesponti
+owner: maintainer
 project: unknown
 start_date: 2026-02-12T00:00:00Z
 status: active
 team:
-  - "charlesponti"
+  - "maintainer"
 type: strategy
 tags:
   - "strategy"
@@ -232,7 +232,7 @@ _"The forced prioritization exercises were brutal but necessary. We finally made
 
 Ready to gain strategic clarity on your product direction?
 
-1. [Schedule a discovery call](mailto:charles@ponti.io)
+1. Schedule a discovery call
 2. We'll discuss your specific challenges
 3. We'll customize the agenda for your needs
 4. We'll find a date that works

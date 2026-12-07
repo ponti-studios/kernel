@@ -8,7 +8,7 @@ updated: 2026-08-25
 slug: hiring-principles-ponti-studios
 description: How Ponti Studios evaluates and hires people across disciplines.
 project: ponti-studios
-owner: charlesponti
+owner: maintainer
 tags: [ponti-studios, playbook, hiring]
 applies_to: []
 ---

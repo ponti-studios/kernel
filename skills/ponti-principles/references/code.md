@@ -1,6 +1,6 @@
 # Code, any language
 
-Marked _(word)_ when it is Charles's own instruction, _(inferred)_ when read from his reviews.
+Marked _(word)_ when it is the user's own instruction, _(inferred)_ when read from their reviews.
 
 ## Scope and size
 
@@ -9,7 +9,7 @@ Marked _(word)_ when it is Charles's own instruction, _(inferred)_ when read fro
 - **One-liner solutions** whenever they stay readable. Fewer lines beat more structure. A one-liner
   that hides a decision becomes a named function instead. _(word)_
 - **Do not build for hypothetical scale.** Design for the size the product is meant to reach, not a
-  stress-test number. If a cap or limit is coming, assume it, but do not build the limits until he
+  stress-test number. If a cap or limit is coming, assume it, but do not build the limits until they
   opens that discussion. _(word)_
 - **Delete, do not comment out.** Dead code, unused exports, stale files and unreferenced
   dependencies go. No compatibility alias inside an app; only a published library protects callers.

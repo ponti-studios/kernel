@@ -40,10 +40,10 @@ Pick the reference that matches the task and follow it end-to-end.
   reversible mid-motion.
 - **Reduced motion and hover gating ship with the animation**, not as a
   follow-up.
-- **Exception: Charles's recorded personal rules.** In Charles's own projects,
+- **Exception: the user's recorded personal rules.** In the user's own projects,
   a motion rule recorded in kernel-design's
   [personal-style-rules.md](../kernel-design/references/personal-style-rules.md)
   wins over the rules above where they conflict (for example the "Settle"
   form-message motion, which animates height and exits with a 250ms ease-in).
-  Apply it only where it speaks to the task, and only in his projects; everywhere
+  Apply it only where it speaks to the task, and only in their projects; everywhere
   else these rules stand.

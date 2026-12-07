@@ -6,7 +6,7 @@ scope: idea-bets
 status: active
 updated: 2026-08-26
 slug: bet-template
-owner: charlesponti
+owner: <github username>
 project: { { project } }
 stage: exploration
 status: draft

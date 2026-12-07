@@ -18,7 +18,7 @@ test('assemble and deliver keep scene audio and reject truncation', () => {
     const video = join(dir,'cut.mp4'); const env = {STUDIO_USAGE_DIR: join(dir,'usage')};
     let r = run(join(scripts,'assemble.sh'), ['--clips',clips,'--voiceover',vo,'--scenes',scenes,'--out',video], env);
     assert.equal(r.status, 0, r.stderr + r.stdout);
-    const quotedClips = join(dir, "Charlie’s 'clips'"); mkdirSync(quotedClips);
+    const quotedClips = join(dir, "Sam’s 'clips'"); mkdirSync(quotedClips);
     copyFileSync(join(clips,'one.mp4'), join(quotedClips,'one.mp4'));
     r = run(join(scripts,'assemble.sh'), ['--clips',quotedClips,'--voiceover',vo,'--scenes',scenes,'--out',join(dir,'quoted.mp4')], env);
     assert.equal(r.status,0,r.stderr+r.stdout);

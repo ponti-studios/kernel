@@ -1,6 +1,6 @@
 # Product, UI copy, motion, design files
 
-Thames-derived, written to apply to any product Charles builds. Check a design or PRD against this
+Thames-derived, written to apply to any product the user builds. Check a design or PRD against this
 list, name the principles it leans on, and say where it bends one.
 
 ## Experience
@@ -54,12 +54,12 @@ Never change code for a feature until its design is agreed.
 1. Make **at least three radically different options** (a different idea, not a different colour or
    spacing). Put them in the feature's "Options considered" section. For animation needing live
    playback, make alternatives in the motion lab and link the study.
-2. He chooses. Keep every option where it is, label the chosen one "(A chosen)", and update the
+2. The user chooses. Keep every option where it is, label the chosen one "(A chosen)", and update the
    built screens (all states, every screen the feature touches) to show only the agreed design.
    Controls used by more than one feature go in Components. Record timing and easing for motion.
 3. Only then change code. If code needs something the design does not show, go back to the design.
 
-- Build the options so he can **feel** them — runnable, not described: "build all three so i can feel
+- Build the options so the user can **feel** them — runnable, not described: "build all three so i can feel
   them". They are throwaway prototypes; production code waits for the pick.
 - Exempt: a bug fix with no visible change. Not exempt: any change to how something looks, however
   small. Say what the three directions would be and ask which.
@@ -83,7 +83,7 @@ design-first rules already stated above are the same rules; these are the ones s
 - **Uniform grids, fixed at the container.** All cards and posters the same height, handled by grid/flex
   children — never by patching individual cards.
 - **Micro-typography is specified.** Small, tight, phone-first text and padding; measurements and labels in
-  light weight at the exact sizes he gives. Components must not be massive.
+  light weight at the exact sizes they give. Components must not be massive.
 - **Motion shows cause and effect** — tokens appear as the cursor moves, a pen draws the line as it
   travels, animation starts when the component is in view. If a rebuild drops a signature effect (hover
   mouse-tracking), that is a regression: restore it.

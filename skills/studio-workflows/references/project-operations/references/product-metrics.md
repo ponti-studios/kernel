@@ -7,7 +7,7 @@ status: active
 updated: 2026-08-25
 slug: product-metrics
 project: ponti-studios
-owner: charlesponti
+owner: maintainer
 tags: [ponti-studios, playbook, product-metrics]
 applies_to: []
 ---

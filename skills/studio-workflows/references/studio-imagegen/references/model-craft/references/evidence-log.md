@@ -313,13 +313,13 @@ models rendered the specified geometry correctly.
 
 ## Reference strategy — one turnaround sheet vs derived per-role crops
 
-**2026-10-24 · qwen/qwen-image-2.1-turbo · 2K · 7 scenes × 2 arms · $0.2576 · judged by Charles, blind**
+**2026-10-24 · qwen/qwen-image-2.1-turbo · 2K · 7 scenes × 2 arms · $0.2576 · judged by the user, blind**
 
 Same prompt per scene in both arms; only the attached references differed. Arm A attached the
 per-role crops (identity + full-body, Character C's combined plate); arm B attached one multi-angle
 turnaround sheet per character.
 
-Charles's blind picks: turnaround 5, plates 1, no preference 1. The single plates win was
+The user's blind picks: turnaround 5, plates 1, no preference 1. The single plates win was
 Character C + Character D together — the one pairing where the combined plate packs mask + hands + outfit +
 proportions into one slot. The tie was the three-character frame.
 

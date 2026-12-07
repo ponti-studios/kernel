@@ -91,9 +91,9 @@ when:
 
 ### Memory Value Format
 
-- `value_text` is an atomic claim sentence (e.g., 'The user's name is Charles.'), not a raw value.
+- `value_text` is an atomic claim sentence (e.g., 'The user's name is Alex.'), not a raw value.
 - This is intentional: self-contained claims give the LLM full context during retrieval.
-- Raw values ('Charles') are ambiguous without predicate context.
+- Raw values ('Alex') are ambiguous without predicate context.
 
 ### Long Message Extraction
 

@@ -2,12 +2,12 @@
 domains:
   - "general"
 end_date: ongoing
-owner: charlesponti
+owner: maintainer
 project: unknown
 start_date: 2026-02-12T00:00:00Z
 status: active
 team:
-  - "charlesponti"
+  - "maintainer"
 type: technical
 tags:
   - "technical"
@@ -305,7 +305,7 @@ Turn prototype into a buildable specification.
 
 Ready to test your big idea in just one week?
 
-1. [Schedule a sprint planning call](mailto:charles@ponti.io)
+1. Schedule a sprint planning call
 2. Identify your sprint challenge
 3. Assemble your team
 4. Block the calendar

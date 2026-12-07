@@ -8,7 +8,7 @@ status: active
 updated: 2026-08-25
 slug: ponti-studios-mottos
 project: ponti-studios
-owner: charlesponti
+owner: maintainer
 applies_to: []
 ---
 

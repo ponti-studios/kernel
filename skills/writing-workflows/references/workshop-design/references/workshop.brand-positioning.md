@@ -2,12 +2,12 @@
 domains:
   - "general"
 end_date: ongoing
-owner: charlesponti
+owner: maintainer
 project: unknown
 start_date: 2026-02-12T00:00:00Z
 status: active
 team:
-  - "charlesponti"
+  - "maintainer"
 type: technical
 tags:
   - "technical"
@@ -319,7 +319,7 @@ Complete brand guidelines document.
 
 Ready to find your unique voice?
 
-1. [Schedule a brand discovery call](mailto:charles@ponti.io)
+1. Schedule a brand discovery call
 2. Share your brand challenges
 3. We'll customize the workshop
 4. We'll facilitate the session

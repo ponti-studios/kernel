@@ -39,8 +39,8 @@ corrected.
 
 ## Apple platform behaviour
 
-- The Watch is a remote for the phone unless Charles says otherwise. Do not add Watch screens for
-  features he scoped to the phone (Memory is phone-only, 2026-10-10).
+- The Watch is a remote for the phone unless the user says otherwise. Do not add Watch screens for
+  features the user scoped to the phone (Memory is phone-only, 2026-10-10).
 - Test the phone and Watch together, on a real walk, once the Watch has caught up. Do not ask for
   phone-only device testing as a next step. _(word, 2026-10-10)_
 - Never open the microphone by itself and never decide a person has finished talking. The person

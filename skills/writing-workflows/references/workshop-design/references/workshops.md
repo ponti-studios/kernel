@@ -2,12 +2,12 @@
 domains:
   - "general"
 end_date: ongoing
-owner: charlesponti
+owner: maintainer
 project: unknown
 start_date: 2026-02-12T00:00:00Z
 status: active
 team:
-  - "charlesponti"
+  - "maintainer"
 type: technical
 tags:
   - "technical"
@@ -213,7 +213,7 @@ Workshops work best when there's a real problem to solve and real people ready t
 
 **Ready to book a workshop?**
 
-1. [Schedule a call](mailto:charles@ponti.io) to discuss your challenge
+1. Schedule a call to discuss your challenge
 2. We'll recommend the right workshop format
 3. We'll design a custom agenda
 4. We'll facilitate the session

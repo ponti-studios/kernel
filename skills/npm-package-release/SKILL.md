@@ -2,7 +2,6 @@
 name: npm-package-release
 description: "Use when publishing or migrating an npm package, wiring GitHub Packages for a scope, or debugging pnpm/npm registry auth in CI, Docker or Fly builds."
 version: 1.0.0
-author: Charles
 license: MIT
 platforms: [macos, linux]
 metadata:
@@ -92,7 +91,7 @@ retired (no account, no tokens, deprecation notices only).
 
 12. **Deprecating on the old registry needs a live login there.** CI OIDC publishing
     means local tokens rot. If a deprecation can't be automated, name it as an
-    explicit leftover for Charles with the exact command ready — don't let it
+    explicit leftover for the user with the exact command ready — don't let it
     silently drop.
 
 ## Procedure

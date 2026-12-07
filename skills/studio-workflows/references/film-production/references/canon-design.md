@@ -9,7 +9,7 @@ updated: 2026-08-25
 slug: ponti-studios-design-playbook
 description: Operational standards for designing products, interfaces, environments, and visual systems.
 project: ponti-studios
-owner: charlesponti
+owner: maintainer
 tags: [ponti-studios, playbook, design]
 applies_to: []
 ---

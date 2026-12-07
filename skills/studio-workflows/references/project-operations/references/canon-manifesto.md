@@ -8,7 +8,7 @@ status: active
 updated: 2026-08-25
 slug: manifesto-ponti-studios
 description: Why Ponti Studios exists, what it is building toward, and how it works.
-owner: charlesponti
+owner: maintainer
 applies_to: []
 ---
 

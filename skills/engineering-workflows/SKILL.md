@@ -33,6 +33,6 @@ Follow the user's current instructions and the target repository's conventions b
 - [Agent knowledge loops](references/agent-knowledge-loops/WORKFLOW.md): turning agent task evidence into checked repo rules
 - [LLM-based structured data extraction](references/llm-structured-extraction/WORKFLOW.md): designing LLM extraction of memories, entities and relationships into a validated store
 
-For root-cause debugging, use systematic-debugging. For test-first implementation, use test-driven-development. For iOS releases and TestFlight, use ship-ios. For the engineering laws behind Charles's code, use ponti-principles; they take precedence over defaults here.
+For root-cause debugging, use systematic-debugging. For test-first implementation, use test-driven-development. For iOS releases and TestFlight, use ship-ios. For the engineering laws behind the user's code, use ponti-principles; they take precedence over defaults here.
 
 For Apple platform apps — iOS, macOS, watchOS, Swift and SwiftUI — use apple-workflows. For security audits, use security-workflows. For interface design and motion, use design-workflows. Writing and revising documents, scripts and interface copy uses writing-workflows.

@@ -2,12 +2,12 @@
 domains:
   - "general"
 end_date: ongoing
-owner: charlesponti
+owner: maintainer
 project: unknown
 start_date: 2026-02-12T00:00:00Z
 status: active
 team:
-  - "charlesponti"
+  - "maintainer"
 type: technical
 tags:
   - "technical"
@@ -268,7 +268,7 @@ _"The Crazy 8's exercise felt silly at first, but it unlocked ideas we never wou
 
 Ready to turn ideas into tangible designs?
 
-1. [Schedule a discovery call](mailto:charles@ponti.io)
+1. Schedule a discovery call
 2. Share your design challenge
 3. We'll customize the workshop format
 4. We'll facilitate the session
