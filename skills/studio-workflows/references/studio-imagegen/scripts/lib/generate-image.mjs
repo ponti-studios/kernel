@@ -17,7 +17,6 @@ import { homedir } from "node:os";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { setting } from "./resolve.mjs";
-import { outputDir } from "../../../studio-core/scripts/lib/config.mjs";
 import { withJob } from "../../../studio-core/scripts/lib/progress.mjs";
 import {
   imageCost,
@@ -30,7 +29,7 @@ import { recordRender } from "./ledger-bridge.mjs";
 import { IMAGE_MIME, apiKey, load, readSpec, universeRoot } from "./resolve.mjs";
 
 const INBOX = setting("STUDIO_INBOX", "inbox", () =>
-  outputDir("images"),
+  join(homedir(), "Pictures", "_inbox"),
 );
 const USAGE_DIR = setting("STUDIO_USAGE_DIR", "usage_dir", () =>
   join(homedir(), ".hominem", "ai_usage"),
