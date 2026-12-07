@@ -17,7 +17,7 @@ re-run in one afternoon ([evaluation-method.md](references/evaluation-method.md)
 ## Hard rules (non-negotiable)
 
 The inbox-naming rule and the rule that **no model judges an image** live in
-[studio-imagegen](../studio-imagegen/WORKFLOW.md); they apply to every render here.
+[studio-imagegen](../../WORKFLOW.md); they apply to every render here.
 
 1. **Report what was run, not how it looked:** model, prompt sha256, aspect, resolution,
    real pixel size, cost, file path. Quality verdicts belong to the human.
@@ -85,7 +85,7 @@ The inbox-naming rule and the rule that **no model judges an image** live in
 | `bytedance-seed/seedream-5-0-flash` | **18-29s** | 11/11            | 34/35          | 6/8                     | fast iteration                                |
 | `bytedance-seed/seedream-5-0-pro`   | 109-178s   | 9/11             | not scored     | **5/8**                 | avoid unless a long brief demands it          |
 
-All three returned 1640x2048 for a 2K 4:5 request. Per-render cost was not captured in this run; the renderer now records the response's `usage.cost` when the provider returns it ([studio-imagegen](../studio-imagegen/WORKFLOW.md)).
+All three returned 1640x2048 for a 2K 4:5 request. Per-render cost was not captured in this run; the renderer now records the response's `usage.cost` when the provider returns it ([studio-imagegen](../../WORKFLOW.md)).
 
 \u2020 **The Set B column is unreliable and kept only for the record.** It included an
 invented check ("no phone in anyone's hand") that scored a spec-mandated nail file as a
@@ -106,10 +106,9 @@ Set B scores as evidence that one model follows rules better than another.**
 
 ## Related skills (do not duplicate them)
 
-- `openrouter-image-generation` — API mechanics, endpoints, the logging convention.
-- [studio-universe](../studio-universe/WORKFLOW.md) — the deterministic prompt compiler and the canon.
-- [studio-imagegen](../studio-imagegen/WORKFLOW.md) — rendering a frame spec end to end, with provenance sidecars.
-- [studio-videogen](../studio-videogen/WORKFLOW.md) — video clips and voiceover, where the money actually goes.
+- [studio-universe](../../../studio-universe/WORKFLOW.md) — the deterministic prompt compiler and the canon.
+- [studio-imagegen](../../WORKFLOW.md) — rendering a frame spec end to end, with provenance sidecars.
+- [studio-videogen](../../../studio-videogen/WORKFLOW.md) — video clips and voiceover, where the money actually goes.
 
 ## Extending this
 

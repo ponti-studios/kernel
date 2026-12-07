@@ -1,0 +1,88 @@
+# Release workflow for an org package on GitHub Packages.
+# Pairs with release-please: tags/versions come from release-please, the publish
+# step ships to npm.pkg.github.com with the repo's own token.
+name: release
+on:
+  workflow_run:
+    workflows: [validate]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Branch or tag to publish from'
+        required: false
+        type: string
+        default: 'main'
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+# One release at a time so two quick merges can't race each other.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    if: |
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'push' &&
+        github.event.workflow_run.head_branch == 'main'
+      )
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      release_created: ${{ steps.release.outputs['release_created'] }}
+      tag_name: ${{ steps.release.outputs['tag_name'] }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  publish:
+    needs: release-please
+    if: |
+      needs.release-please.outputs.release_created == 'true' ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name || inputs.ref }}
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: "pnpm"
+      # Auth comes before install: a repo with org dependencies pulls them from
+      # GitHub Packages during `pnpm install`, so the token has to exist first.
+      # GITHUB_TOKEN is a context, not an env var — bridge it or the npmrc line
+      # interpolates to nothing and install/publish fails with ENEEDAUTH.
+      - name: Authenticate to GitHub Packages
+        env:
+          GH_PACKAGES_TOKEN: ${{ github.token }}
+        run: echo "//npm.pkg.github.com/:_authToken=${GH_PACKAGES_TOKEN}" >> ~/.npmrc
+      - run: pnpm install --frozen-lockfile
+      # Re-running a release (or a workflow_dispatch on an old tag) shouldn't
+      # blow up on a version the registry already has.
+      - name: Publish to GitHub Packages
+        run: |
+          name=$(node -p "require('./package.json').name")
+          version=$(node -p "require('./package.json').version")
+          if npm view "$name@$version" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+            echo "$name@$version is already on GitHub Packages, skipping."
+          else
+            npm publish
+          fi

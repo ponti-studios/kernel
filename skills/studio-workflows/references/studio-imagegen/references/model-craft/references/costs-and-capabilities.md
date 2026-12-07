@@ -47,14 +47,14 @@ measured ~$0.16. The plate count is the lever, not the prompt length.
 | Operation                                  | Cost                                         | How known                                                          |
 | ------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------------ |
 | Video `kwaivgi/kling-v3.0-std`             | **$0.084/s** silent, **$0.126/s** with audio | published `pricing_skus` [M]; durations 3-15s, 720p, `seed: false` |
-| Speech                                     | per model; read live from `pricing.prompt`  | estimate only; see [studio-podcastgen](../../studio-podcastgen/WORKFLOW.md) for `reprice-speech` |
+| Speech                                     | per model; read live from `pricing.prompt`  | estimate only; see [studio-podcastgen](../../../../studio-podcastgen/WORKFLOW.md) for `reprice-speech` |
 | Text `deepseek-chat-v3-0324`               | $0.0003-$0.0005 per draft                    | provider-reported [M]                                              |
 
 ## What cannot be measured (stop trying)
 
 - `GET /api/v1/generation?id=gen-img-…` → **404 for image generations**. The
   per-image figure is the image response's own `usage.cost`, which the renderer
-  records when present ([output-and-provenance.md](../../studio-imagegen/references/output-and-provenance.md)).
+  records when present ([output-and-provenance.md](../../output-and-provenance.md)).
 - `GET /api/v1/images/models` returns `pricing: {}` for every image model — no
   published price on the images surface at all.
 - When a response carries no `usage.cost`, fall back to a key-counter bracket:
@@ -74,9 +74,9 @@ measured ~$0.16. The plate count is the lever, not the prompt length.
 **Decision: `google/gemini-3-pro-image` is ruled out on cost [R].** At $0.1390 a
 render it is roughly 7x qwen or seedream-flash, and model choice does not buy
 rule-following ("Do not swap models chasing fidelity" in
-[image-model-craft](../WORKFLOW.md)). It is the only listed model with 4K,
+[model-craft notes](../MODEL-CRAFT.md)). It is the only listed model with 4K,
 so a 4K need is a deliberate, priced exception, not a default; otherwise stay at
-2K. Studio-imagegen and image-model-craft defer to this entry.
+2K. Studio Imagegen defers to this entry.
 
 - **4:5 aspect ratio** is supported by qwen and the seedreams; check the enum before
   assuming.

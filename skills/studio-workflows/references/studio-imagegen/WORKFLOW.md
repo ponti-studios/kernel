@@ -87,6 +87,7 @@ Check the key before a batch:
 ## References
 
 - [output-and-provenance.md](references/output-and-provenance.md) — sidecar fields, format/parallels with the app, cost measurement recipe.
+- [Model craft notes](references/model-craft/MODEL-CRAFT.md) — measured prompt behavior, failure modes, and model capabilities used by this workflow.
 
 ## Configuration
 
@@ -130,7 +131,7 @@ generation and reference handling.
 - `qwen/qwen-image-2.1-turbo` supports 4:5 (which universe specs use) but only
   1K/2K; `--resolution 4K` will fail on this model. `google/gemini-3-pro-image`
   supports 4K but is ruled out as a workhorse on cost (decision recorded in
-  [costs-and-capabilities.md](../image-model-craft/references/costs-and-capabilities.md)),
+  [costs-and-capabilities.md](references/model-craft/references/costs-and-capabilities.md)),
   so stay at 2K or pick another model.
 - The registry version is recorded per image, so a render can be traced back to
   the canon state that produced it — keep the sidecar when a frame matters.

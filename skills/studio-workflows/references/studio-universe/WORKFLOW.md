@@ -129,7 +129,7 @@ instead of failing the run.
 ## Pitfalls
 
 - Comparative image-model experiments and render-quality evidence live in
-  [image-model-craft](../image-model-craft/WORKFLOW.md). Universe records the
+  [Studio Imagegen model-craft notes](../studio-imagegen/references/model-craft/MODEL-CRAFT.md). Universe records the
   canon and compiler contracts those experiments evaluate.
 
 - **The shared render grade stays negative on purpose.** It contributes 5
@@ -138,7 +138,7 @@ instead of failing the run.
   negative earns its keep: the training signal is unusually strong there, and
   across the inspected renders it worked — no text, lettering or logo appeared.
   Leave it; revisit only if an image actually ships with text. See the
-  [image-model-craft evidence](../image-model-craft/references/prompt-mechanics.md).
+  [image-model-craft evidence](../studio-imagegen/references/model-craft/references/prompt-mechanics.md).
 - An unmatched negative in a spec's `negatives` list is **kept and reported**
   rather than dropped, because silently discarding a constraint loses
   information. Prohibitory garment tails (`— never the X`) are stripped while
@@ -167,15 +167,15 @@ instead of failing the run.
 - **State the state of hands and props anyway.** Where the spec _is_ silent about a
   hand, a pocket, a tray or a posture, the model decides for itself: prefer _"her hands
   are empty and resting in her lap"_, _"the tray of the case is empty"_, _"both feet
-  flat on the stage boards"_. (Hypothesis, not measured — see [image-model-craft](../image-model-craft/WORKFLOW.md).)
+flat on the stage boards"_. (Hypothesis, not measured — see [image-model-craft notes](../studio-imagegen/references/model-craft/MODEL-CRAFT.md).)
 
 ## Reference images
 
 The registry's `plates.turnaround` entry identifies the authoritative character
-turnaround reference. Keep the canon path and register here; how a renderer
-attaches or stages reference images belongs to
-[studio-imagegen](../studio-imagegen/WORKFLOW.md). Comparative reference tests
-are recorded in [image-model-craft](../image-model-craft/WORKFLOW.md).
+turnaround reference. Keep the canon path and register here. Studio Imagegen and
+Studio Videogen keyframes automatically attach each cast member's
+`reference_images`; `spec.references` adds scene-specific references. Comparative
+reference tests are recorded in [Studio Imagegen's model-craft notes](../studio-imagegen/references/model-craft/MODEL-CRAFT.md).
 
 Register policy: **animated-cel only**. Photoreal is paused; no photoreal reference is held, and
 photoreal prose in the bibles is history, not guidance.
