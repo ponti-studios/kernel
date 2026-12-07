@@ -17,6 +17,8 @@ Usage:
       that isn't actually done.
 """
 
+from __future__ import annotations
+
 import argparse
 import re
 import shutil
