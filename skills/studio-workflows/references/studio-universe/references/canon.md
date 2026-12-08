@@ -67,7 +67,7 @@ compiled prompt.
    get wrong and must be restated as a prohibition.
 5. Add tails only for per-frame variants (a trap, an unmasking).
 6. Add a frame spec exercising it, compile it, then run
-   `node scripts/check-fixtures.mjs`.
+   `bash scripts/check-fixtures.sh`.
 7. Compile a prompt and read it. The compiler proves structure, not truth.
 
 ## Outfit layer

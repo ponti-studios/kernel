@@ -37,7 +37,7 @@ every fork.
 Keep generated media out of the repo in the first place:
 
 - **Gitignore binary media** (`*.mp3`, `*.mp4`, `*.wav`, rendered images) — even under `fixtures/`. Do not add `!fixtures/**/*.mp3` exceptions; the exception is how a 3.7 MB silent bed ends up in every clone.
-- **Generate, don't ship.** A build script (e.g. `scripts/build_fixtures.py --write`) produces the assets with ffmpeg so a clean clone regenerates them deterministically. Wire that script into CI before the test step.
+- **Generate, don't ship.** A build script (e.g. `build_fixtures.py --write`) produces the assets with ffmpeg so a clean clone regenerates them deterministically. Wire that script into CI before the test step.
 - **Assets are not source.** A repo that is a CLI/tool should hold code, tests and docs; generated outputs belong in `episodes/`, `out/`, `render/` (already ignored) or in a build step, never in `fixtures/` as committed blobs.
 - If media already entered history, use `git filter-repo --path-glob '*.mp3' --invert-paths --force`, then force-push. State plainly that `refs/pull/*` still reference the old commits (see §5).
 

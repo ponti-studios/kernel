@@ -38,7 +38,7 @@ Source logos/icons for the brands named in a project's data, place them in the r
 - Compound brand strings are not one brand; resolve them before downloading or you will miss secondary brands.
 - Source repositories often key files by ICAO, not IATA (or by slug, not display name). Verify via the API; do not assume.
 - A source's `logo.svg` may be a square wordmark and `icon.svg` a separate mark. Pick the variant that matches the rendering size; do not assume they are interchangeable.
-- Third-party SVGs are untrusted markup. Validate XML and inspect for embedded scripts/styles before rendering them in an app.
+- Third-party SVGs are untrusted markup. Validate XML and inspect for embedded script or style content before rendering them in an app.
 - Non-target carriers (rail, bus, ferry) often appear in travel data. Exclude them unless the user asks for all carriers.
 - Reuse one logo for brand variants instead of duplicating files.
 

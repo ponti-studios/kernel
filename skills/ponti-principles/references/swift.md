@@ -1,7 +1,7 @@
 # Swift, SwiftUI, native modules, watchOS
 
 The full style rules live in the `apple-workflows` swift-style procedure
-(`references/swift-style/WORKFLOW.md` in that package); load it before writing or reviewing Swift.
+(its WORKFLOW.md in that package); load it before writing or reviewing Swift.
 This file keeps the review checklist and the architecture laws around it.
 
 ## Style: what a review actually catches
@@ -21,7 +21,7 @@ corrected.
 ## Enforcement
 
 - `swift-format`, SwiftLint and Periphery with baselines. New violations fail; baselines only
-  shrink (`scripts/check-swift.sh` in Thames). Run before finishing Swift work.
+  shrink (check-swift.sh in Thames). Run before finishing Swift work.
 - Periphery builds the iPhone app, so Watch-only code can look unused; those cases live in the
   baseline.
 

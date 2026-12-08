@@ -53,7 +53,7 @@ means a clean build. Stale stages must be regenerated.
 6. `presentation-builder stills <slug> --root <episodes> --scale 1` then `presentation-builder approve <slug> stills --by <name> --root <episodes>`
 7. `presentation-builder render <slug> --root <episodes> --scale 1 --concurrency 2`
 
-Smoke fixture is `scripts/demo.sh` (0.25 scale).
+Smoke-test the pipeline at 0.25 scale against the fixture provider (see Fixture provider layout below).
 
 ## Fixture provider layout
 
@@ -130,7 +130,6 @@ Provider contract details: `docs/PROVIDERS.md` in the pipeline repo.
 ```sh
 python3 -m unittest discover -s tests   # 65 tests, ~2 min
 npx tsc --noEmit                          # in remotion/
-bash scripts/demo.sh                      # smoke test, 0.25 scale
 ```
 
 ## OpenRouter TTS Provider

@@ -10,7 +10,7 @@ risks). Read those before extending it; they are the contract of record.
   path), skills in `skills/`. It has its own validation and catalog checks, and a push to its default
   branch publishes.
 - One skill per repo (`<project>-conventions`) plus the existing craft tier (`ponti-principles`),
-  with `references/map.md` holding the generated repo map.
+  with a map reference holding the generated repo map.
 - The fleet **opens a PR** there and never merges. That is a deliberate deviation from the repo's own
   "commit to main" convention.
 

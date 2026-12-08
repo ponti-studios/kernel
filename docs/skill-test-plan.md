@@ -6,6 +6,11 @@ Companion: `docs/skill-test-status.md` (checklist). Check off there as each item
 Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spends money · **J** = judgment-only.
 `recipes/`, `references/`, `scripts/` paths are relative to `skills/<name>/`.
 
+Runner: `python3 scripts/test_skills.py [--skill X] [--tier structural|hermetic|live|paid|judge|trigger]`
+(default structural+hermetic). SKIP means prereq missing, prose-only, or tier unregistered — never
+a pass. Generated scoreboard: `docs/skill-test-status.md` (machine source:
+`qa-output/test-skills/results.json`, per-skill logs beside it).
+
 ## Workflows
 
 ### apple-workflows [H+L]

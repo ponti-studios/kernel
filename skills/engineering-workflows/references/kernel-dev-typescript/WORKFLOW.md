@@ -25,7 +25,7 @@ Required strictness:
 
 Every important type must have one authoritative source.
 
-For data read from outside the program, the plain TypeScript type is the source of truth and the Zod schema is checked against it with `satisfies z.ZodType<Type>`, so drift fails the type check (see ponti-principles, `references/typescript-react-native.md`). Parse once at the boundary, then trust the typed value.
+For data read from outside the program, the plain TypeScript type is the source of truth and the Zod schema is checked against it with `satisfies z.ZodType<Type>`, so drift fails the type check (see ponti-principles' typescript-react-native reference). Parse once at the boundary, then trust the typed value.
 
 Otherwise prefer deriving types from:
 

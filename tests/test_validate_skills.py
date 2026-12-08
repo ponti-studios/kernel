@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from scripts.validate_skills import frontmatter, frontmatter_contract, local_link_errors
+from scripts.validate_skills import code_path_errors, frontmatter, frontmatter_contract, local_link_errors
 
 
 class FrontmatterContractTests(unittest.TestCase):
@@ -117,3 +117,76 @@ class AuthoredFilesTests(unittest.TestCase):
             (root / "scripts" / "tool.ts").write_text("code")
             kept = sorted(path.relative_to(root).as_posix() for path in authored_files(root))
             self.assertEqual(kept, ["SKILL.md", "scripts", "scripts/tool.ts"])
+
+
+class CodePathTests(unittest.TestCase):
+    def _package(self, root: Path) -> Path:
+        package = root / 'skills/example'
+        (package / 'scripts').mkdir(parents=True)
+        (package / 'scripts/ok.py').write_text('pass\n')
+        (root / 'scripts').mkdir(parents=True)
+        (root / 'scripts/validate_skills.py').write_text('# kernel tooling\n')
+        return package
+
+    def test_missing_backtick_script_is_flagged(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            package = self._package(root)
+            entry = package / 'SKILL.md'
+            entry.write_text('Run `scripts/nope.py` now.')
+            with patch('scripts.validate_skills.ROOT', root), patch('scripts.validate_skills.SKILLS_DIR', root / 'skills'):
+                errors = code_path_errors(entry)
+            self.assertTrue(any('references missing resource: scripts/nope.py' in e for e in errors), errors)
+
+    def test_existing_and_skill_dir_paths_resolve(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            package = self._package(root)
+            entry = package / 'SKILL.md'
+            entry.write_text('Run `scripts/ok.py`, or `SKILL_DIR/scripts/ok.py`.')
+            with patch('scripts.validate_skills.ROOT', root), patch('scripts.validate_skills.SKILLS_DIR', root / 'skills'):
+                self.assertEqual(code_path_errors(entry), [])
+
+    def test_kernel_root_script_reference_is_allowed(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            package = self._package(root)
+            entry = package / 'SKILL.md'
+            entry.write_text('Maintenance uses `scripts/validate_skills.py`.')
+            with patch('scripts.validate_skills.ROOT', root), patch('scripts.validate_skills.SKILLS_DIR', root / 'skills'):
+                self.assertEqual(code_path_errors(entry), [])
+
+    def test_external_and_placeholder_paths_are_ignored(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            package = self._package(root)
+            entry = package / 'SKILL.md'
+            entry.write_text(
+                'In a Hermes checkout `apps/desktop/scripts/eval.mjs` exists; '
+                'here a template is `scripts/<name>.py` and output lands in `RELEASE_ID/assets`.\n'
+            )
+            with patch('scripts.validate_skills.ROOT', root), patch('scripts.validate_skills.SKILLS_DIR', root / 'skills'):
+                self.assertEqual(code_path_errors(entry), [])
+
+    def test_procedure_relative_script_resolves(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            package = self._package(root)
+            proc_scripts = package / 'references/proc/scripts'
+            proc_scripts.mkdir(parents=True)
+            (proc_scripts / 'tool.sh').write_text('#!/usr/bin/env bash\n')
+            workflow = package / 'references/proc/WORKFLOW.md'
+            workflow.write_text('Run `scripts/tool.sh` first.')
+            with patch('scripts.validate_skills.ROOT', root), patch('scripts.validate_skills.SKILLS_DIR', root / 'skills'):
+                self.assertEqual(code_path_errors(workflow), [])
+
+    def test_authored_files_excludes_venv(self):
+        from scripts.validate_skills import authored_files
+
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / '.venv/lib').mkdir(parents=True)
+            (root / '.venv/lib/x.py').write_text('x = 1\n')
+            (root / 'SKILL.md').write_text('entry')
+            kept = sorted(path.relative_to(root).as_posix() for path in authored_files(root))
+            self.assertEqual(kept, ['SKILL.md'])

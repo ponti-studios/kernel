@@ -735,5 +735,5 @@ You are running in CLI/API mode, not hosted Claude Design. Ignore references to 
 - Do not produce generic SaaS layouts and call them designed.
 - Do not claim browser verification unless it actually happened.
 - When the user says "that's so lazy" or shows a dashboard reference, they want visual richness — sidebar navigation, stat cards, grid layouts, syntax-highlighted code previews. Do not produce text-heavy pages with just headings and paragraphs. A Monitor surface (dashboard, status page, test index) needs density and glanceable hierarchy, not a centered hero and three feature cards.
-- For dashboard layouts, load the `web-designs` procedure and read its `references/dashboard-patterns.md` for the Vercel design system dashboard patterns (sidebar + main, stats grid, test card grid, code previews, responsive breakpoints).
+- For dashboard layouts, load the `web-designs` procedure and read its dashboard-patterns reference for the Vercel design system dashboard patterns (sidebar + main, stats grid, test card grid, code previews, responsive breakpoints).
 - When documenting API responses or test results, replace placeholder comments like `// Returns: ...` with exact JSON objects showing the full response structure. Placeholders force the reader to guess the shape; exact objects make the documentation self-contained.
