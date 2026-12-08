@@ -2,7 +2,6 @@
 #   just --justfile <skill-dir>/justfile install
 # Then run commands like: computer-workflows inventory ExampleApp
 skill_dir := justfile_directory()
-inventory_script := skill_dir + "/references/macos-complete-uninstall/scripts/inventory.sh"
 
 default:
     @just --justfile {{ justfile() }} --list
@@ -15,15 +14,15 @@ install:
 # `just clean-xcode --yes` applies; items go to the Trash.
 # Unavailable simulators are only deleted with `--yes --include-simulators`, which is permanent.
 clean-xcode *args:
-    bash "{{ skill_dir }}/references/disk-space-recovery/scripts/clean-xcode.sh" {{ args }}
+    mac-kit clean-xcode {{ args }}
 
 # Read-only disk space inventory: home sizes, caches, build dirs, files older than 180 days.
 disk-inventory:
-    bash "{{ skill_dir }}/references/disk-space-recovery/scripts/inventory.sh"
+    mac-kit disk-inventory
 
 # Run the evidence-based uninstall inventory for an app or binary name.
 inventory term:
-    "{{ inventory_script }}" {{ quote(term) }}
+    mac-kit uninstall-inventory {{ quote(term) }}
 
 # Open Full Disk Access so entries can be reviewed.
 fda:
@@ -64,8 +63,8 @@ btm-disable name confirm="":
 
 # Report an app bundle's path, bundle identity, version, signature and size, or inspect a command.
 app-info target:
-    python3 "{{ skill_dir }}/scripts/app-info.py" {{ quote(target) }}
+    mac-kit app-info {{ quote(target) }}
 
 # Check common paths, PATH, processes, launchd and BTM for remaining traces; read-only.
 verify-removed term:
-    python3 "{{ skill_dir }}/scripts/verify-removed.py" {{ quote(term) }}
+    mac-kit verify-removed {{ quote(term) }}

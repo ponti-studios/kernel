@@ -1,7 +1,7 @@
 # Building Fillable Forms: spec format and workflow
 
-The same JSON spec drives both `pdf_form_layout.py` (design lint) and
-`pdf_make_form.py` (AcroForm build). Coordinates are PDF points, origin
+The same JSON spec drives both `officekit pdf pdf_form_layout` (design lint) and
+`officekit pdf pdf_make_form` (AcroForm build). Coordinates are PDF points, origin
 at the bottom-left of the page (1 pt = 1/72 inch; A4 is 595.27 x 841.89,
 letter is 612 x 792).
 
@@ -70,7 +70,7 @@ letter is 612 x 792).
   pre-selects an option by its export name.
 - `dropdown` maps to an AcroForm choice (combo) field.
 
-## Field types → what pdf_read.py --fields reports
+## Field types → what officekit pdf pdf_read --fields reports
 
 | Spec type | /FT             | value format after fill  |
 | --------- | --------------- | ------------------------ |
@@ -79,11 +79,11 @@ letter is 612 x 792).
 | radio     | /Btn (`button`) | `/<export>`, e.g. `/red` |
 | dropdown  | /Ch (`choice`)  | the option string        |
 
-When filling with `pdf_fill_form.py`, checkboxes accept `true`/`false`;
+When filling with `officekit pdf pdf_fill_form`, checkboxes accept `true`/`false`;
 radio values need the leading slash (`"/red"`); dropdown values are the
 plain option string.
 
-## Layout lint rules (pdf_form_layout.py)
+## Layout lint rules (officekit pdf pdf_form_layout)
 
 Per field, on its declared page:
 
@@ -100,7 +100,7 @@ JSON is cheaper than debugging a rendered PDF.
 ## Visual review loop
 
 ```bash
-python3 scripts/pdf_form_layout.py spec.json --render-overlay overlay.png [--pdf built.pdf]
+officekit pdf pdf_form_layout spec.json --render-overlay overlay.png [--pdf built.pdf]
 ```
 
 Red rectangles = entry boxes (with field names), blue = label boxes.
@@ -115,7 +115,7 @@ and ask specifically about collisions, alignment, and stray labels.
 - reportlab requires at least two `radio()` calls per group; a
   single-option radio group produces a broken field.
 - Pre-selecting is done at build time via `"value"`; changing selection
-  later via `pdf_fill_form.py` needs the slashed export name (`"/red"`).
+  later via `officekit pdf pdf_fill_form` needs the slashed export name (`"/red"`).
 - Some viewers render reportlab radio appearances inconsistently after a
   pypdf fill; verify with `--fields` (data truth) plus a rendered page
   image (visual truth) rather than either alone.

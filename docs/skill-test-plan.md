@@ -172,8 +172,8 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Blockers: human approval gate blocks full automation; no ground-truth scorer; legal/medical/tax needs professional review.
 
 ### docx [H]
-- Test: `python -m pytest tests/ -q`; CLIs `docx_create.py`, `docx_read.py (--text|--structure|--styles|--images|--revisions)`, `docx_edit.py`, `docx_revisions.py (list|accept|reject)`, `docx_comments.py`, `docx_template.py (--strict, unfilled_tokens==[])`, `docx_validate.py` (exit 0/1 + `"ok":true`); round-trips: create→read, replace formatting preserved, normalize fragmented runs.
-- Prereqs: Python 3.10+, `python-docx`; optional `soffice` for PDF.
+- Test: toolbox officekit suite (`cd ~/Developer/toolbox/apps/officekit && uv run pytest tests/test_docx.py -q`); CLIs `officekit docx docx_create`, `officekit docx docx_read (--text|--structure|--styles|--images|--revisions)`, `officekit docx docx_edit`, `officekit docx docx_revisions (list|accept|reject)`, `officekit docx docx_comments`, `officekit docx docx_template (--strict, unfilled_tokens==[])`, `officekit docx docx_validate` (exit 0/1 + `"ok":true`); round-trips: create→read, replace formatting preserved, normalize fragmented runs.
+- Prereqs: `officekit` (toolbox; bundles python-docx); optional `soffice` for PDF.
 - Pass: read contains expected strings / lacks replaced strings; `--structure` shows headings/tables; `LC_ALL=C PYTHONIOENCODING=utf-8` run clean.
 - Blockers: TOC/page-numbers only computed by Word/LibreOffice; style names must exist; numbered-list continuation quirks.
 
@@ -304,8 +304,8 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Blockers: visual excellence subjective; WebGL/font/CORS/mic flake; 2.x vs 1.x API incompatibilities.
 
 ### pdf [H]
-- Test: `python -m pytest tests/ -q`; every script `--help` + JSON stdout: `pdf_create.py` → `pdf_read.py --meta` page_count; `pdf_read --text/--tables/--fields`; `pdf_merge/split/rotate/compress/watermark/stamp`; `pdf_form_layout.py` exit 0 + `--render-overlay boxes.png`; `pdf_fill_form` → `--fields` exact match; `pdf_secure` → `--meta "encrypted":true`; attachments byte-compare; `xlsx`-style restructure report.
-- Prereqs: Python 3.10+, `pypdf reportlab pdfplumber`; optional `pypdfium2`/`pdftoppm` (graceful `{"rendered":false}`), `marker-pdf`/`nano-pdf`.
+- Test: toolbox officekit suite (`cd ~/Developer/toolbox/apps/officekit && uv run pytest tests/test_pdf.py -q`); every script `--help` + JSON stdout: `officekit pdf pdf_create` → `officekit pdf pdf_read --meta` page_count; `officekit pdf pdf_read --text/--tables/--fields`; merge/split/rotate/compress/watermark/stamp; `officekit pdf pdf_form_layout` exit 0 + `--render-overlay boxes.png`; `officekit pdf pdf_fill_form` → `--fields` exact match; `officekit pdf pdf_secure` → `--meta "encrypted":true`; attachments byte-compare; `xlsx`-style restructure report.
+- Prereqs: `officekit` (toolbox; bundles pypdf/reportlab/pdfplumber/pypdfium2); optional `pdftoppm` (graceful `{"rendered":false}`), `marker-pdf` (officekit ocr extra)/`nano-pdf`.
 - Pass: `--help` examples run clean; JSON non-empty with known string/cell; overlay PNG aligned.
 - Blockers: scanned PDFs need OCR; borderless-table heuristics; rotated-stamp scramble (use pypdf); compression 0–20% on image PDFs.
 
@@ -322,8 +322,8 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Blockers: proprietary-font substitution loss; verification is human vision; 54 templates can't all be exercised.
 
 ### powerpoint [H]
-- Test: `python -m pytest tests/ -q`; CLIs JSON round-trips: create → `pptx_read --outline` slide-count/texts/tables/chart values; `--images DIR` sizes; `--replace-text/--move-slide/--set-footer/--set-notes` then re-read; `--render-overlay`/render JSON lists PNGs or `{"rendered":false,"missing":[...]}` exit 0; template `{{token}}` fill — all replaced; duplicate deep-copies rels.
-- Prereqs: Python 3.10+; `python-pptx` via the skill's own `scripts/setup.py --check` / `--install-deps` (no ad-hoc pip installs) + pytest; optional `soffice` + `pdftoppm`/`pdftocairo` (graceful degrade).
+- Test: toolbox officekit suite (`cd ~/Developer/toolbox/apps/officekit && uv run pytest tests/test_pptx.py -q`); CLIs JSON round-trips: create → `officekit pptx pptx_read --outline` slide-count/texts/tables/chart values; `--images DIR` sizes; `--replace-text/--move-slide/--set-footer/--set-notes` then re-read; `--render-overlay`/render JSON lists PNGs or `{"rendered":false,"missing":[...]}` exit 0; template `{{token}}` fill — all replaced; duplicate deep-copies rels.
+- Prereqs: `officekit` (toolbox; bundles python-pptx — no ad-hoc pip installs); optional `soffice` + `pdftoppm`/`pdftocairo` (graceful degrade).
 - Pass: outline matches spec; chart values exact; PNGs show no overlap/truncation.
 - Blockers: `.ppt` legacy needs conversion; chart-slide duplication refused by design; footer/hyperlink placeholder limits.
 
@@ -487,8 +487,8 @@ Tiers: **H** = hermetic/local/$0 · **L** = live account/network · **$** = spen
 - Blockers: no scripts; value is judgment in schema design and honest coverage.
 
 ### xlsx [H]
-- Test: `xlsx_create.py` → `xlsx_read.py --sheets --json --formulas --notes --names` round-trip matches spec (names/dims/merges/chart counts); `xlsx_edit.py --set/--append/--copy-sheet/--add-table/--protect`; `xlsx_restructure.py --insert-rows 3:2` shifts refs on ALL sheets (report + re-dump, empty `not_shifted` or documented exceptions); `xlsx_recalc` prints `{"recalculated": true/false}`; `csv_to_xlsx.py` type inference (int/float/bool/ISO-date); `xlsx_to_csv.py --sheet`; per `references/restructuring.md`.
-- Prereqs: Python 3.10+, `openpyxl`; optional `soffice` for recalc/PDF (graceful `recalculated:false` exit 0).
+- Test: toolbox officekit suite (`cd ~/Developer/toolbox/apps/officekit && uv run pytest tests/test_xlsx.py -q`); `officekit xlsx xlsx_create` → `officekit xlsx xlsx_read --sheets --json --formulas --notes --names` round-trip matches spec (names/dims/merges/chart counts); `officekit xlsx xlsx_edit --set/--append/--copy-sheet/--add-table/--protect`; `officekit xlsx xlsx_restructure --insert-rows 3:2` shifts refs on ALL sheets (report + re-dump, empty `not_shifted` or documented exceptions); `xlsx_recalc` prints `{"recalculated": true/false}`; `officekit xlsx csv_to_xlsx` type inference (int/float/bool/ISO-date); `officekit xlsx xlsx_to_csv --sheet`; per `references/restructuring.md`.
+- Prereqs: `officekit` (toolbox; bundles openpyxl); optional `soffice` for recalc/PDF (graceful `recalculated:false` exit 0).
 - Pass: dumped JSON equals source; `--formulas` lists written formulas; restructure report as expected.
 - Blockers: cheapest to test — fully offline except `soffice`; honest limits (no calc, charts/images dropped on re-save, protection ≠ security).
 

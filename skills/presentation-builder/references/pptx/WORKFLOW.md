@@ -20,36 +20,35 @@ and slide rendering — all offline, no PowerPoint installation required.
 
 ## Prerequisites
 
-- Python 3.10+. The skill owns its dependency: check with
-  `python3 scripts/setup.py --check` and install with
-  `python3 scripts/setup.py --install-deps` — this installs `python-pptx` into
-  the interpreter you will run the scripts with. Do not `pip install` it ad
-  hoc; a package scattered across interpreters is the most common cause of a
-  failing battery.
+- `officekit` from toolbox, installed once with `just install officekit` in
+  `~/Developer/toolbox` (bundles Python + all document dependencies in its
+  own venv). Without the install, prefix commands with
+  `uv run --project ~/Developer/toolbox/apps/officekit officekit ...`. Do not `pip install` python-pptx ad hoc; a package
+  scattered across interpreters is the most common cause of a failing battery.
 - Optional: LibreOffice (`soffice`) plus poppler (`pdftoppm` or
   `pdftocairo`) for rendering slides to PNGs and for PDF export.
-  `pptx_render.py` detects both with `shutil.which` and degrades
+  `officekit pptx pptx_render` detects both with `shutil.which` and degrades
   gracefully (reports `{"rendered": false, "missing": [...]}`, exit 0)
   when absent — all create/read/edit operations work without them.
 - Check availability via `terminal`:
-  `python -c "import pptx; print(pptx.__version__)"` and `which soffice pdftoppm`.
+  `officekit pptx --help` (resolves the bundled python-pptx) and `which soffice pdftoppm`.
 
 ## How to Run
 
-All scripts live in `scripts/`, take `--help`, print JSON to stdout, and
+All scripts are `officekit pptx <script>` commands (toolbox), take `--help`, print JSON to stdout, and
 exit non-zero on failure. Run them with `terminal`:
 
 ```bash
-python scripts/pptx_create.py deck.json out.pptx
-python scripts/pptx_read.py deck.pptx --outline      # full JSON outline
-python scripts/pptx_read.py deck.pptx --notes        # speaker notes
-python scripts/pptx_read.py deck.pptx --images ./img # export pictures
-python scripts/pptx_edit.py deck.pptx --replace-text "Old Corp" "New Corp"
-python scripts/pptx_edit.py deck.pptx --chart-data update.json
-python scripts/pptx_edit.py deck.pptx --duplicate-slide 2
-python scripts/pptx_edit.py deck.pptx --remove-slide 3 --move-slide 2 0
-python scripts/pptx_from_template.py brand.pptx out.pptx --values vals.json
-python scripts/pptx_render.py deck.pptx --outdir ./render  # slide PNGs
+officekit pptx pptx_create deck.json out.pptx
+officekit pptx pptx_read deck.pptx --outline      # full JSON outline
+officekit pptx pptx_read deck.pptx --notes        # speaker notes
+officekit pptx pptx_read deck.pptx --images ./img # export pictures
+officekit pptx pptx_edit deck.pptx --replace-text "Old Corp" "New Corp"
+officekit pptx pptx_edit deck.pptx --chart-data update.json
+officekit pptx pptx_edit deck.pptx --duplicate-slide 2
+officekit pptx pptx_edit deck.pptx --remove-slide 3 --move-slide 2 0
+officekit pptx pptx_from_template brand.pptx out.pptx --values vals.json
+officekit pptx pptx_render deck.pptx --outdir ./render  # slide PNGs
 ```
 
 Author JSON specs with `write_file`; inspect script output and generated
@@ -59,32 +58,32 @@ JSON with `read_file`.
 
 | Task               | Command                                                   |
 | ------------------ | --------------------------------------------------------- |
-| New deck from spec | `pptx_create.py spec.json out.pptx`                       |
+| New deck from spec | `officekit pptx pptx_create spec.json out.pptx`                       |
 | 16:9 vs 4:3        | `"slide_size": "16:9"` or `"4:3"` in the spec             |
-| Outline as JSON    | `pptx_read.py deck.pptx --outline`                        |
-| Export images      | `pptx_read.py deck.pptx --images DIR`                     |
-| Replace text       | `pptx_edit.py deck.pptx --replace-text OLD NEW`           |
-| Replace chart data | `pptx_edit.py deck.pptx --chart-data spec.json`           |
+| Outline as JSON    | `officekit pptx pptx_read deck.pptx --outline`                        |
+| Export images      | `officekit pptx pptx_read deck.pptx --images DIR`                     |
+| Replace text       | `officekit pptx pptx_edit deck.pptx --replace-text OLD NEW`           |
+| Replace chart data | `officekit pptx pptx_edit deck.pptx --chart-data spec.json`           |
 | Patch one series   | same flag, spec with `"ops"` (see below)                  |
-| Swap picture       | `pptx_edit.py deck.pptx --swap-image N NAME new.png`      |
-| Duplicate slide    | `pptx_edit.py deck.pptx --duplicate-slide N`              |
-| Remove slide       | `pptx_edit.py deck.pptx --remove-slide N`                 |
-| Reorder slide      | `pptx_edit.py deck.pptx --move-slide FROM TO`             |
-| Slide background   | `pptx_edit.py deck.pptx --set-background N RRGGBB`        |
-| Hyperlink runs     | `pptx_edit.py deck.pptx --hyperlink N TEXT URL`           |
-| Slide number on    | `pptx_edit.py deck.pptx --enable-slide-number N`          |
-| Footer text        | `pptx_edit.py deck.pptx --set-footer N TEXT`              |
-| Set notes          | `pptx_edit.py deck.pptx --set-notes N TEXT`               |
-| Append notes       | `pptx_edit.py deck.pptx --append-notes N TEXT`            |
-| Fill template      | `pptx_from_template.py tpl.pptx out.pptx --values v.json` |
-| Render slide PNGs  | `pptx_render.py deck.pptx --outdir DIR`                   |
+| Swap picture       | `officekit pptx pptx_edit deck.pptx --swap-image N NAME new.png`      |
+| Duplicate slide    | `officekit pptx pptx_edit deck.pptx --duplicate-slide N`              |
+| Remove slide       | `officekit pptx pptx_edit deck.pptx --remove-slide N`                 |
+| Reorder slide      | `officekit pptx pptx_edit deck.pptx --move-slide FROM TO`             |
+| Slide background   | `officekit pptx pptx_edit deck.pptx --set-background N RRGGBB`        |
+| Hyperlink runs     | `officekit pptx pptx_edit deck.pptx --hyperlink N TEXT URL`           |
+| Slide number on    | `officekit pptx pptx_edit deck.pptx --enable-slide-number N`          |
+| Footer text        | `officekit pptx pptx_edit deck.pptx --set-footer N TEXT`              |
+| Set notes          | `officekit pptx pptx_edit deck.pptx --set-notes N TEXT`               |
+| Append notes       | `officekit pptx pptx_edit deck.pptx --append-notes N TEXT`            |
+| Fill template      | `officekit pptx pptx_from_template tpl.pptx out.pptx --values v.json` |
+| Render slide PNGs  | `officekit pptx pptx_render deck.pptx --outdir DIR`                   |
 
 ## Procedure
 
 ### 1. Create a deck
 
-Write a JSON spec (see `pptx_create.py --help` for the full format), then
-run `pptx_create.py`. Per slide you can set: `layout` (title,
+Write a JSON spec (see `officekit pptx pptx_create --help` for the full format), then
+run `officekit pptx pptx_create`. Per slide you can set: `layout` (title,
 title_content, section, two_content, title_only, blank), `title`,
 `subtitle`, `bullets` (strings, or dicts with `level` 0-4, `size` pt,
 `bold`, `italic`, `font`, `color` hex, `link` URL for a hyperlink),
@@ -98,7 +97,7 @@ diamond, right_arrow, chevron, with `fill` hex + optional `text`),
 
 ### 2. Read a deck
 
-`pptx_read.py deck.pptx --outline` returns slide size, layout inventory,
+`officekit pptx pptx_read deck.pptx --outline` returns slide size, layout inventory,
 and per slide: layout name, all shape texts, table cells, image inventory
 (filename/ext/bytes), chart categories/series/values, and speaker notes.
 Use `--images DIR` to dump embedded pictures to files, then
@@ -106,7 +105,7 @@ Use `--images DIR` to dump embedded pictures to files, then
 
 ### 3. Edit a deck
 
-`pptx_edit.py` combines operations in one pass; use `--output` to keep the
+`officekit pptx pptx_edit` combines operations in one pass; use `--output` to keep the
 original. Text replacement scans slide shapes, table cells, and notes.
 Image swap retargets the picture's relationship id so position and size
 are preserved. Slide removal drops the relationship and the `<p:sldId>`
@@ -132,21 +131,21 @@ round-trip.
 
 ### 4. Build from a template
 
-`pptx_from_template.py` opens a brand .pptx, replaces every
+`officekit pptx pptx_from_template` opens a brand .pptx, replaces every
 `{{token}}` from a values JSON across slides/tables/notes, and can append
 new slides that use the template's own layouts (by layout name or index)
 so they inherit the master's fonts and colors. Tip: to start from a
 template with zero slides, delete existing ones afterward with
-`pptx_edit.py --remove-slide`.
+`officekit pptx pptx_edit --remove-slide`.
 
 ### 5. Visual verification
 
-`pptx_render.py deck.pptx --outdir ./render` converts the deck to PDF
+`officekit pptx pptx_render deck.pptx --outdir ./render` converts the deck to PDF
 with `soffice --headless` and splits it into one PNG per slide with
 `pdftoppm` (or `pdftocairo`). Output JSON lists the PNG paths — review
 each with `vision_analyze`. When either tool is missing the script exits
 0 with `{"rendered": false, "missing": [...]}` and guidance; fall back to
-the JSON outline from `pptx_read.py`, which verifies content and
+the JSON outline from `officekit pptx pptx_read`, which verifies content and
 structure, just not visuals.
 
 ## Converting to PDF
@@ -192,7 +191,7 @@ say so rather than approximating.
 - The default python-pptx template is 4:3; the create script sets 16:9
   unless the spec says otherwise. Custom templates keep their own size.
 - Layout indexes vary by template. For brand templates, list layout names
-  first: `pptx_read.py template.pptx --outline` (`layouts_available`).
+  first: `officekit pptx pptx_read template.pptx --outline` (`layouts_available`).
 - `slide.shapes.title` is None on blank layouts — the create script
   handles this, but remember it when writing ad-hoc python-pptx code.
 - Always pass `encoding="utf-8"` when writing spec files; tokens like
@@ -200,12 +199,12 @@ say so rather than approximating.
 
 ## Verification
 
-1. After any create/edit, run `pptx_read.py OUT.pptx --outline` and check
+1. After any create/edit, run `officekit pptx pptx_read OUT.pptx --outline` and check
    slide count, texts, tables, notes, and chart values match intent.
 2. `--images DIR` then file-size check confirms pictures embedded.
-3. Render every slide with `pptx_render.py deck.pptx --outdir ./render`
+3. Render every slide with `officekit pptx pptx_render deck.pptx --outdir ./render`
    and review each PNG with `vision_analyze` — this catches overlapping
    shapes, truncated text, and color problems the outline cannot. If the
    render tools are missing, the script says so; rely on the outline.
-4. The bundled test suite is the full contract:
-   `python -m pytest tests/ -q` (requires python-pptx + pytest).
+4. The officekit test suite is the full contract:
+   `cd ~/Developer/toolbox/apps/officekit && uv run pytest tests/test_pptx.py -q`.

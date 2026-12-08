@@ -7,8 +7,8 @@ delete, then prove it is gone with checks that cannot pass by accident.
 
 ## Non-negotiables
 
-1. **Inventory completely before deleting anything.** Run `scripts/inventory.sh <term>` (ships with
-   this skill) and read its output. Never delete from a guess about where an app lives.
+1. **Inventory completely before deleting anything.** Run `mac-kit uninstall-inventory <term>` (from
+   toolbox's mac-kit) and read its output. Never delete from a guess about where an app lives.
 2. **Find the install trigger, not just the payload.** Deleting an installed artifact while its
    install trigger survives means the OS reinstalls it on next launch. See pitfall 4.
 3. **Ask before irreversible destruction.** Confirm scope with the user and offer a backup choice for
@@ -21,7 +21,7 @@ delete, then prove it is gone with checks that cannot pass by accident.
 ## Step 1 — Inventory
 
 ```bash
-scripts/inventory.sh <term>          # full sweep: binary, dirs, services, browser, keychain, shell
+mac-kit uninstall-inventory <term>          # full sweep: binary, dirs, services, browser, keychain, shell
 ```
 
 Read the output and build an explicit table of: binary path, data dir(s) + sizes, service/plist,
@@ -92,7 +92,7 @@ Report inert residue instead of claiming a perfect zero; see
    and that restarting the host app clears its own process env.
 3. **Process greps match themselves.** A `ps | grep <term>` check can match the verification
    command's own command line (or its `bash -c` wrapper) — a false positive that makes a clean
-   machine look dirty. Exclude the current pid and its ancestors, as `scripts/inventory.sh` does.
+   machine look dirty. Exclude the current pid and its ancestors, as `mac-kit uninstall-inventory` does.
 4. **Browser extensions installed by another program have a separate install trigger** (`External
    Extensions/<ext-id>.json`). Remove it with the extension in one pass; see
    [Browsers](references/macos-residue-locations.md#5-browsers).

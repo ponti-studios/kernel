@@ -53,7 +53,7 @@ Measure a specific app's cache before clearing it — some "caches" are the only
 
 ### Clearing Xcode caches
 
-`clean-xcode.sh` clears the rebuildable Xcode caches. It keeps the newest iOS DeviceSupport build for each
+`mac-kit clean-xcode` clears the rebuildable Xcode caches. It keeps the newest iOS DeviceSupport build for each
 device model. It is a dry run unless you pass `--yes`, and it refuses to apply while Xcode is open.
 
 ```bash

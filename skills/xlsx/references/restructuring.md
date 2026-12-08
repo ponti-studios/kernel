@@ -1,6 +1,6 @@
-# Reference-aware restructuring (xlsx_restructure.py)
+# Reference-aware restructuring (officekit xlsx xlsx_restructure)
 
-`scripts/xlsx_restructure.py` performs one row/column insert or delete
+`officekit xlsx xlsx_restructure` performs one row/column insert or delete
 and rewrites everything that references the moved cells. This document
 gives the exact rewrite rules and honest limits.
 
