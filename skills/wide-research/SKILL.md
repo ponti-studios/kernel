@@ -1,6 +1,6 @@
 ---
 name: wide-research
-description: Run one research question across many independent inputs and return a single normalized result set with coverage reported. Use for high-volume lookup, screening, or comparison where every input yields the same fields; not for single-item tasks or subtasks that depend on each other.
+description: Bulk lookup across many independent inputs with one normalized result set and coverage reported: latest versions, licenses, prices, specs. Use for high-volume screening where every input yields the same fields; not for single-item tasks or dependent subtasks.
 license: MIT
 ---
 

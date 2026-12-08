@@ -1,6 +1,6 @@
 ---
 name: studio-workflows
-description: Produce images, audio, video, physical editions, and films; maintain character canon, production costs, and studio projects. Writing and script development use writing-workflows.
+description: Produce images, audio, video, podcasts and film keyframes; maintain character canon, production costs, and studio projects. Writing and script development use writing-workflows.
 license: MIT
 ---
 

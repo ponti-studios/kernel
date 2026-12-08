@@ -1,0 +1,53 @@
+[
+  {
+    "id": "humanizer-launch-announcement",
+    "skill": "humanizer",
+    "kind": "rewrite",
+    "skill_file": "skills/humanizer/SKILL.md",
+    "input": "Let's dive in! We're thrilled to announce Pulseboard 2.0 — a true game-changer that serves as a seamless, robust platform for modern teams. In today's fast-paced world, it's not just about analytics, it's about unlocking a tapestry of insights. Delve into our new SIP trunking features, which elevate your workflow and streamline operations by 40%. Moreover, whether you're a startup or an enterprise, our cutting-edge dashboard will revolutionize how you harness data. In conclusion, thanks for reading — the landscape of business intelligence will never be the same!",
+    "must_keep": ["Pulseboard 2.0", "SIP trunking", "40%"],
+    "watchlist": true,
+    "baseline": true
+  },
+  {
+    "id": "humanizer-humblebrag-post",
+    "skill": "humanizer",
+    "kind": "rewrite",
+    "skill_file": "skills/humanizer/SKILL.md",
+    "input": "I don't usually post wins like this, but 400 customers in six months still feels surreal. This journey has taught me that it's not about the product, it's about the tapestry of small moments — the 2am bugfix, the customer who became a friend, the investor who believed early. It serves as a reminder that moreover, resilience matters more than talent. Whether you're building your first startup or your fifth, furthermore, the landscape rewards those who simply refuse to quit. Grateful doesn't begin to cover it.",
+    "must_keep": ["400 customers", "six months"],
+    "watchlist": true,
+    "baseline": true
+  },
+  {
+    "id": "humanizer-explainer-paragraph",
+    "skill": "humanizer",
+    "kind": "rewrite",
+    "skill_file": "skills/humanizer/SKILL.md",
+    "input": "Caching is not just a performance trick; it's a correctness hazard in disguise — a seamless, robust layer that gradually becomes a second source of truth. Furthermore, it serves as a silent coupling point between services that were never designed to agree on freshness. Moreover, the tapestry of invalidation rules grows organically until nobody can fully explain why a stale price survived for eleven minutes. Let's dive in and elevate how we think about it: in conclusion, treat every cache entry as a promise you may break exactly once.",
+    "must_keep": ["eleven minutes", "cache"],
+    "watchlist": true,
+    "baseline": true
+  },
+  {
+    "id": "simplify-seeded-diff",
+    "skill": "simplify-code",
+    "kind": "findings",
+    "skill_file": "skills/simplify-code/SKILL.md",
+    "fixture_file": "tests/judge/simplify-code/fixture.diff",
+    "prompt_extra": "You have no subagent/delegate tool available in this run; use the skill's declared inline fallback procedure.",
+    "expect_groups": [["formatprice"], ["unused"], ["n+1", "per-row", "inside the loop", "query in a loop", "await in loop", "each row"]],
+    "min_groups": 2,
+    "expect_fileline": true
+  },
+  {
+    "id": "security-seeded-vulns",
+    "skill": "security-workflows",
+    "kind": "findings",
+    "skill_file": "skills/security-workflows/references/kernel-audit-security/WORKFLOW.md",
+    "fixture_dir": "tests/judge/security-workflows/fixture",
+    "expect_groups": [["hardcoded", "hard-coded", "secret"], ["sql injection", "sqli"], ["eval"]],
+    "min_groups": 2,
+    "expect_files": ["app.py"]
+  }
+]

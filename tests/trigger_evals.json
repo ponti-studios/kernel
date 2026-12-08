@@ -1,0 +1,1330 @@
+{
+  "app-configuration": {
+    "should": [
+      "set up ~/.localrc so the new CLI is on PATH for every shell",
+      "wire up the config for this app so it works in every agent host I use"
+    ],
+    "near_miss": [
+      {
+        "prompt": "make a landing page for my app in dark mode",
+        "skill": "claude-design"
+      },
+      {
+        "prompt": "ship my iOS app to TestFlight",
+        "skill": "ship-ios"
+      }
+    ]
+  },
+  "apple-notes": {
+    "should": [
+      "save this as a note in Apple Notes titled packing list",
+      "search my Apple Notes for the flat viewing notes"
+    ],
+    "near_miss": [
+      {
+        "prompt": "add a reminder to call the landlord tomorrow at 9",
+        "skill": "apple-reminders"
+      },
+      {
+        "prompt": "send this text to mum on iMessage",
+        "skill": "imessage"
+      }
+    ]
+  },
+  "apple-reminders": {
+    "should": [
+      "remind me to renew the car insurance on Friday",
+      "what is on my reminders list for today, anything overdue?"
+    ],
+    "near_miss": [
+      {
+        "prompt": "put a note in Apple Notes with the address",
+        "skill": "apple-notes"
+      },
+      {
+        "prompt": "add a task to Linear for the onboarding bug",
+        "skill": "linear-tickets"
+      }
+    ]
+  },
+  "apple-workflows": {
+    "should": [
+      "review my SwiftUI view for retain cycles and state issues",
+      "set up a macOS menu bar app that shows mic status"
+    ],
+    "near_miss": [
+      {
+        "prompt": "ship the TestFlight build for the studio app",
+        "skill": "ship-ios"
+      },
+      {
+        "prompt": "review this diff against my engineering principles",
+        "skill": "ponti-principles"
+      }
+    ]
+  },
+  "architecture-diagram": {
+    "should": [
+      "draw a dark architecture diagram of my API to queue to worker setup as HTML",
+      "make an infra diagram showing the two regions and the load balancer"
+    ],
+    "near_miss": [
+      {
+        "prompt": "make an infographic poster from these stats",
+        "skill": "baoyu-infographic"
+      },
+      {
+        "prompt": "design a one-off HTML landing page",
+        "skill": "claude-design"
+      }
+    ]
+  },
+  "arxiv": {
+    "should": [
+      "find recent arXiv papers on GRPO for reinforcement learning",
+      "look up arXiv 2402.03300 and get its abstract"
+    ],
+    "near_miss": [
+      {
+        "prompt": "watch these companies for material news and send a digest",
+        "skill": "competitor-news-monitor"
+      },
+      {
+        "prompt": "get me a YouTube transcript of this lecture",
+        "skill": "youtube-content"
+      }
+    ]
+  },
+  "ascii-video": {
+    "should": [
+      "convert this clip to a colored ASCII art video MP4",
+      "make an ASCII GIF preview of the intro video"
+    ],
+    "near_miss": [
+      {
+        "prompt": "turn this essay into a narrated video",
+        "skill": "presentation-builder"
+      },
+      {
+        "prompt": "make a spectrogram of this track",
+        "skill": "songsee"
+      }
+    ]
+  },
+  "baoyu-infographic": {
+    "should": [
+      "make a dense infographic poster from this report, portrait orientation",
+      "turn these stats into a clean infographic with a structured layout"
+    ],
+    "near_miss": [
+      {
+        "prompt": "draw an architecture diagram of the system",
+        "skill": "architecture-diagram"
+      },
+      {
+        "prompt": "design an HTML landing page for the launch",
+        "skill": "claude-design"
+      }
+    ]
+  },
+  "blocked-page-recovery": {
+    "should": [
+      "this page is behind a paywall, can you get the full text?",
+      "the fetch got a 403 bot wall, try to recover the article"
+    ],
+    "near_miss": [
+      {
+        "prompt": "summarise this YouTube video for me",
+        "skill": "youtube-content"
+      },
+      {
+        "prompt": "search arXiv for papers on diffusion models",
+        "skill": "arxiv"
+      }
+    ]
+  },
+  "box": {
+    "should": [
+      "find the contract file in my Box storage and share a link",
+      "check who has access to the Media folder in Box"
+    ],
+    "near_miss": [
+      {
+        "prompt": "search my Google Drive for the invoice PDF",
+        "skill": "google-workspace"
+      },
+      {
+        "prompt": "create a Notion page with these meeting notes",
+        "skill": "notion"
+      }
+    ]
+  },
+  "ccusage-data-export": {
+    "should": [
+      "export my ccusage data to JSON files for analysis",
+      "how much have I spent per agent this month from ccusage?"
+    ],
+    "near_miss": [
+      {
+        "prompt": "how many lines of code are in this repo?",
+        "skill": "codebase-inspection"
+      },
+      {
+        "prompt": "set up OpenTelemetry traces in my Node service",
+        "skill": "node-service-observability"
+      }
+    ]
+  },
+  "claude-code": {
+    "should": [
+      "delegate this feature build to Claude Code in a worktree",
+      "have Claude Code CLI take a crack at this PR fix"
+    ],
+    "near_miss": [
+      {
+        "prompt": "have Codex implement this feature instead",
+        "skill": "codex"
+      },
+      {
+        "prompt": "delegate this to OpenCode",
+        "skill": "opencode"
+      }
+    ]
+  },
+  "claude-design": {
+    "should": [
+      "design me a one-off HTML landing page for the launch party",
+      "mock up an HTML prototype of this dashboard idea, just for looking"
+    ],
+    "near_miss": [
+      {
+        "prompt": "write a DESIGN.md token spec for my brand",
+        "skill": "design-md"
+      },
+      {
+        "prompt": "build a slide deck from this outline",
+        "skill": "presentation-builder"
+      }
+    ]
+  },
+  "codebase-inspection": {
+    "should": [
+      "how big is this codebase, LOC and languages?",
+      "how many lines of code per language is in this repo, where is the bloat?"
+    ],
+    "near_miss": [
+      {
+        "prompt": "export my usage data to JSON",
+        "skill": "ccusage-data-export"
+      },
+      {
+        "prompt": "refactor this module following my engineering laws",
+        "skill": "ponti-principles"
+      }
+    ]
+  },
+  "codex": {
+    "should": [
+      "run this through Codex exec in a temp git repo",
+      "ask OpenAI Codex to draft the fix for this ticket"
+    ],
+    "near_miss": [
+      {
+        "prompt": "delegate the build to Claude Code",
+        "skill": "claude-code"
+      },
+      {
+        "prompt": "delegate to OpenCode for a second opinion",
+        "skill": "opencode"
+      }
+    ]
+  },
+  "competitor-news-monitor": {
+    "should": [
+      "watch Anthropic and OpenAI for material news and digest it",
+      "has anything big happened with these rival companies this week?"
+    ],
+    "near_miss": [
+      {
+        "prompt": "search arXiv for the latest LLM papers",
+        "skill": "arxiv"
+      },
+      {
+        "prompt": "check the PyPI latest versions for these packages in one table",
+        "skill": "wide-research"
+      }
+    ]
+  },
+  "computer-use": {
+    "should": [
+      "click through this desktop app and capture what is on screen",
+      "use the desktop to press cmd+s in the editor"
+    ],
+    "near_miss": [
+      {
+        "prompt": "dogfood this web app and screenshot anything broken",
+        "skill": "dogfood"
+      },
+      {
+        "prompt": "completely uninstall this app and everything it left behind from my Mac",
+        "skill": "computer-workflows"
+      }
+    ]
+  },
+  "computer-workflows": {
+    "should": [
+      "my disk is full, find what is eating space and clean the Xcode caches",
+      "completely uninstall this app from macOS, inventory first"
+    ],
+    "near_miss": [
+      {
+        "prompt": "where is my AirTag on my keys right now?",
+        "skill": "findmy"
+      },
+      {
+        "prompt": "delete this whole subsystem from the codebase",
+        "skill": "subsystem-removal"
+      }
+    ]
+  },
+  "design-md": {
+    "should": [
+      "author a DESIGN.md token spec for this brand and lint it",
+      "export my DESIGN.md tokens to Tailwind format"
+    ],
+    "near_miss": [
+      {
+        "prompt": "refine this existing interface motion and spacing to match our recorded design conventions",
+        "skill": "design-workflows"
+      },
+      {
+        "prompt": "mock up a quick HTML prototype for the app",
+        "skill": "claude-design"
+      }
+    ]
+  },
+  "design-workflows": {
+    "should": [
+      "redesign this interface with proper motion and spacing polish",
+      "resolve the official brand logos for our design system and write the manifest"
+    ],
+    "near_miss": [
+      {
+        "prompt": "validate my DESIGN.md against the spec",
+        "skill": "design-md"
+      },
+      {
+        "prompt": "mock up a quick HTML prototype",
+        "skill": "claude-design"
+      }
+    ]
+  },
+  "docs-curation": {
+    "should": [
+      "prune stale docs in this repo and fix broken links",
+      "restructure the docs folder, half of it is outdated"
+    ],
+    "near_miss": [
+      {
+        "prompt": "write a runbook document for the incident",
+        "skill": "writing-workflows"
+      },
+      {
+        "prompt": "extract deadlines from this contract doc",
+        "skill": "document-to-action-items"
+      }
+    ]
+  },
+  "document-to-action-items": {
+    "should": [
+      "pull every obligation and deadline out of this contract with citations",
+      "turn this report into action items with owners and due dates"
+    ],
+    "near_miss": [
+      {
+        "prompt": "summarise this meeting transcript into decisions",
+        "skill": "meeting-action-items"
+      },
+      {
+        "prompt": "triage my inbox and draft replies",
+        "skill": "email-inbox-triage"
+      }
+    ]
+  },
+  "docx": {
+    "should": [
+      "read this Word doc and pull the headings and tables",
+      "create a .docx report from this outline"
+    ],
+    "near_miss": [
+      {
+        "prompt": "make an .xlsx budget from these numbers",
+        "skill": "xlsx"
+      },
+      {
+        "prompt": "fill in this PDF form",
+        "skill": "pdf"
+      }
+    ]
+  },
+  "dogfood": {
+    "should": [
+      "dogfood the staging site and file a bug report with screenshots",
+      "explore this web app like a user and report anything broken"
+    ],
+    "near_miss": [
+      {
+        "prompt": "design a new landing page for the product",
+        "skill": "claude-design"
+      },
+      {
+        "prompt": "capture this desktop app screen elements and click settings",
+        "skill": "computer-use"
+      }
+    ]
+  },
+  "email-inbox-triage": {
+    "should": [
+      "triage my inbox, tell me what needs a reply today",
+      "draft replies to these threads in my voice but do not send anything"
+    ],
+    "near_miss": [
+      {
+        "prompt": "send this email to the client via Himalaya",
+        "skill": "himalaya"
+      },
+      {
+        "prompt": "check my Gmail for the flight confirmation",
+        "skill": "google-workspace"
+      }
+    ]
+  },
+  "engineering-workflows": {
+    "should": [
+      "set up the quality gates for this repo: lint, typecheck, tests, secrets scan",
+      "walk me through shipping this change: PR, CI, release checklist"
+    ],
+    "near_miss": [
+      {
+        "prompt": "debug this flaky test with a proper repro loop",
+        "skill": "systematic-debugging"
+      },
+      {
+        "prompt": "review my SwiftUI code against the style guide",
+        "skill": "apple-workflows"
+      }
+    ]
+  },
+  "findmy": {
+    "should": [
+      "where is my AirTag on my keys right now?",
+      "track my iPad location via Find My"
+    ],
+    "near_miss": [
+      {
+        "prompt": "add a reminder to find my passport before the trip",
+        "skill": "apple-reminders"
+      },
+      {
+        "prompt": "geocode this address in Brooklyn",
+        "skill": "maps"
+      }
+    ]
+  },
+  "git-history-purge": {
+    "should": [
+      "I committed a secret last week, purge it from the whole git history",
+      "rewrite this repo history to remove the leaked api key file"
+    ],
+    "near_miss": [
+      {
+        "prompt": "delete this subsystem and all its references",
+        "skill": "subsystem-removal"
+      },
+      {
+        "prompt": "push these commits to GitHub and open a PR",
+        "skill": "github"
+      }
+    ]
+  },
+  "github": {
+    "should": [
+      "open a PR for this branch and check the CI status",
+      "look at the reviews on PR 482 and reply to comments"
+    ],
+    "near_miss": [
+      {
+        "prompt": "unpublish this package version from npm",
+        "skill": "npm-package-release"
+      },
+      {
+        "prompt": "file a Linear ticket for this bug",
+        "skill": "linear-tickets"
+      }
+    ]
+  },
+  "google-workspace": {
+    "should": [
+      "search my Gmail for the receipt from last month",
+      "create a calendar event and a Drive folder for the offsite"
+    ],
+    "near_miss": [
+      {
+        "prompt": "go through all my unread threads, prioritise them, and draft replies in my voice for my approval",
+        "skill": "email-inbox-triage"
+      },
+      {
+        "prompt": "read this email thread with Himalaya",
+        "skill": "himalaya"
+      }
+    ]
+  },
+  "grounded-citations": {
+    "should": [
+      "answer this with verifiable citations, every claim sourced",
+      "build a citation ledger for these sources and verify coverage"
+    ],
+    "near_miss": [
+      {
+        "prompt": "search arXiv and summarise the top paper",
+        "skill": "arxiv"
+      },
+      {
+        "prompt": "write an essay, make it good, no citations needed",
+        "skill": "writing-workflows"
+      }
+    ]
+  },
+  "hermes-gateway-messaging": {
+    "should": [
+      "set up Hermes gateway messaging for Telegram with lockdown",
+      "lock down the Hermes gateway so only my chats can reach it"
+    ],
+    "near_miss": [
+      {
+        "prompt": "send a message to my friend on iMessage",
+        "skill": "imessage"
+      },
+      {
+        "prompt": "publish my local dev server on the tailnet",
+        "skill": "local-services-tailnet"
+      }
+    ]
+  },
+  "himalaya": {
+    "should": [
+      "list my IMAP folders and read the latest message with Himalaya",
+      "send this email from the terminal via Himalaya"
+    ],
+    "near_miss": [
+      {
+        "prompt": "check my Gmail inbox with the Google bridge",
+        "skill": "google-workspace"
+      },
+      {
+        "prompt": "triage everything in my inbox and suggest drafts",
+        "skill": "email-inbox-triage"
+      }
+    ]
+  },
+  "humanizer": {
+    "should": [
+      "humanize this draft, it sounds like a robot wrote it",
+      "strip the AI tells out of this text and give it real voice"
+    ],
+    "near_miss": [
+      {
+        "prompt": "write a fresh essay from this outline",
+        "skill": "writing-workflows"
+      },
+      {
+        "prompt": "review this commit before I ship it",
+        "skill": "requesting-code-review"
+      }
+    ]
+  },
+  "imessage": {
+    "should": [
+      "send a text to mum saying I will be late",
+      "export my iMessage history for this chat"
+    ],
+    "near_miss": [
+      {
+        "prompt": "send an email to the landlord instead",
+        "skill": "himalaya"
+      },
+      {
+        "prompt": "add a reminder so I text mum back at 6",
+        "skill": "apple-reminders"
+      }
+    ]
+  },
+  "inspecting-hermes-desktop-dom": {
+    "should": [
+      "inspect the live Hermes desktop DOM to find which CSS rule won",
+      "query the running desktop app elements over CDP"
+    ],
+    "near_miss": [
+      {
+        "prompt": "drive the desktop app and click the settings button",
+        "skill": "computer-use"
+      },
+      {
+        "prompt": "this web app has a layout overflow, go explore it",
+        "skill": "dogfood"
+      }
+    ]
+  },
+  "linear-tickets": {
+    "should": [
+      "file a Linear ticket for this bug in the right team",
+      "update the Linear issue with the new acceptance criteria"
+    ],
+    "near_miss": [
+      {
+        "prompt": "make a GitHub issue for this instead",
+        "skill": "github"
+      },
+      {
+        "prompt": "turn these meeting notes into tickets",
+        "skill": "meeting-action-items"
+      }
+    ]
+  },
+  "llm-wiki": {
+    "should": [
+      "build a Karpathy-style LLM wiki from these notes",
+      "query my markdown knowledge base and answer from the linked pages"
+    ],
+    "near_miss": [
+      {
+        "prompt": "prune and restructure the docs in this repo",
+        "skill": "docs-curation"
+      },
+      {
+        "prompt": "save this in Apple Notes",
+        "skill": "apple-notes"
+      }
+    ]
+  },
+  "local-services-tailnet": {
+    "should": [
+      "publish my local dev server on the tailnet over HTTPS",
+      "expose localhost:5173 to my tailnet devices only"
+    ],
+    "near_miss": [
+      {
+        "prompt": "set up Hermes gateway messaging lockdown for Telegram",
+        "skill": "hermes-gateway-messaging"
+      },
+      {
+        "prompt": "wire the quality gates and start the dev server in the background",
+        "skill": "engineering-workflows"
+      }
+    ]
+  },
+  "manim-video": {
+    "should": [
+      "animate this gradient descent explanation like a 3Blue1Brown video",
+      "render a short math animation of a Fourier series"
+    ],
+    "near_miss": [
+      {
+        "prompt": "convert this video to colored ASCII art",
+        "skill": "ascii-video"
+      },
+      {
+        "prompt": "build a presentation video from this script",
+        "skill": "presentation-builder"
+      }
+    ]
+  },
+  "maps": {
+    "should": [
+      "geocode the Statue of Liberty and give me coordinates",
+      "walking directions from here to the station, turn by turn"
+    ],
+    "near_miss": [
+      {
+        "prompt": "where is my AirTag right now?",
+        "skill": "findmy"
+      },
+      {
+        "prompt": "order me Indian food for delivery",
+        "skill": "uber-eats"
+      }
+    ]
+  },
+  "meeting-action-items": {
+    "should": [
+      "turn this meeting transcript into decisions and action items",
+      "pull commitments and owners out of these meeting notes"
+    ],
+    "near_miss": [
+      {
+        "prompt": "extract obligations from this signed contract",
+        "skill": "document-to-action-items"
+      },
+      {
+        "prompt": "file the tickets in Linear for these actions",
+        "skill": "linear-tickets"
+      }
+    ]
+  },
+  "node-inspect-debugger": {
+    "should": [
+      "debug this Node process with --inspect via CDP",
+      "attach the Node inspector and inspect the heap"
+    ],
+    "near_miss": [
+      {
+        "prompt": "debug this Python test failure with pdb",
+        "skill": "python-debugpy"
+      },
+      {
+        "prompt": "add OpenTelemetry logs and traces to my Node service",
+        "skill": "node-service-observability"
+      }
+    ]
+  },
+  "node-service-observability": {
+    "should": [
+      "add OpenTelemetry logging and APM to this Node service",
+      "instrument my service so I get p50 p95 latency JSONL logs"
+    ],
+    "near_miss": [
+      {
+        "prompt": "set up CI quality gates for this repo",
+        "skill": "engineering-workflows"
+      },
+      {
+        "prompt": "debug this Node hang with the inspector protocol",
+        "skill": "node-inspect-debugger"
+      }
+    ]
+  },
+  "notion": {
+    "should": [
+      "create a Notion page from this markdown in my workspace",
+      "query this Notion database for rows where Status is Active"
+    ],
+    "near_miss": [
+      {
+        "prompt": "save this to Google Docs instead",
+        "skill": "google-workspace"
+      },
+      {
+        "prompt": "search my Box files for the deck",
+        "skill": "box"
+      }
+    ]
+  },
+  "npm-package-release": {
+    "should": [
+      "publish this package to npm and wire GitHub Packages for the scope",
+      "fix the pnpm registry auth so CI can publish"
+    ],
+    "near_miss": [
+      {
+        "prompt": "publish this Python package to PyPI with uv",
+        "skill": "python-package-release"
+      },
+      {
+        "prompt": "open a release PR on GitHub",
+        "skill": "github"
+      }
+    ]
+  },
+  "on-device-inference-cost": {
+    "should": [
+      "price an on-device transcription pass: what does 60 seconds of audio cost in lag?",
+      "measure the per-minute cost of the on-device model versus cloud"
+    ],
+    "near_miss": [
+      {
+        "prompt": "mix and master the studio podcast episode with voices and levels",
+        "skill": "studio-workflows"
+      },
+      {
+        "prompt": "record this render cost in the studio ledger and reprice the project",
+        "skill": "studio-workflows"
+      }
+    ]
+  },
+  "online-shopping": {
+    "should": [
+      "find the best price for these headphones and put one in my basket, do not pay",
+      "search Amazon UK for a desk lamp under 40 pounds and add the best one to basket"
+    ],
+    "near_miss": [
+      {
+        "prompt": "order us Indian takeaway for dinner",
+        "skill": "uber-eats"
+      },
+      {
+        "prompt": "watch this flight price and alert me under 200 pounds",
+        "skill": "product-price-monitor"
+      }
+    ]
+  },
+  "opencode": {
+    "should": [
+      "delegate this coding task to OpenCode CLI",
+      "have OpenCode review my PR"
+    ],
+    "near_miss": [
+      {
+        "prompt": "delegate this to Claude Code instead",
+        "skill": "claude-code"
+      },
+      {
+        "prompt": "delegate to Codex for a second opinion",
+        "skill": "codex"
+      }
+    ]
+  },
+  "p5js": {
+    "should": [
+      "make an interactive p5.js sketch with generative art",
+      "render this p5.js animation to a video of falling particles"
+    ],
+    "near_miss": [
+      {
+        "prompt": "animate this math concept with Manim",
+        "skill": "manim-video"
+      },
+      {
+        "prompt": "design an HTML landing page with a hero section",
+        "skill": "claude-design"
+      }
+    ]
+  },
+  "pdf": {
+    "should": [
+      "merge these two PDFs and fill the form on page one",
+      "extract the tables from this PDF as CSV"
+    ],
+    "near_miss": [
+      {
+        "prompt": "edit this Word document headings and fix the TOC",
+        "skill": "docx"
+      },
+      {
+        "prompt": "build a spreadsheet from this CSV",
+        "skill": "xlsx"
+      }
+    ]
+  },
+  "ponti-principles": {
+    "should": [
+      "review this code change against my engineering laws",
+      "refactor this module following my engineering laws: schema-first validation, no ternary chains"
+    ],
+    "near_miss": [
+      {
+        "prompt": "run a pre-commit security review on this diff",
+        "skill": "requesting-code-review"
+      },
+      {
+        "prompt": "clean up this code with the 4-agent simplify pass",
+        "skill": "simplify-code"
+      }
+    ]
+  },
+  "presentation-builder": {
+    "should": [
+      "build a narrated slide-deck video from this essay",
+      "make a .pptx deck from this outline and render the slides"
+    ],
+    "near_miss": [
+      {
+        "prompt": "design a one-off HTML landing page, no slides",
+        "skill": "claude-design"
+      },
+      {
+        "prompt": "write the essay this presentation is based on",
+        "skill": "writing-workflows"
+      }
+    ]
+  },
+  "product-price-monitor": {
+    "should": [
+      "watch this flight to Lisbon and alert me if it drops under 150 pounds",
+      "monitor this listing price and ping me at my target"
+    ],
+    "near_miss": [
+      {
+        "prompt": "buy these headphones now, delivery to my address",
+        "skill": "online-shopping"
+      },
+      {
+        "prompt": "order dinner from Uber Eats",
+        "skill": "uber-eats"
+      }
+    ]
+  },
+  "python-debugpy": {
+    "should": [
+      "debug this Python test failure interactively with pdb",
+      "attach debugpy to this process and hit a breakpoint"
+    ],
+    "near_miss": [
+      {
+        "prompt": "debug this Node service with --inspect",
+        "skill": "node-inspect-debugger"
+      },
+      {
+        "prompt": "write tests first for this Python feature, TDD style",
+        "skill": "test-driven-development"
+      }
+    ]
+  },
+  "python-package-release": {
+    "should": [
+      "package this Python repo with uv and publish to PyPI",
+      "run the release gates before publishing: ruff, pytest, twine check"
+    ],
+    "near_miss": [
+      {
+        "prompt": "publish this npm package",
+        "skill": "npm-package-release"
+      },
+      {
+        "prompt": "work through the dependabot PR batch and review comments per the engineering procedures",
+        "skill": "engineering-workflows"
+      }
+    ]
+  },
+  "reference-image-library": {
+    "should": [
+      "dedupe my reference image library using hashes and RMSE",
+      "audit the image specs for missing files and broken references"
+    ],
+    "near_miss": [
+      {
+        "prompt": "render a new character portrait into the film image library",
+        "skill": "studio-workflows"
+      },
+      {
+        "prompt": "audit my installed skills for drift and broken symlinks",
+        "skill": "skill-library-maintenance"
+      }
+    ]
+  },
+  "requesting-code-review": {
+    "should": [
+      "review my staged changes before commit: security scan and quality gates",
+      "run the fix-loop review on this diff and only commit if it passes"
+    ],
+    "near_miss": [
+      {
+        "prompt": "review this code against my 26 engineering laws",
+        "skill": "ponti-principles"
+      },
+      {
+        "prompt": "simplify this recently changed code with parallel reviewers",
+        "skill": "simplify-code"
+      }
+    ]
+  },
+  "sdlc-review": {
+    "should": [
+      "review this Kanban handoff and route the verified outcome",
+      "check this worker run against the acceptance criteria and complete or block it"
+    ],
+    "near_miss": [
+      {
+        "prompt": "review my staged diff before commit",
+        "skill": "requesting-code-review"
+      },
+      {
+        "prompt": "turn this meeting into tickets in the tracker",
+        "skill": "meeting-action-items"
+      }
+    ]
+  },
+  "security-workflows": {
+    "should": [
+      "audit this app for security issues, OWASP style",
+      "review this browser integration for XSS and CSP problems"
+    ],
+    "near_miss": [
+      {
+        "prompt": "scan my staged diff for secrets before commit",
+        "skill": "requesting-code-review"
+      },
+      {
+        "prompt": "purge the leaked key from git history",
+        "skill": "git-history-purge"
+      }
+    ]
+  },
+  "seme-development": {
+    "should": [
+      "work on the Seme memory system evals and run the kg eval",
+      "check the Seme memory API health gate"
+    ],
+    "near_miss": [
+      {
+        "prompt": "regenerate the database schema types and run the quality gates procedure on this repo",
+        "skill": "engineering-workflows"
+      },
+      {
+        "prompt": "transcribe this YouTube video",
+        "skill": "youtube-content"
+      }
+    ]
+  },
+  "ship-ios": {
+    "should": [
+      "ship this iOS app to TestFlight using the repo release adapter",
+      "check Apple processing state for the TestFlight build I uploaded"
+    ],
+    "near_miss": [
+      {
+        "prompt": "build the macOS menu bar companion app",
+        "skill": "apple-workflows"
+      },
+      {
+        "prompt": "triage the dependabot batch and PR comments per the engineering procedures",
+        "skill": "engineering-workflows"
+      }
+    ]
+  },
+  "simplify-code": {
+    "should": [
+      "run the 4-agent simplify cleanup on my recent changes",
+      "run a cleanup pass on my recent changes: find duplicated helpers and dead imports in the diff and apply the safe fixes"
+    ],
+    "near_miss": [
+      {
+        "prompt": "review this diff against my engineering laws",
+        "skill": "ponti-principles"
+      },
+      {
+        "prompt": "delete this whole subsystem safely",
+        "skill": "subsystem-removal"
+      }
+    ]
+  },
+  "skill-library-maintenance": {
+    "should": [
+      "audit my installed skills for drift, stale locks and collisions",
+      "merge two overlapping installed skills into one and repair the skill catalog"
+    ],
+    "near_miss": [
+      {
+        "prompt": "configure this CLI for all my agent hosts",
+        "skill": "app-configuration"
+      },
+      {
+        "prompt": "prune stale docs in the repo and fix links",
+        "skill": "docs-curation"
+      }
+    ]
+  },
+  "songsee": {
+    "should": [
+      "make a spectrogram and chroma grid for this track",
+      "analyse this audio mel spectrogram and loudness"
+    ],
+    "near_miss": [
+      {
+        "prompt": "convert this song clip to ASCII video",
+        "skill": "ascii-video"
+      },
+      {
+        "prompt": "write a Suno prompt for this song idea",
+        "skill": "songwriting-and-ai-music"
+      }
+    ]
+  },
+  "songwriting-and-ai-music": {
+    "should": [
+      "write lyrics for a chorus-heavy pop song and a Suno style prompt",
+      "help me structure this song and label a rhyme scheme"
+    ],
+    "near_miss": [
+      {
+        "prompt": "humanize these song lyrics so they do not sound AI written",
+        "skill": "humanizer"
+      },
+      {
+        "prompt": "mix and master the studio podcast episode with voices and levels",
+        "skill": "studio-workflows"
+      }
+    ]
+  },
+  "spec-conformance-alignment": {
+    "should": [
+      "align this codebase with the external API spec, row by row",
+      "audit conformance against the spec with a clean-copy build gate"
+    ],
+    "near_miss": [
+      {
+        "prompt": "align my code style with my engineering laws",
+        "skill": "ponti-principles"
+      },
+      {
+        "prompt": "set up quality gates: typecheck, lint, tests for this repo",
+        "skill": "engineering-workflows"
+      }
+    ]
+  },
+  "spike": {
+    "should": [
+      "throw together a quick spike to validate this caching idea before we build it",
+      "run a throwaway experiment comparing these two libraries with a verdict"
+    ],
+    "near_miss": [
+      {
+        "prompt": "build the real feature now, properly tested, TDD style",
+        "skill": "test-driven-development"
+      },
+      {
+        "prompt": "run the project-quality-gates procedure and the kernel-dev-database dry-run on this repo",
+        "skill": "engineering-workflows"
+      }
+    ]
+  },
+  "studio-dashboard": {
+    "should": [
+      "I need the old Studio dashboard web app back, add a usage page to it",
+      "add a usage page to the old Studio dashboard web app, I need it back"
+    ],
+    "near_miss": [
+      {
+        "prompt": "ship the iOS build to TestFlight",
+        "skill": "ship-ios"
+      },
+      {
+        "prompt": "generate the keyframe image for the film scene",
+        "skill": "studio-workflows"
+      }
+    ]
+  },
+  "studio-dev": {
+    "should": [
+      "add this repo to the studio way: shared just verbs and the port registry",
+      "refresh the installed skills and check the studio repo conventions"
+    ],
+    "near_miss": [
+      {
+        "prompt": "ship the iOS app to TestFlight",
+        "skill": "ship-ios"
+      },
+      {
+        "prompt": "configure this CLI auth in my localrc",
+        "skill": "app-configuration"
+      }
+    ]
+  },
+  "studio-workflows": {
+    "should": [
+      "generate the keyframe image for this film scene in the studio universe",
+      "produce the podcast episode: script approved, now voices and mix"
+    ],
+    "near_miss": [
+      {
+        "prompt": "write the podcast script from this outline",
+        "skill": "writing-workflows"
+      },
+      {
+        "prompt": "humanize this voiceover text so it sounds less AI",
+        "skill": "humanizer"
+      }
+    ]
+  },
+  "subsystem-removal": {
+    "should": [
+      "delete this whole subsystem from the monorepo safely",
+      "remove the legacy billing package and every reference to it"
+    ],
+    "near_miss": [
+      {
+        "prompt": "purge a leaked secret from git history",
+        "skill": "git-history-purge"
+      },
+      {
+        "prompt": "simplify this module internals without deleting features",
+        "skill": "simplify-code"
+      }
+    ]
+  },
+  "systematic-debugging": {
+    "should": [
+      "this bug is flaky, debug it properly with a repro loop first",
+      "root-cause this crash before fixing anything, phase by phase"
+    ],
+    "near_miss": [
+      {
+        "prompt": "debug this Python process with pdb breakpoints",
+        "skill": "python-debugpy"
+      },
+      {
+        "prompt": "write a failing test first, then the fix, red green refactor",
+        "skill": "test-driven-development"
+      }
+    ]
+  },
+  "tanstack-start-shadcn": {
+    "should": [
+      "scaffold a TanStack Start app with shadcn ui and Tailwind",
+      "add a route to my TanStack Start app and check SSR reload"
+    ],
+    "near_miss": [
+      {
+        "prompt": "add authentication and a database layer to this React app following the engineering procedures",
+        "skill": "engineering-workflows"
+      },
+      {
+        "prompt": "design the components as a quick HTML mockup",
+        "skill": "claude-design"
+      }
+    ]
+  },
+  "teams-meeting-pipeline": {
+    "should": [
+      "fetch the transcript from my Teams meeting via the pipeline",
+      "check the Teams subscriptions and renew the expiring one"
+    ],
+    "near_miss": [
+      {
+        "prompt": "turn these meeting notes into action items",
+        "skill": "meeting-action-items"
+      },
+      {
+        "prompt": "send the meeting digest summary to Notion",
+        "skill": "notion"
+      }
+    ]
+  },
+  "test-driven-development": {
+    "should": [
+      "build this feature TDD: failing test first, then minimal code",
+      "follow red-green-refactor for this bugfix, no mocks for the unit under test"
+    ],
+    "near_miss": [
+      {
+        "prompt": "debug this regression systematically before touching code",
+        "skill": "systematic-debugging"
+      },
+      {
+        "prompt": "review whether this code follows my engineering laws",
+        "skill": "ponti-principles"
+      }
+    ]
+  },
+  "typescript-sqlite": {
+    "should": [
+      "set up SQLite in TypeScript with node:sqlite and foreign key enforcement",
+      "add an FTS5 search table to my TypeScript memory store"
+    ],
+    "near_miss": [
+      {
+        "prompt": "set up the API authentication middleware per the engineering workflow",
+        "skill": "engineering-workflows"
+      },
+      {
+        "prompt": "work on the Seme memory system database code",
+        "skill": "seme-development"
+      }
+    ]
+  },
+  "uber-eats": {
+    "should": [
+      "order me Indian takeaway delivered, vegetarian for two",
+      "get us dinner: burgers with the bundle deals, stop before payment"
+    ],
+    "near_miss": [
+      {
+        "prompt": "order these headphones from Amazon, do not pay yet",
+        "skill": "online-shopping"
+      },
+      {
+        "prompt": "order groceries for delivery",
+        "skill": "online-shopping"
+      }
+    ]
+  },
+  "weekly-review-planning": {
+    "should": [
+      "run my weekly review: commitments, waiting-on, next week plan",
+      "do a weekly reset: clear the inboxes, reconcile projects, capacity-aware plan"
+    ],
+    "near_miss": [
+      {
+        "prompt": "triage my inbox, just today's mail, what needs a reply",
+        "skill": "email-inbox-triage"
+      },
+      {
+        "prompt": "add Friday deadline to my reminders",
+        "skill": "apple-reminders"
+      }
+    ]
+  },
+  "wide-research": {
+    "should": [
+      "look up the latest version, license and python requirement for these 6 packages in one normalized table",
+      "screen these 40 vendors with the same fields each and report coverage like 38 of 40"
+    ],
+    "near_miss": [
+      {
+        "prompt": "deep-dive this one arXiv paper thoroughly",
+        "skill": "arxiv"
+      },
+      {
+        "prompt": "watch these companies news over time and digest changes",
+        "skill": "competitor-news-monitor"
+      }
+    ]
+  },
+  "writing-workflows": {
+    "should": [
+      "draft an incident report from these notes",
+      "write a brief announcement post for the launch in my voice"
+    ],
+    "near_miss": [
+      {
+        "prompt": "humanize this AI sounding paragraph",
+        "skill": "humanizer"
+      },
+      {
+        "prompt": "extract the deadlines from this contract",
+        "skill": "document-to-action-items"
+      }
+    ]
+  },
+  "xlsx": {
+    "should": [
+      "build a styled multi-sheet Excel workbook from this data",
+      "read this xlsx and dump the formulas and notes as JSON"
+    ],
+    "near_miss": [
+      {
+        "prompt": "make a Word doc from this spreadsheet data",
+        "skill": "docx"
+      },
+      {
+        "prompt": "convert this CSV into a PDF report",
+        "skill": "pdf"
+      }
+    ]
+  },
+  "youtube-content": {
+    "should": [
+      "transcribe this YouTube video and summarise it as a thread",
+      "turn this lecture video into a blog post with timestamps"
+    ],
+    "near_miss": [
+      {
+        "prompt": "research these topics across the web in bulk",
+        "skill": "wide-research"
+      },
+      {
+        "prompt": "write a blog post from scratch, no video involved",
+        "skill": "writing-workflows"
+      }
+    ]
+  }
+}

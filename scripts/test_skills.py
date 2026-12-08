@@ -3,35 +3,48 @@
 
 Tiers (see docs/skill-test-plan.md for the per-skill definitions):
   structural  frontmatter, links, backtick paths, catalog-safe packaging
-  trigger     should-fire / near-miss prompts (not registered yet)
+  trigger     should-fire / near-miss prompts from tests/trigger_evals.json;
+              lexical TF-IDF routing by default, --llm uses a model router
   hermetic    bundled-script syntax + registered test suites, $0/offline
   live        read-only probes against real tools/accounts
   paid        manual-only, budget-gated probes (not registered yet)
-  judge       golden-fixture quality evals (not registered yet)
+  judge       golden-fixture cases from tests/judge/cases.json; fixture
+              integrity always, agent runs with --llm
 
 Examples:
     python3 scripts/test_skills.py                        # structural + hermetic, all skills
     python3 scripts/test_skills.py --skill pdf --skill arxiv
     python3 scripts/test_skills.py --tier live --skill arxiv
+    python3 scripts/test_skills.py --tier trigger         # lexical routing, $0
+    python3 scripts/test_skills.py --tier trigger --llm   # model router (OpenRouter)
+    python3 scripts/test_skills.py --tier judge --llm --skill humanizer
     python3 scripts/test_skills.py --tier structural --tier hermetic --write-status
 
 Results merge into qa-output/test-skills/results.json with per-skill logs
 beside it. Exit 1 if any executed check FAILs; SKIP (missing prereq, prose-
 only skill, unregistered tier) never fails the run. structural+hermetic is
-the pre-commit-safe default; live touches real accounts, paid spends money.
+the pre-commit-safe default; live touches real accounts, paid spends money,
+--llm spends a few cents of OpenRouter credit (SKILL_TEST_MODEL, default
+openai/gpt-4o-mini).
 """
 
 from __future__ import annotations
 
 import argparse
 import ast
+import hashlib
 import json
+import math
 import os
 import re
 import shutil
 import subprocess
 import sys
 import time
+import urllib.error
+import urllib.request
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -41,6 +54,9 @@ QA_DIR = ROOT / "qa-output" / "test-skills"
 RESULTS_PATH = QA_DIR / "results.json"
 STATUS_PATH = ROOT / "docs" / "skill-test-status.md"
 TOOLBOX_DIR = Path(os.environ.get("TOOLBOX_DIR", ROOT.parent / "toolbox"))
+TRIGGER_EVALS_PATH = ROOT / "tests/trigger_evals.json"
+JUDGE_CASES_PATH = ROOT / "tests/judge/cases.json"
+TRIGGER_CACHE_PATH = QA_DIR / "trigger-cache.json"
 
 sys.path.insert(0, str(ROOT))
 from scripts.validate_skills import (  # noqa: E402
@@ -124,9 +140,7 @@ LIVE_PROBES: dict[str, dict] = {
 }
 
 UNREGISTERED_TIER_REASONS = {
-    "trigger": "no trigger evals registered yet (add prompts to TRIGGER_EVALS)",
     "paid": "paid tier is manual-only; register budget-gated probes in PAID_PROBES",
-    "judge": "no judge fixtures registered yet (add golden fixtures to JUDGE_FIXTURES)",
 }
 
 
@@ -219,14 +233,15 @@ def run_command(argv: list[str], cwd: Path, timeout: int) -> tuple[int | None, s
         return None, f"TIMEOUT after {timeout}s\n{output}"
 
 
-def check_structural(skill_dir: Path, timeout: int) -> dict:
+def check_structural(skill_dir: Path, opts: dict) -> dict:
     errors = structural_errors(skill_dir)
     if errors:
         return {"status": "FAIL", "detail": "; ".join(errors[:3]), "log": "\n".join(errors)}
     return {"status": "PASS", "detail": "frontmatter, links, code paths, packaging clean", "log": "no errors"}
 
 
-def check_hermetic(skill_dir: Path, timeout: int) -> dict:
+def check_hermetic(skill_dir: Path, opts: dict) -> dict:
+    timeout = opts["timeout"]
     name = skill_dir.name
     errors, checked, skipped = syntax_errors(skill_dir)
     log_lines = [f"syntax: checked={checked} skipped={skipped}"]
@@ -259,7 +274,8 @@ def check_hermetic(skill_dir: Path, timeout: int) -> dict:
     return {"status": "PASS", "detail": detail, "log": "\n".join(log_lines)}
 
 
-def check_live(skill_dir: Path, timeout: int) -> dict:
+def check_live(skill_dir: Path, opts: dict) -> dict:
+    timeout = opts["timeout"]
     probe = LIVE_PROBES.get(skill_dir.name)
     if probe is None:
         return {"status": "SKIP", "detail": "no live probe registered", "log": "no live probe registered"}
@@ -276,7 +292,394 @@ def check_live(skill_dir: Path, timeout: int) -> dict:
     return {"status": "PASS", "detail": probe["label"], "log": log}
 
 
-CHECKERS = {"structural": check_structural, "hermetic": check_hermetic, "live": check_live}
+# ---------------------------------------------------------------------------
+# Shared LLM helper (trigger --llm routing + judge agent runs)
+# ---------------------------------------------------------------------------
+
+def llm_model() -> str:
+    return os.environ.get("SKILL_TEST_MODEL", "openai/gpt-4o-mini")
+
+
+def openrouter_available() -> bool:
+    return bool(os.environ.get("OPENROUTER_API_KEY"))
+
+
+def openrouter_chat(messages: list[dict], model: str, timeout: int) -> str:
+    payload = json.dumps({"model": model, "messages": messages, "temperature": 0}).encode()
+    request = urllib.request.Request(
+        "https://openrouter.ai/api/v1/chat/completions",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {os.environ['OPENROUTER_API_KEY']}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            data = json.loads(response.read().decode())
+    except urllib.error.HTTPError as error:
+        body = error.read().decode(errors="ignore")[:300]
+        raise RuntimeError(f"OpenRouter HTTP {error.code}: {body}") from error
+    return data["choices"][0]["message"]["content"]
+
+
+def chat_with_retry(messages: list[dict], model: str, timeout: int) -> str:
+    try:
+        return openrouter_chat(messages, model, timeout)
+    except (RuntimeError, urllib.error.URLError, TimeoutError):
+        return openrouter_chat(messages, model, timeout)
+
+
+# ---------------------------------------------------------------------------
+# Trigger tier: does the right skill fire (and the wrong one not)?
+# ---------------------------------------------------------------------------
+
+STOPWORDS = {
+    "a", "an", "and", "are", "as", "at", "be", "by", "do", "for", "from", "has", "have", "how",
+    "i", "in", "is", "it", "me", "my", "of", "on", "or", "so", "that", "the", "this", "to",
+    "was", "what", "when", "with", "you", "your",
+}
+
+
+def tokenize(text: str) -> list[str]:
+    tokens = []
+    for tok in re.findall(r"[a-z0-9]+", text.lower()):
+        if len(tok) < 2 or tok in STOPWORDS:
+            continue
+        # lite stemming so csvs/files/notes match csv/file/note prompts
+        if len(tok) > 3 and tok.endswith("s"):
+            tok = tok[:-1]
+        tokens.append(tok)
+    return tokens
+
+
+def skill_tags(skill_dir: Path) -> list[str]:
+    """Frontmatter metadata tags (user words routers may see), if present."""
+    text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
+    match = re.search(r"tags:\s*\[([^\]]*)\]", text, re.DOTALL)
+    if not match:
+        return []
+    return [tag.strip().strip("\"'") for tag in match.group(1).replace("\n", " ").split(",") if tag.strip()]
+
+
+def load_trigger_evals() -> dict:
+    if not TRIGGER_EVALS_PATH.exists():
+        return {}
+    return json.loads(TRIGGER_EVALS_PATH.read_text(encoding="utf-8"))
+
+
+def skill_corpus() -> tuple[dict[str, Counter], dict[str, float], dict[str, float]]:
+    """TF-IDF corpus over skill names+descriptions. Returns (counters, norms, idf)."""
+    counters: dict[str, Counter] = {}
+    df: Counter = Counter()
+    for name in installable_skills():
+        values, _ = frontmatter(SKILLS_DIR / name / "SKILL.md")
+        tokens = tokenize(values.get("description", "")) + tokenize(name.replace("-", " ")) * 3
+        tokens += tokenize(" ".join(skill_tags(SKILLS_DIR / name)))
+        counter = Counter(tokens)
+        counters[name] = counter
+        df.update(counter.keys())
+    total = len(counters)
+    idf = {tok: math.log((total + 1) / (count + 1)) + 1.0 for tok, count in df.items()}
+    norms = {
+        name: math.sqrt(sum((count * idf.get(tok, 1.0)) ** 2 for tok, count in counter.items())) or 1.0
+        for name, counter in counters.items()
+    }
+    return counters, norms, idf
+
+
+def lexical_ranking(prompt: str, corpus: tuple[dict[str, Counter], dict[str, float], dict[str, float]]) -> list[str]:
+    counters, norms, idf = corpus
+    prompt_counter = Counter(tokenize(prompt))
+    prompt_norm = math.sqrt(sum((c * idf.get(t, 1.0)) ** 2 for t, c in prompt_counter.items())) or 1.0
+    scores: dict[str, float] = {}
+    for name, counter in counters.items():
+        dot = sum(
+            prompt_count * counter.get(tok, 0) * idf.get(tok, 1.0) ** 2
+            for tok, prompt_count in prompt_counter.items()
+        )
+        score = dot / (prompt_norm * norms[name])
+        name_tokens = tokenize(name.replace("-", " "))
+        if name_tokens:
+            matched = sum(1 for tok in name_tokens if tok in prompt_counter)
+            score += 0.35 * (matched / len(name_tokens))
+        scores[name] = score
+    return [name for name, _ in sorted(scores.items(), key=lambda item: -item[1])]
+
+
+_trigger_cache: dict[str, str] | None = None
+
+
+def trigger_cache() -> dict[str, str]:
+    global _trigger_cache
+    if _trigger_cache is None:
+        _trigger_cache = {}
+        if TRIGGER_CACHE_PATH.exists():
+            try:
+                _trigger_cache = json.loads(TRIGGER_CACHE_PATH.read_text(encoding="utf-8"))
+            except json.JSONDecodeError:
+                _trigger_cache = {}
+    return _trigger_cache
+
+
+def save_trigger_cache() -> None:
+    if _trigger_cache is not None:
+        QA_DIR.mkdir(parents=True, exist_ok=True)
+        TRIGGER_CACHE_PATH.write_text(json.dumps(_trigger_cache, indent=2) + "\n", encoding="utf-8")
+
+
+def catalog_text() -> str:
+    return "\n".join(
+        f"- {name}: {frontmatter(SKILLS_DIR / name / 'SKILL.md')[0].get('description', '')}"
+        for name in installable_skills()
+    )
+
+
+def llm_pick_skill(prompt: str, model: str, timeout: int) -> str:
+    cache = trigger_cache()
+    catalog = catalog_text()
+    catalog_hash = hashlib.sha1(catalog.encode()).hexdigest()[:12]
+    key = hashlib.sha1(f"{model}:{catalog_hash}:{prompt}".encode()).hexdigest()
+    if key in cache:
+        return cache[key]
+    catalog = catalog_text()
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                "You route a user request to exactly ONE skill from this catalog, or NONE if no "
+                'skill matches. Reply with JSON only: {"skill": "<name>"}.\n' + catalog
+            ),
+        },
+        {"role": "user", "content": prompt},
+    ]
+    reply = chat_with_retry(messages, model, timeout)
+    match = re.search(r"\{[^}]*\}", reply)
+    picked = "NONE"
+    if match:
+        try:
+            picked = str(json.loads(match.group(0)).get("skill", "NONE"))
+        except json.JSONDecodeError:
+            picked = "NONE"
+    cache[key] = picked
+    return picked
+
+
+def check_trigger(skill_dir: Path, opts: dict) -> dict:
+    name = skill_dir.name
+    entry = load_trigger_evals().get(name)
+    if entry is None:
+        return {"status": "SKIP", "detail": "no trigger evals registered", "log": "no trigger evals registered"}
+    jobs = [(prompt, name) for prompt in entry["should"]]
+    jobs += [(item["prompt"], item["skill"]) for item in entry["near_miss"]]
+    log_lines: list[str] = []
+    failures: list[str] = []
+    if opts["llm"]:
+        if not openrouter_available():
+            return {"status": "SKIP", "detail": "trigger --llm needs OPENROUTER_API_KEY", "log": "no OPENROUTER_API_KEY"}
+        model = opts["model"]
+
+        def pick(job):
+            prompt, expected = job
+            try:
+                return prompt, expected, llm_pick_skill(prompt, model, opts["timeout"])
+            except Exception as error:  # surfaced as FAIL detail below
+                return prompt, expected, f"ERROR: {error}"
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(pick, jobs))
+        save_trigger_cache()
+        for prompt, expected, picked in results:
+            log_lines.append(f"expected={expected} picked={picked} :: {prompt}")
+            if picked != expected:
+                failures.append(f"expected {expected}, picked {picked}: {prompt!r}")
+        mode = f"llm router ({model})"
+    else:
+        # Lexical mode is a keyword-coverage lint, not a router: fail only
+        # should-fire prompts whose skill is lexically invisible. Near-miss
+        # routing is the --llm mode's job; lexical softness is reported.
+        corpus = skill_corpus()
+        soft_misses = 0
+        for prompt, expected in jobs:
+            ranking = lexical_ranking(prompt, corpus)
+            expected_rank = ranking.index(expected) + 1 if expected in ranking else 99
+            target_rank = ranking.index(name) + 1
+            log_lines.append(f"expected={expected} rank={expected_rank} target_rank={target_rank} top3={ranking[:3]} :: {prompt}")
+            if prompt in entry["should"]:
+                if target_rank > 10:
+                    failures.append(f"should-fire ranked #{target_rank} (lexically invisible): {prompt!r}")
+            elif expected_rank > 2 or target_rank == 1:
+                soft_misses += 1
+        mode = f"lexical TF-IDF coverage lint ({soft_misses} soft near-miss warning(s); use --llm for the strict gate)"
+    if failures:
+        return {"status": "FAIL", "detail": failures[0], "log": "\n".join(log_lines)}
+    return {"status": "PASS", "detail": f"{mode}: {len(jobs)} prompts routed as expected", "log": "\n".join(log_lines)}
+
+
+# ---------------------------------------------------------------------------
+# Judge tier: golden fixtures. Integrity always runs; agent runs need --llm.
+# ---------------------------------------------------------------------------
+
+WATCHLIST_PATTERNS = [
+    r"—", r"\bdelve\b", r"\btapestry\b", r"\blandscape\b", r"\bserves as\b", r"let'?s dive in",
+    r"\bgame-?changer\b", r"\bunlock\b", r"\bharness\b", r"\belevate\b", r"\bseamless\b", r"\brobust\b",
+    r"in today'?s fast-paced world", r"\bit'?s not just\b", r"\bmoreover\b", r"\bfurthermore\b",
+    r"\bin conclusion\b", r"\bcutting-edge\b", r"\brevolutioniz\w*\b", r"\bstreamline\w*\b",
+    r"\bempower\w*\b", r"thanks for reading",
+]
+WATCHLIST = [re.compile(pattern, re.IGNORECASE) for pattern in WATCHLIST_PATTERNS]
+
+
+def watchlist_hits(text: str) -> int:
+    return sum(len(pattern.findall(text)) for pattern in WATCHLIST)
+
+
+def load_judge_cases() -> list[dict]:
+    if not JUDGE_CASES_PATH.exists():
+        return []
+    return json.loads(JUDGE_CASES_PATH.read_text(encoding="utf-8"))
+
+
+def judge_integrity_errors(case: dict) -> list[str]:
+    """Fixture rot checks that need no model: planted markers must still exist."""
+    errors = []
+    if case["kind"] == "rewrite":
+        hits = watchlist_hits(case["input"])
+        if hits < 3:
+            errors.append(f"{case['id']}: fixture input too clean ({hits} watchlist hits, want >=3)")
+    if case.get("fixture_file"):
+        fixture = ROOT / case["fixture_file"]
+        if not fixture.exists():
+            errors.append(f"{case['id']}: fixture missing: {case['fixture_file']}")
+        elif case["id"].startswith("simplify") and fixture.read_text(encoding="utf-8").count("formatPrice") < 2:
+            errors.append(f"{case['id']}: seeded duplicate formatPrice definitions missing")
+    if case.get("fixture_dir"):
+        fixture_dir = ROOT / case["fixture_dir"]
+        for filename in case.get("expect_files", []):
+            target = fixture_dir / filename
+            if not target.exists():
+                errors.append(f"{case['id']}: fixture file missing: {filename}")
+                continue
+            text = target.read_text(encoding="utf-8")
+            if filename == "app.py":
+                for marker in ("sk-live-", "eval(", "execute("):
+                    if marker not in text:
+                        errors.append(f"{case['id']}: planted marker {marker!r} missing from {filename}")
+    return errors
+
+
+def judge_case_material(case: dict) -> str:
+    if case.get("fixture_file"):
+        return (ROOT / case["fixture_file"]).read_text(encoding="utf-8")
+    if case.get("fixture_dir"):
+        fixture_dir = ROOT / case["fixture_dir"]
+        parts = []
+        for path in sorted(fixture_dir.rglob("*")):
+            if path.is_file():
+                parts.append(f"--- {path.name} ---\n{path.read_text(encoding='utf-8')}")
+        return "\n".join(parts)
+    return case.get("input", "")
+
+
+def run_judge_case(case: dict, opts: dict) -> tuple[list[str], str, str]:
+    """Run one case through the model. Returns (failures, log, summary)."""
+    skill_text = (ROOT / case["skill_file"]).read_text(encoding="utf-8")
+    material = judge_case_material(case)
+    model, timeout = opts["model"], opts["timeout"]
+    failures: list[str] = []
+    log_lines: list[str] = []
+    summary = case["id"]
+    if case["kind"] == "rewrite":
+        messages = [
+            {"role": "system", "content": skill_text + "\n\nTask: apply this skill to the text below, following its full process including any self-audit and revision steps it prescribes. Output ONLY the final rewritten text, nothing else."},
+            {"role": "user", "content": material},
+        ]
+        output = chat_with_retry(messages, model, timeout)
+        hits_in, hits_out = watchlist_hits(material), watchlist_hits(output)
+        log_lines.append(f"watchlist: input={hits_in} output={hits_out}")
+        log_lines.append(f"output:\n{output}")
+        base_hits = None
+        if case.get("baseline"):
+            baseline = chat_with_retry(
+                [
+                    {"role": "system", "content": "Rewrite the following text so it sounds natural and human. Output ONLY the rewritten text."},
+                    {"role": "user", "content": material},
+                ],
+                model, timeout,
+            )
+            base_hits = watchlist_hits(baseline)
+            log_lines.append(f"baseline (no skill) watchlist hits={base_hits}; lift = {base_hits - hits_out:+d}")
+        # Gate = the lift definition: big improvement over the input, no worse
+        # than the no-skill baseline, and under a small absolute floor.
+        if not (hits_out < hits_in and hits_out <= 3 and (base_hits is None or hits_out <= base_hits)):
+            failures.append(
+                f"{case['id']}: watchlist hits {hits_in} -> {hits_out} (baseline {base_hits}); want improved, <=3, and <= baseline"
+            )
+        summary += f": watchlist {hits_in}->{hits_out}" + (f" (baseline {base_hits}, lift {base_hits - hits_out:+d})" if base_hits is not None else "")
+        for needle in case.get("must_keep", []):
+            if needle.lower() not in output.lower():
+                failures.append(f"{case['id']}: must-keep text lost: {needle!r}")
+    else:
+        task = "Audit the following material following this skill. List findings with file:line evidence and concrete impact."
+        if case.get("prompt_extra"):
+            task += " " + case["prompt_extra"]
+        messages = [
+            {"role": "system", "content": skill_text + f"\n\nTask: {task}"},
+            {"role": "user", "content": material},
+        ]
+        output = chat_with_retry(messages, model, timeout)
+        log_lines.append(f"output:\n{output}")
+        lowered = output.lower()
+        matched = 0
+        for group in case.get("expect_groups", []):
+            if any(needle.lower() in lowered for needle in group):
+                matched += 1
+            else:
+                log_lines.append(f"missed group: {group}")
+        if matched < case.get("min_groups", 1):
+            failures.append(f"{case['id']}: matched {matched}/{len(case.get('expect_groups', []))} expected finding groups (want >={case.get('min_groups', 1)})")
+        for filename in case.get("expect_files", []):
+            if filename not in output:
+                failures.append(f"{case['id']}: output never mentions {filename}")
+        if case.get("expect_fileline") and not re.search(r"[A-Za-z0-9_./-]+\.[a-z]+:\d+", output):
+            failures.append(f"{case['id']}: no file:line evidence in output")
+        summary += f": {matched}/{len(case.get('expect_groups', []))} finding groups"
+    return failures, "\n".join(log_lines), summary
+
+
+def check_judge(skill_dir: Path, opts: dict) -> dict:
+    cases = [case for case in load_judge_cases() if case["skill"] == skill_dir.name]
+    if not cases:
+        return {"status": "SKIP", "detail": "no judge fixtures registered", "log": "no judge fixtures registered"}
+    log_lines: list[str] = []
+    failures: list[str] = []
+    summaries: list[str] = []
+    ran_agent = False
+    for case in cases:
+        failures.extend(judge_integrity_errors(case))
+    if opts["llm"] and openrouter_available():
+        for case in cases:
+            try:
+                case_failures, case_log, case_summary = run_judge_case(case, opts)
+            except Exception as error:
+                case_failures, case_log, case_summary = [f"{case['id']}: model call failed: {error}"], str(error), case["id"]
+            ran_agent = True
+            failures.extend(case_failures)
+            summaries.append(case_summary)
+            log_lines.append(f"=== {case['id']} ===\n{case_log}")
+    if failures:
+        return {"status": "FAIL", "detail": failures[0], "log": "\n".join(log_lines + failures)}
+    if ran_agent:
+        return {"status": "PASS", "detail": f"{len(cases)} judge case(s) passed with {opts['model']}: " + "; ".join(summaries), "log": "\n".join(log_lines)}
+    return {
+        "status": "SKIP",
+        "detail": "fixtures intact; agent judge needs --llm (OPENROUTER_API_KEY)",
+        "log": "fixture integrity ok; agent runs skipped (no --llm or no key)",
+    }
+
+
+CHECKERS = {"structural": check_structural, "hermetic": check_hermetic, "live": check_live, "trigger": check_trigger, "judge": check_judge}
 
 
 def merge_results(existing: dict, updates: dict[str, dict[str, dict]], ran_at: str) -> dict:
@@ -362,6 +765,9 @@ def print_registry() -> None:
     print("\nunregistered tiers:")
     for tier, reason in UNREGISTERED_TIER_REASONS.items():
         print(f"  {tier}: {reason}")
+    evals = load_trigger_evals()
+    print(f"\ntrigger evals: {len(evals)} skills, {sum(len(v['should']) + len(v['near_miss']) for v in evals.values())} prompts")
+    print(f"judge cases: {len(load_judge_cases())}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -369,6 +775,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--skill", action="append", default=[], help="skill name (repeatable; default: all)")
     parser.add_argument("--tier", action="append", default=[], choices=TIERS, help="tier (repeatable; default: structural hermetic)")
     parser.add_argument("--timeout", type=int, default=600, help="per-command timeout seconds")
+    parser.add_argument("--llm", action="store_true", help="use OpenRouter model for trigger routing and judge agent runs (SKILL_TEST_MODEL)")
     parser.add_argument("--write-status", action="store_true", help="regenerate docs/skill-test-status.md from merged results")
     parser.add_argument("--list", action="store_true", help="print registered suites/probes and exit")
     args = parser.parse_args(argv)
@@ -395,7 +802,7 @@ def main(argv: list[str] | None = None) -> int:
             if tier in UNREGISTERED_TIER_REASONS:
                 raw = {"status": "SKIP", "detail": UNREGISTERED_TIER_REASONS[tier], "log": UNREGISTERED_TIER_REASONS[tier]}
             else:
-                raw = CHECKERS[tier](skill_dir, args.timeout)
+                raw = CHECKERS[tier](skill_dir, {"timeout": args.timeout, "llm": args.llm, "model": llm_model()})
             seconds = round(time.monotonic() - started, 2)
             log_text = raw.get("log", "")
             result = {"status": raw["status"], "detail": raw["detail"], "seconds": seconds}

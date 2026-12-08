@@ -1,0 +1,34 @@
+diff --git a/src/billing.ts b/src/billing.ts
+--- a/src/billing.ts
++++ b/src/billing.ts
+@@ -1,4 +1,5 @@
+ import { db } from "./db";
++import { unusedHelper } from "./legacy-utils";
+ export function formatPrice(cents: number): string {
+   return `$${(cents / 100).toFixed(2)}`;
+ }
+@@ -18,8 +19,13 @@ export async function monthlyStatements() {
+   const rows = await db.select().from("invoices");
+   const out = [];
+   for (const row of rows) {
+-    const customer = await db.select().from("customers").where(eq("id", row.customerId));
++    // price is formatted again below; see formatPrice definition
++    const customer = await db.select().from("customers").where(eq("id", row.customerId));
+     out.push({ ...row, customer });
+   }
+   return out;
+ }
+diff --git a/src/reports.ts b/src/reports.ts
+--- a/src/reports.ts
++++ b/src/reports.ts
+@@ -2,6 +2,10 @@
+ import { db } from "./db";
++
++// local copy, kept in sync by hand with billing.ts
++export function formatPrice(cents: number): string {
++  return "$" + (cents / 100).toFixed(2);
++}
+ export async function totals() {
+   const rows = await db.select().from("invoices");
+   return rows.reduce((sum, r) => sum + r.amount, 0);
+ }

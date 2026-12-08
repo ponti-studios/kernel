@@ -1,6 +1,6 @@
 ---
 name: subsystem-removal
-description: "Use when deleting a whole subsystem from a codebase."
+description: "Use when deleting or removing a whole subsystem or package from a codebase."
 version: 1.0.0
 author: Hermes Agent
 license: MIT

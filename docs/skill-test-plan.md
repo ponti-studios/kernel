@@ -10,6 +10,10 @@ Runner: `python3 scripts/test_skills.py [--skill X] [--tier structural|hermetic|
 (default structural+hermetic). SKIP means prereq missing, prose-only, or tier unregistered — never
 a pass. Generated scoreboard: `docs/skill-test-status.md` (machine source:
 `qa-output/test-skills/results.json`, per-skill logs beside it).
+Trigger evals (should-fire + near-miss prompts per skill) live in `tests/trigger_evals.json`:
+lexical TF-IDF coverage lint by default, strict model-router gate with `--llm` (OpenRouter,
+`SKILL_TEST_MODEL`). Judge golden fixtures live in `tests/judge/cases.json`: fixture integrity
+always runs; agent runs need `--llm`.
 
 ## Workflows
 
