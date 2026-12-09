@@ -7,7 +7,7 @@ import { existsSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-import { IMAGE_MIME, apiKey, load, readSpec, studioRoot, universeRoot } from "./resolve.mjs";
+import { IMAGE_MIME, apiKey, load, readSpec, setting, studioRoot, universeRoot } from "./resolve.mjs";
 import { preflightBatch, readSpecList } from "./batch-preflight.mjs";
 
 const { values } = parseArgs({
@@ -28,15 +28,13 @@ const check = (label, ok, detail) => rows.push([ok === "warn" ? "warn" : ok, lab
 const warn = (label, detail) => rows.push(["warn", label, detail]);
 
 const root = universeRoot();
-let env;
 try {
-  env = (await load("config")).loadEnv();
   check("packages built and importable", true, studioRoot());
 } catch (err) {
   check("packages built and importable", false, err.message);
 }
 
-const model = values.model ?? env?.OPENROUTER_IMAGE_MODEL;
+const model = values.model ?? setting("model_image", "qwen/qwen-image-2.1-turbo");
 check("image model", Boolean(model), model ?? "unset");
 
 if (values.specs) {
