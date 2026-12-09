@@ -7,7 +7,8 @@ Tiers (see docs/skill-test-plan.md for the per-skill definitions):
               lexical TF-IDF routing by default, --llm uses a model router
   hermetic    bundled-script syntax + registered test suites, $0/offline
   live        read-only probes against real tools/accounts
-  paid        manual-only, budget-gated probes (not registered yet)
+  paid        money-spending skills: $0 dry-run quotes always; live probes
+              only with --spend --budget-usd (refuses quotes over budget)
   judge       golden-fixture cases from tests/judge/cases.json; fixture
               integrity always, agent runs with --llm
 
@@ -18,6 +19,8 @@ Examples:
     python3 scripts/test_skills.py --tier trigger         # lexical routing, $0
     python3 scripts/test_skills.py --tier trigger --llm   # model router (OpenRouter)
     python3 scripts/test_skills.py --tier judge --llm --skill humanizer
+    python3 scripts/test_skills.py --tier paid                       # $0 dry-run quotes only
+    python3 scripts/test_skills.py --tier paid --spend --budget-usd 1 --skill claude-code
     python3 scripts/test_skills.py --tier structural --tier hermetic --write-status
 
 Results merge into qa-output/test-skills/results.json with per-skill logs
@@ -40,6 +43,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -56,6 +60,7 @@ STATUS_PATH = ROOT / "docs" / "skill-test-status.md"
 TOOLBOX_DIR = Path(os.environ.get("TOOLBOX_DIR", ROOT.parent / "toolbox"))
 TRIGGER_EVALS_PATH = ROOT / "tests/trigger_evals.json"
 JUDGE_CASES_PATH = ROOT / "tests/judge/cases.json"
+PAID_CASES_PATH = ROOT / "tests/paid/cases.json"
 TRIGGER_CACHE_PATH = QA_DIR / "trigger-cache.json"
 
 sys.path.insert(0, str(ROOT))
@@ -138,11 +143,6 @@ LIVE_PROBES: dict[str, dict] = {
         "binary": "mac-kit",
     },
 }
-
-UNREGISTERED_TIER_REASONS = {
-    "paid": "paid tier is manual-only; register budget-gated probes in PAID_PROBES",
-}
-
 
 def installable_skills() -> list[str]:
     return sorted(path.parent.name for path in SKILLS_DIR.glob("*/SKILL.md"))
@@ -679,7 +679,124 @@ def check_judge(skill_dir: Path, opts: dict) -> dict:
     }
 
 
-CHECKERS = {"structural": check_structural, "hermetic": check_hermetic, "live": check_live, "trigger": check_trigger, "judge": check_judge}
+# ---------------------------------------------------------------------------
+# Paid tier: $0 dry-run quotes always; live spend only behind --spend with a
+# budget. Quotes over the remaining budget are refused (SKIP), money spent
+# is reported against the cap (actual when the tool reports it).
+# ---------------------------------------------------------------------------
+
+def load_paid_cases() -> list[dict]:
+    if not PAID_CASES_PATH.exists():
+        return []
+    return json.loads(PAID_CASES_PATH.read_text(encoding="utf-8"))
+
+
+def budget_allows(spent_est: float, est_usd: float, budget_usd: float) -> bool:
+    return budget_usd > 0 and spent_est + est_usd <= budget_usd
+
+
+def resolve_binary(case: dict, argv: list[str]) -> list[str] | None:
+    if "/" in argv[0]:
+        return argv
+    found = shutil.which(argv[0])
+    if found is None and case.get("binary_fallback"):
+        fallback = Path(case["binary_fallback"]).expanduser()
+        found = str(fallback) if fallback.exists() else None
+    if found is None:
+        return None
+    return [found, *argv[1:]]
+
+
+def check_paid(skill_dir: Path, opts: dict) -> dict:
+    cases = [case for case in load_paid_cases() if case["skill"] == skill_dir.name]
+    if not cases:
+        return {"status": "SKIP", "detail": "no paid cases registered", "log": "no paid cases registered"}
+    spend, budget = opts.get("spend", False), opts.get("budget", 0.0)
+    log_lines: list[str] = []
+    failures: list[str] = []
+    summaries: list[str] = []
+    skip_reasons: list[str] = []
+    ran = False
+    spent_est = 0.0
+    spent_actual = 0.0
+    actual_known = 0
+    for case in cases:
+        cid = case["id"]
+        if case["kind"] == "unavailable":
+            summaries.append(f"{cid}: unavailable — {case.get('reason', 'no CLI')}")
+            log_lines.append(f"=== {cid} ===\nunavailable: {case.get('reason', '')}")
+            continue
+        argv = resolve_binary(case, list(case["argv"]))
+        if argv is None:
+            skip_reasons.append(f"{cid}: binary missing ({case['argv'][0]})")
+            continue
+        est = float(case.get("est_usd", 0.0))
+        if case["kind"] == "live":
+            if not spend:
+                skip_reasons.append(f"{cid}: live spend needs --spend --budget-usd")
+                continue
+            if not budget_allows(spent_est, est, budget):
+                skip_reasons.append(
+                    f"{cid}: quote ${est:.2f} refused — est ${spent_est:.2f} of ${budget:.2f} budget already committed"
+                )
+                continue
+            spent_est += est
+        with tempfile.TemporaryDirectory() as tmp:
+            argv = [arg.replace("{tmp}", tmp) for arg in argv]
+            cwd_spec = case.get("cwd", "{root}")
+            if cwd_spec == "{tmp_git}":
+                subprocess.run(["git", "init", "-q", tmp], check=False, capture_output=True)
+                cwd = Path(tmp)
+            elif cwd_spec == "{tmp}":
+                cwd = Path(tmp)
+            else:
+                cwd = ROOT
+            timeout = int(case.get("timeout_s", opts["timeout"]))
+            code, output = run_command(argv, cwd, timeout)
+            ran = True
+            log_lines.append(f"=== {cid} ===\n$ {' '.join(argv)} (cwd={cwd})\nexit={code}\n{output.strip()[-2000:]}")
+            if code != 0:
+                tail = output.strip().splitlines()[-1:] or ["no output"]
+                failures.append(f"{cid}: exited {code}: {tail[0]}")
+                summaries.append(f"{cid}: FAILED exit {code}")
+                continue
+            for needle in case.get("expect_contains", []):
+                if needle not in output:
+                    failures.append(f"{cid}: output missing {needle!r}")
+            summary = f"{cid}: ok"
+            if case["kind"] == "live":
+                summary += f" (est ${est:.2f})"
+                field = case.get("cost_json_field")
+                if field:
+                    match = re.search(rf'"{field}"\s*:\s*([0-9.eE+-]+)', output)
+                    if match:
+                        actual = float(match.group(1))
+                        spent_actual += actual
+                        actual_known += 1
+                        summary += f" actual ${actual:.4f}"
+                        if spent_actual > budget:
+                            failures.append(f"{cid}: actual spend ${spent_actual:.2f} exceeds budget ${budget:.2f}")
+            if case.get("expect_file"):
+                produced = Path(case["expect_file"].replace("{tmp}", tmp))
+                if not (produced.exists() and produced.stat().st_size > 0):
+                    failures.append(f"{cid}: expected output file missing/empty: {produced.name}")
+            summaries.append(summary)
+    if failures:
+        return {"status": "FAIL", "detail": failures[0], "log": "\n".join(log_lines + failures)}
+    if ran:
+        detail = "; ".join(summaries)
+        if spend and spent_est:
+            detail += f" | est ${spent_est:.2f}"
+            detail += f", actual ${spent_actual:.4f}" if actual_known else ", actual unknown"
+            detail += f" of ${budget:.2f} budget"
+        if skip_reasons:
+            detail += " | skipped: " + "; ".join(skip_reasons)
+        return {"status": "PASS", "detail": detail, "log": "\n".join(log_lines)}
+    detail = "; ".join(skip_reasons + summaries) or "nothing runnable"
+    return {"status": "SKIP", "detail": detail, "log": "\n".join(log_lines + skip_reasons)}
+
+
+CHECKERS = {"structural": check_structural, "hermetic": check_hermetic, "live": check_live, "trigger": check_trigger, "judge": check_judge, "paid": check_paid}
 
 
 def merge_results(existing: dict, updates: dict[str, dict[str, dict]], ran_at: str) -> dict:
@@ -762,12 +879,11 @@ def print_registry() -> None:
     print("\nlive probes:")
     for skill, probe in sorted(LIVE_PROBES.items()):
         print(f"  {skill}: {probe['label']}")
-    print("\nunregistered tiers:")
-    for tier, reason in UNREGISTERED_TIER_REASONS.items():
-        print(f"  {tier}: {reason}")
     evals = load_trigger_evals()
     print(f"\ntrigger evals: {len(evals)} skills, {sum(len(v['should']) + len(v['near_miss']) for v in evals.values())} prompts")
     print(f"judge cases: {len(load_judge_cases())}")
+    paid = load_paid_cases()
+    print(f"paid cases: {len(paid)} ({sum(1 for c in paid if c['kind'] == 'live')} live-spend, {sum(1 for c in paid if c['kind'] == 'dry_run')} dry-run)")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -776,6 +892,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tier", action="append", default=[], choices=TIERS, help="tier (repeatable; default: structural hermetic)")
     parser.add_argument("--timeout", type=int, default=600, help="per-command timeout seconds")
     parser.add_argument("--llm", action="store_true", help="use OpenRouter model for trigger routing and judge agent runs (SKILL_TEST_MODEL)")
+    parser.add_argument("--spend", action="store_true", help="allow paid-tier live probes to spend money (refused without --budget-usd)")
+    parser.add_argument("--budget-usd", type=float, default=0.0, help="total estimated-spend cap for paid live probes")
     parser.add_argument("--write-status", action="store_true", help="regenerate docs/skill-test-status.md from merged results")
     parser.add_argument("--list", action="store_true", help="print registered suites/probes and exit")
     args = parser.parse_args(argv)
@@ -799,10 +917,16 @@ def main(argv: list[str] | None = None) -> int:
         updates[name] = {}
         for tier in tiers:
             started = time.monotonic()
-            if tier in UNREGISTERED_TIER_REASONS:
-                raw = {"status": "SKIP", "detail": UNREGISTERED_TIER_REASONS[tier], "log": UNREGISTERED_TIER_REASONS[tier]}
-            else:
-                raw = CHECKERS[tier](skill_dir, {"timeout": args.timeout, "llm": args.llm, "model": llm_model()})
+            raw = CHECKERS[tier](
+                skill_dir,
+                {
+                    "timeout": args.timeout,
+                    "llm": args.llm,
+                    "model": llm_model(),
+                    "spend": args.spend,
+                    "budget": args.budget_usd,
+                },
+            )
             seconds = round(time.monotonic() - started, 2)
             log_text = raw.get("log", "")
             result = {"status": raw["status"], "detail": raw["detail"], "seconds": seconds}

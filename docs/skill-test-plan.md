@@ -13,7 +13,10 @@ a pass. Generated scoreboard: `docs/skill-test-status.md` (machine source:
 Trigger evals (should-fire + near-miss prompts per skill) live in `tests/trigger_evals.json`:
 lexical TF-IDF coverage lint by default, strict model-router gate with `--llm` (OpenRouter,
 `SKILL_TEST_MODEL`). Judge golden fixtures live in `tests/judge/cases.json`: fixture integrity
-always runs; agent runs need `--llm`.
+always runs; agent runs need `--llm`. Paid cases live in `tests/paid/cases.json`: dry-run
+quotes run `$0` whenever the tier is requested; live probes spend only with
+`--spend --budget-usd N` (quotes over the remaining budget are refused, actual spend is
+reported when the tool reports it). Nothing paid runs in the default tiers.
 
 ## Workflows
 
