@@ -18,6 +18,8 @@ Examples:
     python3 scripts/test_skills.py --tier live --skill arxiv
     python3 scripts/test_skills.py --tier trigger         # lexical routing, $0
     python3 scripts/test_skills.py --tier trigger --llm   # model router (OpenRouter)
+    python3 scripts/test_skills.py --tier trigger --hop2          # procedure-level inside routers, lexical
+    python3 scripts/test_skills.py --tier trigger --hop2 --llm    # procedure-level inside routers, model
     python3 scripts/test_skills.py --tier judge --llm --skill humanizer
     python3 scripts/test_skills.py --tier paid                       # $0 dry-run quotes only
     python3 scripts/test_skills.py --tier paid --spend --budget-usd 1 --skill claude-code
@@ -59,6 +61,7 @@ RESULTS_PATH = QA_DIR / "results.json"
 STATUS_PATH = ROOT / "docs" / "skill-test-status.md"
 TOOLBOX_DIR = Path(os.environ.get("TOOLBOX_DIR", ROOT.parent / "toolbox"))
 TRIGGER_EVALS_PATH = ROOT / "tests/trigger_evals.json"
+PROCEDURE_EVALS_PATH = ROOT / "tests/procedure_evals.json"
 JUDGE_CASES_PATH = ROOT / "tests/judge/cases.json"
 PAID_CASES_PATH = ROOT / "tests/paid/cases.json"
 TRIGGER_CACHE_PATH = QA_DIR / "trigger-cache.json"
@@ -389,7 +392,11 @@ def skill_corpus() -> tuple[dict[str, Counter], dict[str, float], dict[str, floa
     return counters, norms, idf
 
 
-def lexical_ranking(prompt: str, corpus: tuple[dict[str, Counter], dict[str, float], dict[str, float]]) -> list[str]:
+def _rank_scores(
+    prompt: str,
+    corpus: tuple[dict[str, Counter], dict[str, float], dict[str, float]],
+    boost_tokens: dict[str, list[str]],
+) -> list[str]:
     counters, norms, idf = corpus
     prompt_counter = Counter(tokenize(prompt))
     prompt_norm = math.sqrt(sum((c * idf.get(t, 1.0)) ** 2 for t, c in prompt_counter.items())) or 1.0
@@ -400,12 +407,17 @@ def lexical_ranking(prompt: str, corpus: tuple[dict[str, Counter], dict[str, flo
             for tok, prompt_count in prompt_counter.items()
         )
         score = dot / (prompt_norm * norms[name])
-        name_tokens = tokenize(name.replace("-", " "))
+        name_tokens = boost_tokens.get(name, [])
         if name_tokens:
             matched = sum(1 for tok in name_tokens if tok in prompt_counter)
             score += 0.35 * (matched / len(name_tokens))
         scores[name] = score
     return [name for name, _ in sorted(scores.items(), key=lambda item: -item[1])]
+
+
+def lexical_ranking(prompt: str, corpus: tuple[dict[str, Counter], dict[str, float], dict[str, float]]) -> list[str]:
+    counters, _, _ = corpus
+    return _rank_scores(prompt, corpus, {name: tokenize(name.replace("-", " ")) for name in counters})
 
 
 _trigger_cache: dict[str, str] | None = None
@@ -466,7 +478,202 @@ def llm_pick_skill(prompt: str, model: str, timeout: int) -> str:
     return picked
 
 
+# ---------------------------------------------------------------------------
+# Hop-2 (procedure-level) trigger: after a router skill loads, does the
+# agent pick the right nested procedure? Evals in tests/procedure_evals.json.
+# ---------------------------------------------------------------------------
+
+def load_procedure_evals() -> dict:
+    if not PROCEDURE_EVALS_PATH.exists():
+        return {}
+    return json.loads(PROCEDURE_EVALS_PATH.read_text(encoding="utf-8"))
+
+
+def router_index(router: str) -> dict[str, str]:
+    """Display title -> leaf procedure, parsed from the router's index links."""
+    skill_md = SKILLS_DIR / router / "SKILL.md"
+    if not skill_md.exists():
+        return {}
+    text = skill_md.read_text(encoding="utf-8")
+    index: dict[str, str] = {}
+    for title, target in re.findall(r"\[([^\]]+)\]\((references/[^)]*WORKFLOW\.md)\)", text):
+        index[title.strip()] = Path(target).parent.name
+    return index
+
+
+def router_procedures(router: str) -> dict[str, Path]:
+    """Indexed leaf procedure -> WORKFLOW.md path, for a router skill.
+
+    The router's selection index defines the discoverable procedure set
+    (deepest modes under a procedure are hop-3, not hop-2). Falls back to
+    top-level references/*/WORKFLOW.md when a router has no index links.
+    """
+    procedures: dict[str, Path] = {}
+    for leaf in router_index(router).values():
+        for workflow in (SKILLS_DIR / router / "references").rglob("WORKFLOW.md"):
+            if workflow.parent.name == leaf:
+                procedures.setdefault(leaf, workflow)
+                break
+    if procedures:
+        return procedures
+    references = SKILLS_DIR / router / "references"
+    if references.is_dir():
+        for workflow in sorted(references.glob("*/WORKFLOW.md")):
+            procedures.setdefault(workflow.parent.name, workflow)
+    return procedures
+
+
+def _normalize_name(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+
+
+def resolve_procedure_pick(router: str, reply: str) -> str:
+    """Map a model reply (leaf, title, or path) to an indexed leaf, or NONE."""
+    leaves = set(router_procedures(router))
+    normalized_leaves = {_normalize_name(leaf): leaf for leaf in leaves}
+    candidates = [reply]
+    match = re.search(r"\{[^}]*\}", reply)
+    if match:
+        try:
+            parsed = json.loads(match.group(0))
+            if isinstance(parsed, dict) and parsed.get("procedure"):
+                candidates.insert(0, str(parsed["procedure"]))
+        except json.JSONDecodeError:
+            pass
+    titles = router_index(router)
+    for candidate in candidates:
+        path_match = re.search(r"references/(?:.*/)?([a-z0-9-]+)/WORKFLOW\.md", candidate)
+        if path_match and path_match.group(1) in leaves:
+            return path_match.group(1)
+        normalized = _normalize_name(candidate)
+        if normalized in normalized_leaves:
+            return normalized_leaves[normalized]
+        for title in sorted(titles, key=len, reverse=True):
+            if _normalize_name(title) in normalized:
+                return titles[title]
+        for leaf in leaves:
+            if _normalize_name(leaf) in normalized:
+                return leaf
+    return "NONE"
+
+
+def procedure_corpus(router: str) -> tuple[dict[str, Counter], dict[str, float], dict[str, float]]:
+    counters: dict[str, Counter] = {}
+    df: Counter = Counter()
+    titles_by_leaf = {leaf: title for title, leaf in router_index(router).items()}
+    for leaf, workflow in router_procedures(router).items():
+        text = workflow.read_text(encoding="utf-8", errors="ignore")[:3000]
+        tokens = tokenize(leaf.replace("-", " ")) * 3 + tokenize(text)
+        if leaf in titles_by_leaf:
+            tokens += tokenize(titles_by_leaf[leaf]) * 2
+        counter = Counter(tokens)
+        counters[leaf] = counter
+        df.update(counter.keys())
+    total = len(counters) or 1
+    idf = {tok: math.log((total + 1) / (count + 1)) + 1.0 for tok, count in df.items()}
+    norms = {
+        leaf: math.sqrt(sum((count * idf.get(tok, 1.0)) ** 2 for tok, count in counter.items())) or 1.0
+        for leaf, counter in counters.items()
+    }
+    return counters, norms, idf
+
+
+def lexical_procedure_ranking(router: str, prompt: str, corpus=None) -> list[str]:
+    if corpus is None:
+        corpus = procedure_corpus(router)
+    counters, _, _ = corpus
+    return _rank_scores(prompt, corpus, {leaf: tokenize(leaf.replace("-", " ")) for leaf in counters})
+
+
+def llm_pick_procedure(router: str, prompt: str, model: str, timeout: int) -> str:
+    leaves = sorted(router_procedures(router))
+    router_text = (SKILLS_DIR / router / "SKILL.md").read_text(encoding="utf-8")
+    cache = trigger_cache()
+    catalog_hash = hashlib.sha1((router_text + ",".join(leaves)).encode()).hexdigest()[:12]
+    key = hashlib.sha1(f"hop2v2:{router}:{model}:{catalog_hash}:{prompt}".encode()).hexdigest()
+    if key in cache:
+        return cache[key]
+    messages = [
+        {
+            "role": "system",
+            "content": (
+                router_text
+                + f"\n\nA user request follows. From the procedures indexed by this skill "
+                f"({', '.join(leaves)}), choose the ONE procedure that fits the request, or NONE "
+                'if none fit. Reply with JSON only: {"procedure": "<leaf name>"}'
+            ),
+        },
+        {"role": "user", "content": prompt},
+    ]
+    reply = chat_with_retry(messages, model, timeout)
+    picked = resolve_procedure_pick(router, reply)
+    cache[key] = picked
+    return picked
+
+
+def check_procedure(skill_dir: Path, opts: dict) -> dict:
+    router = skill_dir.name
+    procedures = router_procedures(router)
+    if not procedures:
+        return {"status": "SKIP", "detail": "no indexed procedures (not a router)", "log": "no indexed procedures"}
+    entry = load_procedure_evals().get(router)
+    if entry is None:
+        return {"status": "SKIP", "detail": "no procedure evals registered for this router", "log": "no procedure evals registered"}
+    log_lines: list[str] = []
+    failures: list[str] = []
+    missing = sorted(set(procedures) - set(entry.get("should", {})))
+    if missing:
+        failures.append(f"procedures without evals: {', '.join(missing)}")
+    jobs = [(prompt, proc) for proc, prompts in entry.get("should", {}).items() for prompt in prompts]
+    jobs += [(item["prompt"], item["procedure"]) for item in entry.get("near_miss", [])]
+    for prompt, expected in jobs:
+        if expected not in procedures:
+            failures.append(f"eval references unknown procedure {expected!r}: {prompt!r}")
+    if opts["llm"]:
+        if not openrouter_available():
+            return {"status": "SKIP", "detail": "hop2 --llm needs OPENROUTER_API_KEY", "log": "no OPENROUTER_API_KEY"}
+        model = opts["model"]
+
+        def pick(job):
+            prompt, expected = job
+            try:
+                return prompt, expected, llm_pick_procedure(router, prompt, model, opts["timeout"])
+            except Exception as error:
+                return prompt, expected, f"ERROR: {error}"
+
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            results = list(pool.map(pick, jobs))
+        save_trigger_cache()
+        for prompt, expected, picked in results:
+            log_lines.append(f"expected={expected} picked={picked} :: {prompt}")
+            if picked != expected:
+                failures.append(f"expected {expected}, picked {picked}: {prompt!r}")
+        mode = f"procedure router, llm ({model}, hop2)"
+    else:
+        corpus = procedure_corpus(router)
+        soft_misses = 0
+        should_prompts = {prompt for prompts in entry.get("should", {}).values() for prompt in prompts}
+        for prompt, expected in jobs:
+            if expected not in procedures:
+                continue
+            ranking = lexical_procedure_ranking(router, prompt, corpus)
+            expected_rank = ranking.index(expected) + 1
+            log_lines.append(f"expected={expected} rank={expected_rank} top3={ranking[:3]} :: {prompt}")
+            if prompt in should_prompts:
+                threshold = 5 if len(procedures) > 10 else 3
+                if expected_rank > threshold:
+                    failures.append(f"should-fire procedure ranked #{expected_rank} (want <={threshold}): {prompt!r} (want {expected})")
+            elif expected_rank > 2:
+                soft_misses += 1
+        mode = f"lexical procedure lint, top-3 gate ({soft_misses} soft near-miss warning(s); use --llm for strict)"
+    if failures:
+        return {"status": "FAIL", "detail": failures[0], "log": "\n".join(log_lines + failures)}
+    return {"status": "PASS", "detail": f"{mode}: {len(jobs)} prompts routed to the right procedure", "log": "\n".join(log_lines)}
+
+
 def check_trigger(skill_dir: Path, opts: dict) -> dict:
+    if opts.get("hop2"):
+        return check_procedure(skill_dir, opts)
     name = skill_dir.name
     entry = load_trigger_evals().get(name)
     if entry is None:
@@ -882,6 +1089,8 @@ def print_registry() -> None:
     evals = load_trigger_evals()
     print(f"\ntrigger evals: {len(evals)} skills, {sum(len(v['should']) + len(v['near_miss']) for v in evals.values())} prompts")
     print(f"judge cases: {len(load_judge_cases())}")
+    proc_evals = load_procedure_evals()
+    print(f"procedure evals: {len(proc_evals)} routers, {sum(len(p) for r in proc_evals.values() for p in r.get('should', {}).values())} prompts")
     paid = load_paid_cases()
     print(f"paid cases: {len(paid)} ({sum(1 for c in paid if c['kind'] == 'live')} live-spend, {sum(1 for c in paid if c['kind'] == 'dry_run')} dry-run)")
 
@@ -892,6 +1101,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--tier", action="append", default=[], choices=TIERS, help="tier (repeatable; default: structural hermetic)")
     parser.add_argument("--timeout", type=int, default=600, help="per-command timeout seconds")
     parser.add_argument("--llm", action="store_true", help="use OpenRouter model for trigger routing and judge agent runs (SKILL_TEST_MODEL)")
+    parser.add_argument("--hop2", action="store_true", help="trigger tier: procedure-level routing inside router skills (needs evals in tests/procedure_evals.json)")
     parser.add_argument("--spend", action="store_true", help="allow paid-tier live probes to spend money (refused without --budget-usd)")
     parser.add_argument("--budget-usd", type=float, default=0.0, help="total estimated-spend cap for paid live probes")
     parser.add_argument("--write-status", action="store_true", help="regenerate docs/skill-test-status.md from merged results")
@@ -922,6 +1132,7 @@ def main(argv: list[str] | None = None) -> int:
                 {
                     "timeout": args.timeout,
                     "llm": args.llm,
+                    "hop2": args.hop2,
                     "model": llm_model(),
                     "spend": args.spend,
                     "budget": args.budget_usd,

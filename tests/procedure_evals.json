@@ -1,0 +1,346 @@
+{
+  "engineering-workflows": {
+    "should": {
+      "agent-knowledge-loops": [
+        "set up the agent knowledge loop so learnings compound between sessions, not the accounting ledger",
+        "design how agents keep and review knowledge over time in this project"
+      ],
+      "deep-repo-code-scan": [
+        "do a deep scan of this repo and give me a cleanup inventory with a percentage reduction estimate",
+        "do a deep repo code scan: inventory the deletable code and estimate the percentage reduction"
+      ],
+      "dependabot-batch": [
+        "apply all pending dependabot updates as one PR",
+        "batch the dependabot bumps together and get them merged"
+      ],
+      "kernel-audit-monorepo": [
+        "audit this monorepo architecture and produce a concrete refactor strategy",
+        "assess the monorepo structure and propose how to restructure it"
+      ],
+      "kernel-audit-review": [
+        "is this change done well enough to move forward? give me a verdict",
+        "review this work against the bar: is it ready, or not?"
+      ],
+      "kernel-audit-trace": [
+        "trace this feature end to end through the codebase",
+        "trace how this request flows through the system to diagnose the change"
+      ],
+      "kernel-clean-code": [
+        "run the clean code workflow on this module",
+        "this code is a mess, apply the code-health cleanup workflow end to end"
+      ],
+      "kernel-dev-api": [
+        "design the API boundary: thin handlers, clear contracts, explicit validation",
+        "shape the inbound server endpoints so auth and validation live in one place"
+      ],
+      "kernel-dev-auth": [
+        "add Better Auth to this app",
+        "migrate authentication to Better Auth in this project"
+      ],
+      "kernel-dev-build": [
+        "run the repo validation pipeline and fix whatever fails",
+        "the build pipeline is red, diagnose the failures and verify the fix"
+      ],
+      "kernel-dev-database": [
+        "make this database change against the live environment safely",
+        "change the production schema following the database change protocol"
+      ],
+      "kernel-dev-docker": [
+        "fix how containers are used here, local dev separated from infrastructure",
+        "set up Docker for this repo properly, not as a generic hammer"
+      ],
+      "kernel-dev-react": [
+        "structure this React app properly: presentation, data fetching, routing and domain logic separated",
+        "enforce the React architecture on this feature"
+      ],
+      "kernel-dev-react-native": [
+        "build this mobile feature on the correct React Native stack path",
+        "enforce the mobile implementation contract for this React Native feature"
+      ],
+      "kernel-dev-testing": [
+        "write tests that verify behaviour, not implementation, for this module",
+        "our tests pass but the behaviour is broken, fix the testing approach"
+      ],
+      "kernel-dev-typescript": [
+        "tighten the TypeScript: strict mode, derived types, no duplicated type definitions",
+        "stop weakening the type system, enforce full TypeScript strictness here"
+      ],
+      "kernel-git-commit": [
+        "commit this following the repo's own commit and branch rules",
+        "make the commit the way this repo's contribution guide and hooks expect"
+      ],
+      "kernel-ops-ship": [
+        "can we release this safely right now? run the deploy preflight",
+        "are we ready to deploy, and what is blocking the release?"
+      ],
+      "llm-structured-extraction": [
+        "extract structured data from these documents with an LLM pipeline",
+        "turn this messy text into schema-validated JSON using the extraction approach"
+      ],
+      "pr-comments": [
+        "address the review comments on this pull request",
+        "triage the feedback on the PR and resolve each thread"
+      ],
+      "project-quality-gates": [
+        "set up honest quality gates for this repo: lint, types, tests, secrets scan",
+        "wire the quality gate pipeline, and fix or delete any gate that lies"
+      ],
+      "react-doctor": [
+        "run React Doctor and get this codebase's health score",
+        "use React Doctor to score this React codebase health"
+      ]
+    },
+    "near_miss": [
+      {
+        "prompt": "is this monorepo refactor done well enough to proceed with?",
+        "procedure": "kernel-audit-review"
+      },
+      {
+        "prompt": "score the health of this React codebase",
+        "procedure": "react-doctor"
+      }
+    ]
+  },
+  "apple-workflows": {
+    "should": {
+      "ios-app": [
+        "build this native iOS feature in SwiftUI",
+        "change the iOS app navigation and state handling"
+      ],
+      "ios-swiftui-review": [
+        "review these SwiftUI views against our design system",
+        "audit this SwiftUI navigation and view code"
+      ],
+      "macos-app": [
+        "build a native macOS menu bar app in Swift",
+        "debug this macOS app permission issue"
+      ],
+      "macos-distribution": [
+        "ship this macOS app outside the App Store as a signed DMG",
+        "fix the notarization and Gatekeeper problems for this Mac app"
+      ],
+      "swift-package": [
+        "verify this Swift package builds on both macOS and iOS",
+        "prove the shared Swift package really builds for iOS too, not just macOS"
+      ],
+      "swift-style": [
+        "write this Swift in my style: nothing unnecessary, careful naming",
+        "review this Swift for redundant public access and unused code"
+      ]
+    },
+    "near_miss": [
+      {
+        "prompt": "the package builds on macOS, prove it builds for iOS too",
+        "procedure": "swift-package"
+      },
+      {
+        "prompt": "package the finished Mac app for customers outside the store",
+        "procedure": "macos-distribution"
+      }
+    ]
+  },
+  "design-workflows": {
+    "should": {
+      "animation": [
+        "add purposeful motion to this interface and audit the animation",
+        "plan the micro-interactions and easing for this screen"
+      ],
+      "brand-asset-sourcing": [
+        "source the official logos for every brand named in our data and manifest them",
+        "resolve each brand string to its real logo file and record the mapping"
+      ],
+      "kernel-design": [
+        "redesign this screen using the kernel design conventions and personal style rules",
+        "apply the recorded UI and brand style rules to this page"
+      ],
+      "tailwind-cdn-static-page": [
+        "build a single-file HTML page with the Tailwind CDN and import maps",
+        "make a standalone HTML demo page using CDN-loaded dependencies, verify it renders"
+      ],
+      "web-designs": [
+        "make it look like Linear using a real design system template",
+        "generate this landing page in the visual language of a popular website"
+      ]
+    },
+    "near_miss": [
+      {
+        "prompt": "single HTML file with Tailwind CDN, no design process needed, just the mechanics",
+        "procedure": "tailwind-cdn-static-page"
+      },
+      {
+        "prompt": "audit our app animations and plan motion improvements",
+        "procedure": "animation"
+      }
+    ]
+  },
+  "security-workflows": {
+    "should": {
+      "kernel-audit-integration-security": [
+        "review this page's third-party scripts and CDN supply-chain security",
+        "audit the browser integrations: widgets, tag managers and external embeds"
+      ],
+      "kernel-audit-security": [
+        "run a full security audit on this app and produce findings",
+        "audit this codebase for exploitable vulnerabilities using the audit router modes"
+      ],
+      "prd-securability-enhancement": [
+        "harden this PRD with testable ASVS securability requirements",
+        "add explicit securability requirements to every feature in this product spec"
+      ],
+      "securability-engineering": [
+        "generate this feature with securability constraints baked in from the start",
+        "generate hardened, securable code and implement the requested security controls, FIASSE style"
+      ],
+      "security-guidance": [
+        "before I build this auth flow, what does the security guidance require",
+        "check the ASVS guidance requirements for this sensitive feature"
+      ]
+    },
+    "near_miss": [
+      {
+        "prompt": "scan our third-party dependencies for known CVEs",
+        "procedure": "kernel-audit-security"
+      },
+      {
+        "prompt": "harden this PRD's security requirements before dev starts",
+        "procedure": "prd-securability-enhancement"
+      }
+    ]
+  },
+  "studio-workflows": {
+    "should": {
+      "film-production": [
+        "plan this film production: capture, sound, design and edit",
+        "run the film production workflow for this shoot"
+      ],
+      "image-transparent": [
+        "remove the background from this product photo locally",
+        "make this image a transparent-background PNG with rembg"
+      ],
+      "kernel-ops-production": [
+        "decide substrate, framing and edition for this physical print",
+        "verify the material and edition facts for the physical production"
+      ],
+      "programmatic-video": [
+        "render this approved storyboard as a programmatic explainer video",
+        "turn this short script into a rendered explainer video"
+      ],
+      "project-operations": [
+        "validate this project's frontmatter and fix its lifecycle state",
+        "move this project from planned to active and update the work tracking"
+      ],
+      "studio-imagegen": [
+        "generate the keyframe image from this frame spec",
+        "compile this frame spec and render the image into the inbox"
+      ],
+      "studio-podcastgen": [
+        "turn this script into a finished podcast audio file",
+        "produce the episode audio with per-segment voices spliced together"
+      ],
+      "studio-universe": [
+        "update the character bible and registry for this cast",
+        "compile a prompt from the universe canon for consistent generation"
+      ],
+      "studio-upscale": [
+        "upscale this image 2x with Real-ESRGAN",
+        "run the studio upscaler on this render"
+      ],
+      "studio-videogen": [
+        "generate the per-scene video clips and assemble the film with narration",
+        "plan and deliver the video from the approved animatic and keyframes"
+      ]
+    },
+    "near_miss": [
+      {
+        "prompt": "generate keyframe images and assemble them into video with narration",
+        "procedure": "studio-videogen"
+      },
+      {
+        "prompt": "upscale this generated render 2x, do not regenerate it",
+        "procedure": "studio-upscale"
+      }
+    ]
+  },
+  "writing-workflows": {
+    "should": {
+      "corpus-pipeline": [
+        "turn my essay corpus into maps, theses and claims with verdicts",
+        "structure my writing archive into a queryable topic map"
+      ],
+      "essay": [
+        "write an essay from this source material",
+        "draft the long-form essay with this argument"
+      ],
+      "interface-copy": [
+        "write the button labels and empty-state copy for this app",
+        "critique this microcopy in the product voice"
+      ],
+      "kernel-ops-production": [
+        "write the physical production dossier and certificate for this edition",
+        "document the conservation and certification details for the print"
+      ],
+      "phrase-audit": [
+        "find the stock phrases hiding in my writing corpus",
+        "audit my drafts for repeated canned phrases and openers"
+      ],
+      "plan-to-tasks": [
+        "convert this PRD into tasks",
+        "break this plan into tickets with acceptance criteria"
+      ],
+      "studio-clips": [
+        "write the clip metadata: the moment, the visual and the caption for this edit",
+        "name the clip moments and captions for the social cut"
+      ],
+      "studio-documents": [
+        "write the studio production document for this project",
+        "draft the internal studio memo artifact"
+      ],
+      "studio-scenes": [
+        "write the shot list handoff for video generation",
+        "break the script into scenes and shots for the generators"
+      ],
+      "studio-script": [
+        "create the master script JSON that feeds the studio generators",
+        "structure the master script for the downstream studio derivatives"
+      ],
+      "studio-social": [
+        "write social posts from this script, five different angles to choose from",
+        "turn the episode into X posts worth choosing between"
+      ],
+      "studio-video": [
+        "write the YouTube video script structure from this hook",
+        "derive the YouTube and short-video JSON scripts from this approved master script"
+      ],
+      "workshop-design": [
+        "design a workshop that ends in decisions and artifacts, not discussion",
+        "plan the session so we leave the room with a decision made"
+      ],
+      "write-brief": [
+        "convert this transcript into a brief",
+        "write the brief from the meeting notes"
+      ],
+      "write-docs": [
+        "write the README documentation for this feature",
+        "check the docs against the FORMAT.md standard and fix the structure"
+      ],
+      "write-incident-report": [
+        "write the incident report from these logs and timeline",
+        "produce the evidence-backed incident record for this outage"
+      ],
+      "write-video-script": [
+        "turn this raw thought into a video script",
+        "write the spoken script for this video idea"
+      ]
+    },
+    "near_miss": [
+      {
+        "prompt": "turn this plan into tasks with owners",
+        "procedure": "plan-to-tasks"
+      },
+      {
+        "prompt": "write the shot list from the master script",
+        "procedure": "studio-scenes"
+      }
+    ]
+  }
+}
