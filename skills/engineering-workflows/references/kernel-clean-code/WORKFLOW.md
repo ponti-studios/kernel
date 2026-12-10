@@ -4,7 +4,7 @@
 
 - The applicable reference's definition-of-done checks pass for the task
 
-Routes across four code-health workflows. Pick the reference that
+Routes across five code-health workflows. Pick the reference that
 matches the task and follow it end-to-end.
 
 ## References
@@ -15,6 +15,7 @@ matches the task and follow it end-to-end.
 | Spot code smells (long methods, duplication, coupling, primitive obsession)     | [code-smell-detector.md](references/code-smell-detector.md) |
 | Quick slop pass over one branch diff only (style inconsistency)                 | [deslop.md](references/deslop.md)                           |
 | Full tech-debt + architecture audit (report to stdout or a user-named path)     | [tech-debt-audit.md](references/tech-debt-audit.md)         |
+| Deep repo code scan (read-only deletion + consolidation inventory, %-reduction ledger) | [deep-repo-code-scan.md](references/deep-repo-code-scan.md) |
 
 ## Routing
 
@@ -26,6 +27,10 @@ matches the task and follow it end-to-end.
   Fowler catalog, avoid generating code to "fix" smells).
 - **Repo-wide debt / architecture audit** → `tech-debt-audit` (orient, audit 9
   dimensions, report with file:line citations to stdout or a path the user names).
+- **Deep scan for deletable/consolidable code, quantified** → `deep-repo-code-scan`
+  (semantic-mismatch inventory with source/test deletion estimates and a finding
+  ledger; read-only unless implementation is explicitly requested). Distinct from
+  tech-debt-audit: this one counts deletable code, that one assesses architecture.
 
 ## Cross-cutting rules
 

@@ -1,6 +1,6 @@
 # Deep Repo Code Scan
 
-Use this skill when the user asks for a deep code scan, simplification audit, cleanup inventory, or a percentage reduction in code. Produce an evidence-backed deletion and consolidation report. Do not edit files unless the user explicitly asks for implementation.
+The deep-scan mode of Clean Code. Use this reference when the user asks for a deep code scan, simplification audit, cleanup inventory, or a percentage reduction in code. Produce an evidence-backed deletion and consolidation report. Do not edit files unless the user explicitly asks for implementation.
 
 ## Governing principle
 

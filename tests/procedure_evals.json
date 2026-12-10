@@ -5,10 +5,6 @@
         "set up the agent knowledge loop so learnings compound between sessions, not the accounting ledger",
         "design how agents keep and review knowledge over time in this project"
       ],
-      "deep-repo-code-scan": [
-        "do a deep scan of this repo and give me a cleanup inventory with a percentage reduction estimate",
-        "do a deep repo code scan: inventory the deletable code and estimate the percentage reduction"
-      ],
       "dependabot-batch": [
         "apply all pending dependabot updates as one PR",
         "batch the dependabot bumps together and get them merged"
@@ -26,6 +22,8 @@
         "trace how this request flows through the system to diagnose the change"
       ],
       "kernel-clean-code": [
+        "do a deep scan of this repo and give me a cleanup inventory with a percentage reduction estimate",
+        "do a deep repo code scan: inventory the deletable code and estimate the percentage reduction",
         "run the clean code workflow on this module",
         "this code is a mess, apply the code-health cleanup workflow end to end"
       ],
@@ -51,7 +49,7 @@
       ],
       "kernel-dev-react": [
         "structure this React app properly: presentation, data fetching, routing and domain logic separated",
-        "enforce the React architecture on this feature"
+        "structure this React feature: components, state ownership, data fetching and routing separated"
       ],
       "kernel-dev-react-native": [
         "build this mobile feature on the correct React Native stack path",

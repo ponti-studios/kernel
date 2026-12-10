@@ -3,7 +3,7 @@
   "ai-video-production": "studio-workflows/references/studio-videogen/WORKFLOW.md",
   "asset-and-cost-ledger": "studio-workflows/references/studio-core/LEDGER.md",
   "brand-asset-sourcing": "design-workflows/references/brand-asset-sourcing/WORKFLOW.md",
-  "deep-repo-code-scan": "engineering-workflows/references/deep-repo-code-scan/WORKFLOW.md",
+  "deep-repo-code-scan": "engineering-workflows/references/kernel-clean-code/references/deep-repo-code-scan.md",
   "dependabot-batch": "engineering-workflows/references/dependabot-batch/WORKFLOW.md",
   "essay": "writing-workflows/references/essay/WORKFLOW.md",
   "file-organization": "computer-workflows/references/file-organization/WORKFLOW.md",
