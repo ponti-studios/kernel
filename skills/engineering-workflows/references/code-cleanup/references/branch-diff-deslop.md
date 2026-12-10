@@ -1,6 +1,6 @@
-# Remove AI Code Slop
+# Branch Diff Deslop
 
-Check the diff against main and remove all AI-generated slop introduced in this branch. For the `deslop` trigger, broad cleanup, or anything needing a plan or regression tests, use [ai-slop-cleaner.md](ai-slop-cleaner.md).
+Check the diff against main and remove all AI-generated slop introduced in this branch. For the `deslop` trigger, broad cleanup, or anything needing a plan or regression tests, use [slop-cleanup.md](slop-cleanup.md).
 
 ## What to Remove
 

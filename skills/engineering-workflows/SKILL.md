@@ -20,7 +20,7 @@ Follow the user's current instructions and the target repository's conventions b
 - [Test design and flaky tests](references/kernel-dev-testing/WORKFLOW.md): choosing a test layer, mocks, coverage floors, flaky tests
 - [TypeScript contracts and types](references/kernel-dev-typescript/WORKFLOW.md): type ownership, strictness, schema/type drift
 - [Branches and commit messages](references/kernel-git-commit/WORKFLOW.md): staging and writing a commit under the repo's rules
-- [Code health cleanup](references/kernel-clean-code/WORKFLOW.md): deslop, code smells, deep repo scan/deletion inventory, or a tech-debt audit
+- [Code cleanup](references/code-cleanup/WORKFLOW.md): slop cleanup, code smells, repo deletion scan, or a tech-debt audit
 - [Monorepo architecture audit](references/kernel-audit-monorepo/WORKFLOW.md): auditing or refactoring monorepo package boundaries
 - [Review completed work](references/kernel-audit-review/WORKFLOW.md): reviewing a finished task, PR or directory before sign-off
 - [Trace a feature across boundaries](references/kernel-audit-trace/WORKFLOW.md): following one feature end to end through layers

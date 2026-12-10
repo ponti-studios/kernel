@@ -1,4 +1,4 @@
-# Code Smell Detector
+# Code Smells
 
 Heuristics to spot problematic code patterns that indicate deeper design issues.
 

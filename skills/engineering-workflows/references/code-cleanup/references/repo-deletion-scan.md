@@ -1,6 +1,6 @@
-# Deep Repo Code Scan
+# Repo Deletion Scan
 
-The deep-scan mode of Clean Code. Use this reference when the user asks for a deep code scan, simplification audit, cleanup inventory, or a percentage reduction in code. Produce an evidence-backed deletion and consolidation report. Do not edit files unless the user explicitly asks for implementation.
+The deletion-scan mode of Code Cleanup. Use this reference when the user asks for a deep repo scan, simplification audit, cleanup inventory, or a percentage reduction in code. Produce an evidence-backed deletion and consolidation report. Do not edit files unless the user explicitly asks for implementation.
 
 ## Governing principle
 

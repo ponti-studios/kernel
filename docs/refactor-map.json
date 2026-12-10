@@ -3,7 +3,7 @@
   "ai-video-production": "studio-workflows/references/studio-videogen/WORKFLOW.md",
   "asset-and-cost-ledger": "studio-workflows/references/studio-core/LEDGER.md",
   "brand-asset-sourcing": "design-workflows/references/brand-asset-sourcing/WORKFLOW.md",
-  "deep-repo-code-scan": "engineering-workflows/references/kernel-clean-code/references/deep-repo-code-scan.md",
+  "deep-repo-code-scan": "engineering-workflows/references/code-cleanup/references/repo-deletion-scan.md",
   "dependabot-batch": "engineering-workflows/references/dependabot-batch/WORKFLOW.md",
   "essay": "writing-workflows/references/essay/WORKFLOW.md",
   "file-organization": "computer-workflows/references/file-organization/WORKFLOW.md",
@@ -17,7 +17,6 @@
   "kernel-audit-security": "security-workflows/references/kernel-audit-security/WORKFLOW.md",
   "kernel-audit-swiftui": "apple-workflows/references/ios-swiftui-review/WORKFLOW.md",
   "kernel-audit-trace": "engineering-workflows/references/kernel-audit-trace/WORKFLOW.md",
-  "kernel-clean-code": "engineering-workflows/references/kernel-clean-code/WORKFLOW.md",
   "kernel-design": "design-workflows/references/kernel-design/WORKFLOW.md",
   "kernel-dev-api": "engineering-workflows/references/kernel-dev-api/WORKFLOW.md",
   "kernel-dev-auth": "engineering-workflows/references/kernel-dev-auth/WORKFLOW.md",
@@ -73,5 +72,6 @@
   "write-incident-report": "writing-workflows/references/write-incident-report/WORKFLOW.md",
   "write-video-script": "writing-workflows/references/write-video-script/WORKFLOW.md",
   "create-presentation": "presentation-builder/references/video/WORKFLOW.md",
-  "powerpoint": "presentation-builder/references/pptx/WORKFLOW.md"
+  "powerpoint": "presentation-builder/references/pptx/WORKFLOW.md",
+  "code-cleanup": "engineering-workflows/references/code-cleanup/WORKFLOW.md"
 }

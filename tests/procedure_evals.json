@@ -21,12 +21,6 @@
         "trace this feature end to end through the codebase",
         "trace how this request flows through the system to diagnose the change"
       ],
-      "kernel-clean-code": [
-        "do a deep scan of this repo and give me a cleanup inventory with a percentage reduction estimate",
-        "do a deep repo code scan: inventory the deletable code and estimate the percentage reduction",
-        "run the clean code workflow on this module",
-        "this code is a mess, apply the code-health cleanup workflow end to end"
-      ],
       "kernel-dev-api": [
         "design the API boundary: thin handlers, clear contracts, explicit validation",
         "shape the inbound server endpoints so auth and validation live in one place"
@@ -36,7 +30,7 @@
         "migrate authentication to Better Auth in this project"
       ],
       "kernel-dev-build": [
-        "run the repo validation pipeline and fix whatever fails",
+        "typecheck, lint and the build are red in CI, diagnose and fix the failures",
         "the build pipeline is red, diagnose the failures and verify the fix"
       ],
       "kernel-dev-database": [
@@ -86,6 +80,12 @@
       "react-doctor": [
         "run React Doctor and get this codebase's health score",
         "use React Doctor to score this React codebase health"
+      ],
+      "code-cleanup": [
+        "do a deep scan of this repo and give me a cleanup inventory with a percentage reduction estimate",
+        "do a deep repo code scan: inventory the deletable code and estimate the percentage reduction",
+        "run the clean code workflow on this module",
+        "this code is a mess, apply the code-health cleanup workflow end to end"
       ]
     },
     "near_miss": [
