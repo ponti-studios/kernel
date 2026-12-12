@@ -1,5 +1,5 @@
 ---
-name: manim-video
+name: video-math-animation
 description: "Manim CE animations: 3Blue1Brown math/algo videos."
 version: 1.0.0
 author: SHL0MS, Hermes Agent
@@ -11,7 +11,7 @@ metadata:
     related_skills: []
 ---
 
-# Manim Video Production Pipeline
+# Video Math Animation Pipeline (Manim CE)
 
 ## When to use
 

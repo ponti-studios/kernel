@@ -623,7 +623,7 @@
       }
     ]
   },
-  "manim-video": {
+  "video-math-animation": {
     "should": [
       "animate this gradient descent explanation like a 3Blue1Brown video",
       "render a short math animation of a Fourier series"
@@ -791,7 +791,7 @@
     "near_miss": [
       {
         "prompt": "animate this math concept with Manim",
-        "skill": "manim-video"
+        "skill": "video-math-animation"
       },
       {
         "prompt": "design an HTML landing page with a hero section",

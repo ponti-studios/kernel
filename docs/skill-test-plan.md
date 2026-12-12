@@ -269,7 +269,7 @@ reported when the tool reports it). Nothing paid runs in the default tiers.
 - Pass: status frame `y≈screenH-24`; WAV spec holds; `--status-image` every state `template=true` centred; window-count `0→1→0` for ⌘,/⌘W; same-identity rebuild keeps grant.
 - Blockers: `LSUIElement` invisible to System Events/AX; single-instance bundle routes CLI to running copy; Bluetooth headset steals default input; icon aesthetics need human eye.
 
-### manim-video [H+$]
+### video-math-animation [H+$]
 - Test: `bash scripts/setup.sh` → `All prerequisites satisfied`; `manim -ql script.py Scene1` in 5–15s/scene → `media/videos/script/480p15/*.mp4`; `manim -ql --format=png -s` stills; `ffmpeg -y -f concat -safe 0 -i concat.txt -c copy final.mp4` non-empty; `ffprobe` duration/resolution.
 - Prereqs: Python 3.10+, Manim CE ≥0.20, LaTeX (`texlive-full`/`mactex-no-gui`, `pdflatex`), `ffmpeg`; optional ElevenLabs/Qwen3-TTS keys.
 - Pass: setup exit 0 all `+`; draft + stitched `final.mp4` playable; stills exist; no LaTeX/Pango errors.
