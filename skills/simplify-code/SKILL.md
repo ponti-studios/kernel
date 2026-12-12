@@ -1,6 +1,6 @@
 ---
 name: simplify-code
-description: "Parallel 4-agent cleanup of recent code changes."
+description: "Cleanup of recent code changes: parallel reviewers only when the diff is large enough to pay for them."
 version: 1.1.0
 author: Hermes Agent (inspired by Claude Code /simplify)
 license: MIT
@@ -11,20 +11,24 @@ metadata:
     related_skills: [requesting-code-review, test-driven-development]
 ---
 
-# Simplify Code — Parallel Review & Cleanup
+# Simplify Code — Cleanup Review
 
-Review your recent code changes with four focused reviewers running in
-parallel, aggregate their findings, and apply the fixes worth applying.
+Review your recent code changes for duplication, needless complexity, and
+waste — then apply the fixes worth applying. By default you run the four
+review angles (reuse, quality, efficiency, altitude) yourself in one inline
+pass; fan out to parallel subagents only when the diff is large or tangled
+enough that separate contexts pay for themselves.
 
 **This is a cleanup pass, not a bug hunt.** You are improving the quality of
 code that already works — removing duplication, flattening needless
 complexity, cutting waste, and deepening band-aid fixes. Do not go hunting
 for correctness bugs here; that's what `requesting-code-review` is for.
 
-**Core principle:** Four narrow reviewers beat one broad reviewer. Each one
-deeply searches the codebase for a single class of problem — reuse, quality,
-efficiency, altitude — without diluting its attention across all four. They
-run concurrently, so you pay the latency of one review, not four.
+**Core principle:** Four narrow angles beat one broad skim. Each angle —
+reuse, quality, efficiency, altitude — searches for a single class of
+problem without diluting attention across all four. Inline, you pay one
+context. Fanned out, you pay four contexts to parallelize latency and
+isolate attention — worth it only on big diffs.
 
 ## When to Use
 
@@ -36,17 +40,18 @@ Trigger this skill when the user says any of:
 
 Optional modifiers the user may add — honor them:
 
-- **Focus:** "simplify focus on efficiency" → run only the efficiency reviewer
+- **Focus:** "simplify focus on efficiency" → run only the efficiency angle
   (or weight the aggregation toward it). Recognized focuses: `reuse`,
   `quality` (also accepts `simplification`), `efficiency`, `altitude`.
-- **Dry run:** "simplify but don't change anything" / "just report" → run the
-  four reviewers, present findings, apply NOTHING. Ask before applying.
+- **Dry run:** "simplify but don't change anything" / "just report" → run
+  the review (inline unless the diff warrants fan-out), present findings,
+  apply NOTHING. Ask before applying.
 - **Scope:** "simplify the last commit" / "simplify staged" / "simplify
   src/foo.py" → narrow the diff source accordingly (see Phase 1).
 
 Do NOT auto-run this after every edit or tack it onto the end of unrelated
-tasks. It costs four subagents' worth of tokens — invoke it only when the
-user explicitly asks.
+tasks. The fan-out costs four subagents' worth of tokens (the inline pass is
+the cheap default) — invoke it only when the user explicitly asks.
 
 ## The Process
 
@@ -74,30 +79,37 @@ changes, fall back to the files the user explicitly named or that were
 recently created/edited in this session. If you genuinely can't find any
 changed code, say so and stop — there's nothing to simplify.
 
-Capture the full diff text. Note its size: if it's very large (say >2000
-changed lines), warn the user that four subagents each carrying the full diff
-will be token-heavy, and offer to scope it down (per-directory, per-commit)
-before proceeding.
+Capture the full diff text. Note its size — it decides Phase 2. Under ~300
+changed lines an inline pass almost always suffices; over ~1000 lines (or a
+diff spanning several subsystems) parallel reviewers usually pay for
+themselves. If it's very large (say >2000 changed lines), warn the user that
+four subagents each carrying the full diff will be token-heavy, and offer to
+scope it down (per-directory, per-commit) before proceeding.
 
-### Phase 2 — Launch four reviewers in parallel
+### Phase 2 — Review inline by default; fan out when it pays
 
-Use `delegate_task` **batch mode** — pass all four tasks in one `tasks`
-array so they run concurrently. Four is the right fan-out for this pattern;
-it's within the `delegation.max_concurrent_children` budget on any default
-install.
+**Default: run the four angles yourself, sequentially, in this context** —
+same search standards, same finding format below. This is the right call for
+most diffs: one context, no delegation overhead, and the angles cross-check
+each other for free. Say in your final summary that this was a single-pass
+inline review.
 
-**No delegation available?** If you can't call `delegate_task` in this
-context (you're a leaf subagent, delegation is disabled, or the budget is
-exhausted), do NOT skip the review or drop angles. Work through all four
-reviewer angles yourself, sequentially, in this context — same search
-standards, same finding format. Then say clearly in your final summary that
-this was a single-pass inline review, not the parallel fan-out, so the user
-knows what actually ran.
+**Fan out** to `delegate_task` **batch mode** (all four tasks in one `tasks`
+array, concurrently) only when separate contexts earn their cost:
 
-Give **every** reviewer the **complete diff** (not fragments — cross-file
-issues hide in the gaps) plus the absolute repo path so they can search the
-wider codebase. Each reviewer gets `terminal`, `file`, and `search`
-toolsets (so they can `git`, `read_file`, and `search_files`/grep).
+- the diff is large (roughly >1000 changed lines) or spans several
+  subsystems, so one context would thrash or truncate;
+- the user explicitly asked for parallel or focused reviewers.
+
+Cap the fan-out at four (see Pitfalls). If delegation is unavailable,
+disabled, or the budget is exhausted, fall back to the inline pass above —
+never skip angles to save the fan-out.
+
+When fanned out, give **every** reviewer the **complete diff** (not
+fragments — cross-file issues hide in the gaps) plus the absolute repo path
+so they can search the wider codebase. Each reviewer gets `terminal`,
+`file`, and `search` toolsets (so they can `git`, `read_file`, and
+`search_files`/grep).
 
 Tell each reviewer to:
 
@@ -191,7 +203,7 @@ Pass these four goals (drop any the user's focus excludes):
 
 ### Phase 3 — Aggregate and apply
 
-Wait for all four to return (batch mode returns them together).
+Collect the findings — from the fan-out results, or your own inline pass if you didn't delegate.
 
 1. **Merge** the findings into one list, deduping where reviewers overlap —
    when two findings target the same line or the same underlying mechanism,
@@ -229,7 +241,7 @@ Wait for all four to return (batch mode returns them together).
 - **Don't fan out wider than 4.** More reviewers means more cost and more
   conflicting suggestions to reconcile, not better coverage. The four
   categories cover the space.
-- **Give the WHOLE diff to each reviewer.** Splitting the diff across reviewers
+- **Give the WHOLE diff to each reviewer (when fanned out).** Splitting the diff across reviewers
   defeats the design — cross-file duplication and N+1s only show up with the
   full picture.
 - **Reviewers search, they don't guess.** A reuse finding with no pointer to

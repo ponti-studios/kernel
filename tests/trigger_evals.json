@@ -826,7 +826,7 @@
         "skill": "requesting-code-review"
       },
       {
-        "prompt": "clean up this code with the 4-agent simplify pass",
+        "prompt": "clean up this code with the simplify pass",
         "skill": "simplify-code"
       }
     ]
@@ -922,7 +922,7 @@
         "skill": "ponti-principles"
       },
       {
-        "prompt": "simplify this recently changed code with parallel reviewers",
+        "prompt": "simplify this recently changed code",
         "skill": "simplify-code"
       }
     ]
@@ -993,7 +993,7 @@
   },
   "simplify-code": {
     "should": [
-      "run the 4-agent simplify cleanup on my recent changes",
+      "simplify and clean up my recent changes",
       "run a cleanup pass on my recent changes: find duplicated helpers and dead imports in the diff and apply the safe fixes"
     ],
     "near_miss": [
