@@ -21,6 +21,12 @@ Use when users request: ASCII video, text art video, terminal-style video, chara
 
 Production pipeline for ASCII art video — any format. Converts video/audio/images/generative input into colored ASCII character video output (MP4, GIF, image sequence). Covers: video-to-ASCII conversion, audio-reactive music visualizers, generative ASCII art animations, hybrid video+audio reactive, text/lyrics overlays, real-time terminal rendering.
 
+## Budgets
+
+- **Render wall-clock:** ~100–200ms/frame all-in. Quote it before committing: frames = seconds × fps (e.g. 60s @ 24fps = 1,440 frames ≈ 3–5 min). Preview the first seconds at low resolution before a full render.
+- **Timeouts:** renders over ~30s of output need a ≥600s timeout or a background run with polling, not a short foreground call.
+- **Retries:** if the ffmpeg pipe or an effect pass fails twice on the same input, stop and report the failing stage instead of re-rendering from frame zero.
+
 ## Creative Standard
 
 This is visual art. ASCII characters are the medium; cinema is the standard.

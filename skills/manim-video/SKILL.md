@@ -17,6 +17,12 @@ metadata:
 
 Use when users request: animated explanations, math animations, concept visualizations, algorithm walkthroughs, technical explainers, 3Blue1Brown style videos, or any programmatic animation with geometric/mathematical content. Creates 3Blue1Brown-style explainer videos, algorithm visualizations, equation derivations, architecture diagrams, and data stories using Manim Community Edition.
 
+## Budgets
+
+- **Render wall-clock:** `-ql` draft ≈ 5–15s/scene, `-qm` ≈ 15–60s/scene, `-qh` ≈ 30–120s/scene (see Performance Targets). Always iterate at `-ql` and render one scene at a time; `-qh` only for the final.
+- **Timeouts:** give full-video renders a ≥600s foreground timeout, or run in the background and poll — a multi-scene `-qh` build will outlive short default timeouts.
+- **Retries:** if a scene fails twice at the same spot, stop and report that scene instead of re-rendering the whole video.
+
 ## Creative Standard
 
 This is educational cinema. Every frame teaches. Every animation reveals structure.
