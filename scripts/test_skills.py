@@ -307,6 +307,9 @@ def openrouter_available() -> bool:
     return bool(os.environ.get("OPENROUTER_API_KEY"))
 
 
+LAST_USAGE: dict = {}
+
+
 def openrouter_chat(messages: list[dict], model: str, timeout: int) -> str:
     payload = json.dumps({"model": model, "messages": messages, "temperature": 0}).encode()
     request = urllib.request.Request(
@@ -321,6 +324,8 @@ def openrouter_chat(messages: list[dict], model: str, timeout: int) -> str:
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             data = json.loads(response.read().decode())
+            LAST_USAGE.clear()
+            LAST_USAGE.update(data.get("usage") or {})
     except urllib.error.HTTPError as error:
         body = error.read().decode(errors="ignore")[:300]
         raise RuntimeError(f"OpenRouter HTTP {error.code}: {body}") from error
@@ -805,6 +810,7 @@ def run_judge_case(case: dict, opts: dict) -> tuple[list[str], str, str]:
         output = chat_with_retry(messages, model, timeout)
         hits_in, hits_out = watchlist_hits(material), watchlist_hits(output)
         log_lines.append(f"watchlist: input={hits_in} output={hits_out}")
+        log_lines.append(f"usage(skill run)={dict(LAST_USAGE)}")
         log_lines.append(f"output:\n{output}")
         base_hits = None
         if case.get("baseline"):
@@ -828,7 +834,7 @@ def run_judge_case(case: dict, opts: dict) -> tuple[list[str], str, str]:
             if needle.lower() not in output.lower():
                 failures.append(f"{case['id']}: must-keep text lost: {needle!r}")
     else:
-        task = "Audit the following material following this skill. List findings with file:line evidence and concrete impact."
+        task = case.get("task") or "Audit the following material following this skill. List findings with file:line evidence and concrete impact."
         if case.get("prompt_extra"):
             task += " " + case["prompt_extra"]
         messages = [
@@ -836,6 +842,7 @@ def run_judge_case(case: dict, opts: dict) -> tuple[list[str], str, str]:
             {"role": "user", "content": material},
         ]
         output = chat_with_retry(messages, model, timeout)
+        log_lines.append(f"usage(skill run)={dict(LAST_USAGE)}")
         log_lines.append(f"output:\n{output}")
         lowered = output.lower()
         matched = 0

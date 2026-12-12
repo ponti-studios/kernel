@@ -17,17 +17,11 @@ metadata:
 
 Random fixes waste time and create new bugs. Quick patches mask underlying issues.
 
-**Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.
+**Core principle:** find the root cause before fixing. Symptom fixes mask the underlying issue and usually create the next bug — the loop below exists so every fix is checked against evidence (a repro that goes red on the exact symptom), not against hope.
 
-**Violating the letter of this process is violating the spirit of debugging.**
+## The bar
 
-## The Iron Law
-
-```
-NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
-```
-
-If you haven't completed Phase 1, you cannot propose fixes.
+Don't fix what you haven't reproduced. Before proposing a fix you should be able to state: a tight loop command that goes red on this symptom, and ranked hypotheses for why. If you can't state both, you're guessing — go build the loop.
 
 ## The Feedback Loop Rule
 
@@ -62,7 +56,7 @@ Use for ANY technical issue:
 
 ## The Four Phases
 
-You MUST complete each phase before proceeding to the next.
+Work the phases in order — each produces the evidence the next one needs. The order is the point; the ceremony isn't. If a bug is genuinely trivial and the loop is already red-capable, phases compress — the criteria don't disappear.
 
 ---
 
@@ -187,7 +181,7 @@ search_files("variable_name\\s*=", path="src/", file_glob="*.py")
 - [ ] Problem isolated to specific component/code
 - [ ] Root cause hypotheses can be stated and tested
 
-**STOP:** Do not proceed to Phase 2 until you understand WHY it's happening.
+Don't move on until you can state why it's happening in one sentence.
 
 ---
 
@@ -358,38 +352,15 @@ Rules:
 - **Say plainly which claims are measured and which are inferred.** A table cell is evidence; "so a cap of
   twenty minutes should be fine" is arithmetic on a model that may not hold at that length.
 
-## Red Flags — STOP and Follow Process
+## Traps — signs you're guessing
 
-If you catch yourself thinking:
+- "Quick fix for now, investigate later" / "just try changing X and see if it works"
+- listing fixes before tracing the data flow
+- stacking fix #2 on top of an unverified fix #1
+- skipping the test because a manual check passed
+- "one more attempt" after two failed fixes (three failures = question the architecture, Phase 4 step 5)
 
-- "Quick fix for now, investigate later"
-- "Just try changing X and see if it works"
-- "Add multiple changes, run tests"
-- "Skip the test, I'll manually verify"
-- "It's probably X, let me fix that"
-- "I don't fully understand but this might work"
-- "Pattern says X but I'll adapt it differently"
-- "Here are the main problems: [lists fixes without investigation]"
-- Proposing solutions before tracing data flow
-- **"One more fix attempt" (when already tried 2+)**
-- **Each fix reveals a new problem in a different place**
-
-**ALL of these mean: STOP. Return to Phase 1.**
-
-**If 3+ fixes failed:** Question the architecture (Phase 4 step 5).
-
-## Common Rationalizations
-
-| Excuse                                       | Reality                                                                     |
-| -------------------------------------------- | --------------------------------------------------------------------------- |
-| "Issue is simple, don't need process"        | Simple issues have root causes too. Process is fast for simple bugs.        |
-| "Emergency, no time for process"             | Systematic debugging is FASTER than guess-and-check thrashing.              |
-| "Just try this first, then investigate"      | First fix sets the pattern. Do it right from the start.                     |
-| "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it.                           |
-| "Multiple fixes at once saves time"          | Can't isolate what worked. Causes new bugs.                                 |
-| "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely.                  |
-| "I see the problem, let me fix it"           | Seeing symptoms ≠ understanding root cause.                                 |
-| "One more fix attempt" (after 2+ failures)   | 3+ failures = architectural problem. Question the pattern, don't fix again. |
+Each trap means the evidence isn't there yet: go back to the loop and the hypotheses.
 
 ## Quick Reference
 
@@ -451,4 +422,4 @@ From debugging sessions:
 - First-time fix rate: 95% vs 40%
 - New bugs introduced: Near zero vs common
 
-**No shortcuts. No guessing. Systematic always wins.**
+Evidence first: repro loop red, hypotheses ranked, one fix at a time.

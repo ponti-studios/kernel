@@ -270,23 +270,16 @@ ALWAYS:
 
 ---
 
-## 8. Workflow
+## 8. What You're Handing Over
 
-1. Write the concept/hook first — what's the emotional core?
-2. If adapting, map the original structure (syllables, rhyme, stress)
-3. Generate raw material — brainstorm freely before structuring
-4. Draft lyrics into the structure
-5. Read/sing aloud — catch stumbles, fix meter
-6. Build the Suno style description — paint the dynamic journey
-7. Add metatags to lyrics for performance direction
-8. Generate 3-5 variations minimum — treat them like recording takes
-9. Pick the best, use Extend/Continue to build on promising sections
-10. If something great happens by accident, keep it
+A finished song package needs:
 
-EXPECT: ~3-5 generations per 1 good result. Revision is normal.
-Style can drift in extensions — restate genre/mood when extending.
+- a declared structure the lyrics actually follow (or a deliberate, stated deviation)
+- a hook — the line people remember, placed where it lands hardest
+- lyrics that sing: meter checked aloud, no stumbles left unexamined
+- for Suno: a Style prompt that describes the dynamic journey (not just genre), ≤1,000 chars, no artist names, BPM/key stated; lyrics ≤~3,000 chars with structural metatags (5–8 per section, no contradictions)
 
----
+Order matters in only two places: sing it aloud before you generate (meter fixes are free before, expensive after), and fix pronunciations in the lyrics before generating — once generated, pronunciation is baked in. Generate 3–5 variations and treat them like recording takes: expect ~3–5 generations per good result, keep the happy accidents, and restate genre/mood when extending (style drifts).
 
 ## 9. Lessons Learned
 
