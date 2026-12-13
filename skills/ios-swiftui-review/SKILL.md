@@ -1,3 +1,9 @@
+---
+name: ios-swiftui-review
+description: "Auditing existing views, state and design-system code against a rubric; findings first, file and line references."
+license: MIT
+---
+
 # SwiftUI view review
 
 > Invoke with: the views, navigation or design-system code to audit.

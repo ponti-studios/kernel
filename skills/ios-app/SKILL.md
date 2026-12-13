@@ -1,3 +1,9 @@
+---
+name: ios-app
+description: "Building or changing a native iOS app: structure, data invariants, test-first, layered verification, shipped-experience review."
+license: MIT
+---
+
 # iOS app work
 
 Use this procedure when building or changing a native iOS app. Fit the workflow to the request: a small bug fix does not need a full discovery phase, while a new feature with uncertain interaction may benefit from a quick visual prototype before SwiftUI implementation.

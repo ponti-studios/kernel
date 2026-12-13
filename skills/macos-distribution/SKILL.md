@@ -1,7 +1,13 @@
+---
+name: macos-distribution
+description: "Developer ID, hardened runtime, notarization, DMG, Sparkle and licensing for apps sold outside the App Store."
+license: MIT
+---
+
 # Shipping a macOS app outside the App Store (DMG + Developer ID + notarization)
 
 > Invoke with: the app to package, or the Gatekeeper/notarization problem.
-> Building the app itself is [macos-app](../macos-app/WORKFLOW.md).
+> Building the app itself is macos-app (`../macos-app/SKILL.md`).
 
 ## When to use
 

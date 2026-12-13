@@ -5,7 +5,12 @@
       "title": "Workflows",
       "description": "Self-contained domain procedures.",
       "skills": [
-        "apple-workflows",
+        "ios-app",
+        "ios-swiftui-review",
+        "swift-package",
+        "macos-app",
+        "macos-distribution",
+        "swift-style",
         "computer-workflows",
         "disk-space-recovery",
         "file-organization",

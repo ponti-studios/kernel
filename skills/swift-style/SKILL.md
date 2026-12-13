@@ -1,3 +1,9 @@
+---
+name: swift-style
+description: "The user's Swift rules: naming, access control, value types, isolation, library-grade API design. Load it before writing or reviewing Swift."
+license: MIT
+---
+
 # Swift style
 
 > Invoke with: Swift you are about to write, review or refactor.

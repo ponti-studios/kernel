@@ -1,7 +1,13 @@
+---
+name: macos-app
+description: "Building or changing a macOS app, menu bar/accessory apps above all: SwiftPM + AppKit bundles, hotkeys, mic capture, TCC, settings windows, Liquid Glass, and verifying a GUI you cannot screenshot."
+license: MIT
+---
+
 # Native macOS menu bar apps (SwiftPM + AppKit)
 
 > Invoke with: the app to build, or the bug/permission issue to debug.
-> Shipping it to other people is [macos-distribution](../macos-distribution/WORKFLOW.md).
+> Shipping it to other people is macos-distribution (`../macos-distribution/SKILL.md`).
 
 ## When to use
 
@@ -559,7 +565,7 @@ log show --last 30m --predicate 'subsystem == "com.apple.TCC"' --style compact \
 
 The fix — one team identity forever, the team-anchored requirement, the development-certificate near-miss,
 enforcing it in the scripts, the in-app reset and proving stability across a rebuild — is in
-[macOS distribution](../macos-distribution/WORKFLOW.md) ("Check the identity before promising anything"), and
+macOS distribution (`../macos-distribution/SKILL.md`) ("Check the identity before promising anything"), and
 applies to local builds as much as shipped ones.
 
 ## Renaming a shipped app
@@ -857,7 +863,7 @@ about which half is shareable.
   word should not name a platform either: a package used on macOS and iOS is `foo`, not `foo-ios`, and the
   rename is cheap while the package is private to your own apps.
 - **The false iOS pass, renaming a published package (redirects, every `Package.resolved`) and the
-  directory-rename cache:** [Swift package verification](../swift-package/WORKFLOW.md).
+  directory-rename cache:** Swift package verification (`../swift-package/SKILL.md`).
 
 ### SwiftUI inside an existing AppKit panel
 

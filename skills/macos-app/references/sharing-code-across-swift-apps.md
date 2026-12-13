@@ -1,7 +1,7 @@
 # Sharing code across the user's Swift apps
 
 Mechanics for lifting a subsystem out of one of the user's apps into a package two of them depend on.
-Pair this with the rules in [macos-app](../WORKFLOW.md) ("Sharing code with the user's other apps"): one implementation, the
+Pair this with the rules in [macos-app](../SKILL.md) ("Sharing code with the user's other apps"): one implementation, the
 difference is one value, and — eventually — one presentation, adopted rather than argued about.
 
 ## Find the package before writing one
@@ -154,7 +154,7 @@ Adding the phone as a second consumer is where a package's macOS-only assumption
 fail on the machine you are sitting at.
 
 - **Build for the consumer's platform, and prove the conditional file compiled**: the false pass and the
-  check that is evidence are in [Swift package verification](../../swift-package/WORKFLOW.md).
+  check that is evidence are in Swift package verification (`../swift-package/SKILL.md`).
 - **Platform-only API is the usual first failure.** `AVCaptureAudioDataOutput.audioSettings` exists on macOS and
   not on iOS, so a `CaptureSource` that sets it does not compile for the phone at all — invisible to an app that
   only ever built for the Mac. Guard it `#if os(macOS)`.
@@ -175,7 +175,7 @@ fail on the machine you are sitting at.
   `git merge-base --is-ancestor v0.3.0 main || echo diverged`. Nothing was deleted — it was never there. Read
   "the API vanished" that way before rewriting a consumer against a shape that was never published to it.
 - **Renaming a published package is a release**, including every `Package.resolved`: see
-  [Swift package verification](../../swift-package/WORKFLOW.md) ("Renaming the package").
+  Swift package verification (`../swift-package/SKILL.md`) ("Renaming the package").
 - **A sibling repo may carry its own ship skill.** Before committing in the user's other app, read
   `<repo>/.claude/skills/`; a `ship` skill there governs the branch (never `main`), which checks to run, the PR
   body shape and how deployment happens — and it wins over your defaults. Committing to `main` first and
@@ -190,4 +190,4 @@ fail on the machine you are sitting at.
   startEngine` for injecting failures is reachable from the package's own tests and not from a consumer's;
   move the test rather than making the seam public API.
 - **`mv`-ing either repo directory breaks SwiftPM's artifact cache**: see
-  [Swift package verification](../../swift-package/WORKFLOW.md).
+  Swift package verification (`../swift-package/SKILL.md`).

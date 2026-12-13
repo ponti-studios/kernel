@@ -1,7 +1,13 @@
+---
+name: swift-package
+description: "A package shared by a Mac app and an iPhone app, and the false \"build complete\" that proves nothing about iOS."
+license: MIT
+---
+
 # Verifying a Swift package both platforms build
 
 > Invoke with: the shared package you changed, or the "it builds on both platforms" claim you need to prove.
-> Related: [macos-app](../macos-app/WORKFLOW.md). For build and CI failures generally, see engineering-workflows' build procedure.
+> Related: macos-app (`../macos-app/SKILL.md`). For build and CI failures generally, see engineering-workflows' build procedure.
 
 When one package serves a Mac app and an iPhone app, a green macOS build proves nothing about the half wrapped in `#if os(iOS)`.
 
