@@ -78,5 +78,8 @@
   "write-incident-report": "write-docs/references/incident-report.md",
   "create-presentation": "presentation-builder/references/video/WORKFLOW.md",
   "powerpoint": "presentation-builder/references/pptx/WORKFLOW.md",
-  "code-cleanup": "code-cleanup/SKILL.md"
+  "code-cleanup": "code-cleanup/SKILL.md",
+  "claude-code": "delegate-coding-agents/SKILL.md",
+  "codex": "delegate-coding-agents/SKILL.md",
+  "opencode": "delegate-coding-agents/SKILL.md"
 }
