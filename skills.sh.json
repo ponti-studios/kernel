@@ -22,7 +22,11 @@
         "tailwind-cdn-static-page",
         "engineering-workflows",
         "presentation-builder",
-        "security-workflows",
+        "kernel-audit-security",
+        "kernel-audit-integration-security",
+        "security-guidance",
+        "securability-engineering",
+        "prd-securability-enhancement",
         "studio-workflows",
         "writing-workflows"
       ]

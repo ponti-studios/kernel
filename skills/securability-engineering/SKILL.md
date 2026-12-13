@@ -1,3 +1,9 @@
+---
+name: securability-engineering
+description: "Generate hardened, securable code and implement requested controls."
+license: MIT
+---
+
 # Securability Engineering — Code Generation Wrapper
 
 This skill augments the built-in code generation capability by applying FIASSE v1.0.4 SSEM principles as engineering constraints. It does **not** perform full SSEM scoring (use `securability-engineering-review` for that).
@@ -33,7 +39,7 @@ Run the full PRD-enhance → generate → review → enhance → report workflow
 
 Otherwise stay in Default Mode. Do not invent a PRD for a small one-shot generation request.
 
-When Full Loop Mode is active, run [prd-securability-enhancement](../prd-securability-enhancement/WORKFLOW.md) on the requirements, generate with this file, score the result with [securability-engineering-review](../securability-engineering-review/WORKFLOW.md), then fix what the review flags. When Default Mode is active, follow this file alone.
+When Full Loop Mode is active, run prd-securability-enhancement (`../prd-securability-enhancement/SKILL.md`) on the requirements, generate with this file, score the result with `securability-engineering-review` (`../kernel-audit-security/reviews/securability-engineering-review/WORKFLOW.md`), then fix what the review flags. When Default Mode is active, follow this file alone.
 
 ## Foundational Constraints
 

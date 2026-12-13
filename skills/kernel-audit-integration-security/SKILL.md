@@ -1,3 +1,9 @@
+---
+name: kernel-audit-integration-security
+description: "- External resources follow the SRI rule below."
+license: MIT
+---
+
 # Third-Party Browser Integration Security
 
 ## Definition of done

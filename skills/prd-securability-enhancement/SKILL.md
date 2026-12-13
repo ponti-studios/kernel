@@ -1,3 +1,9 @@
+---
+name: prd-securability-enhancement
+description: "Add ASVS/FIASSE security requirements to PRDs and specs."
+license: MIT
+---
+
 # PRD Securability Enhancement (FIASSE/SSEM + ASVS)
 
 Enhance PRD content so each feature has explicit, testable securability requirements aligned to OWASP ASVS and shaped by FIASSE v1.0.4 / SSEM. The goal is to upgrade the requirements artifact _before_ implementation, so delivery teams build securable capabilities by design rather than retrofitting controls later.

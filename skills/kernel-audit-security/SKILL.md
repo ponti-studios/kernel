@@ -1,3 +1,9 @@
+---
+name: kernel-audit-security
+description: "**Licensing.** The router and mode structure are MIT. `reviews/`, `plays/`, `agents/` and."
+license: MIT
+---
+
 > **Licensing.** The router and mode structure are MIT. `reviews/`, `plays/`, `agents/` and
 > `templates/` are vendored from the OWASP secure-agent-playbook (CC-BY-4.0, Chris Maenner);
 > `audit-methodology/` from cloudflare/security-audit-skill (MIT); `data/asvs`, `data/masvs` and
@@ -26,12 +32,12 @@ Use the vendored specialist skills under `reviews/` with their procedures under 
 - [WORKFLOW.md](reviews/iac-security-review/WORKFLOW.md) — Terraform, Kubernetes, CloudFormation
 - [WORKFLOW.md](reviews/sca-audit/WORKFLOW.md) — CVEs, unmaintained packages, lockfiles
 - [WORKFLOW.md](reviews/secrets-scan/WORKFLOW.md) — source and Git history credential exposure
-- [WORKFLOW.md](reviews/security-guidance/WORKFLOW.md) — ASVS-grounded guidance while writing new code
-- [WORKFLOW.md](reviews/prd-securability-enhancement/WORKFLOW.md) — embed ASVS/FIASSE coverage in PRDs and specs
-- [WORKFLOW.md](reviews/securability-engineering/WORKFLOW.md) — generate hardened, securable code
+- `security-guidance` skill (`../security-guidance/SKILL.md`) — ASVS-grounded guidance while writing new code
+- `prd-securability-enhancement` skill (`../prd-securability-enhancement/SKILL.md`) — embed ASVS/FIASSE coverage in PRDs and specs
+- `securability-engineering` skill (`../securability-engineering/SKILL.md`) — generate hardened, securable code
 - [WORKFLOW.md](reviews/securability-engineering-review/WORKFLOW.md) — SSEM scorecard for existing code
 
-Route adjacent domains elsewhere: third-party frontend assets and external integrations to [kernel-audit-integration-security](../kernel-audit-integration-security/WORKFLOW.md).
+Route adjacent domains elsewhere: third-party frontend assets and external integrations to kernel-audit-integration-security (`../kernel-audit-integration-security/SKILL.md`).
 
 ## Mode 2: Offensive audit (exploit-evidence bar)
 

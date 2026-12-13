@@ -18,7 +18,7 @@ Review web applications against all 10 OWASP Top 10 risks by following the full 
    - **A09 Security Logging & Monitoring Failures** — Missing audit logs for security-relevant actions where the gap enables or hides a concrete attack
    - **A10 Server-Side Request Forgery (SSRF)** — Unvalidated URL parameters, internal service access, cloud metadata endpoints
 
-   Missing security headers, a missing SBOM or dependency inventory, and absent incident-response capability are hardening notes, not findings, unless you show a concrete exploit they enable (per the evidence bar in [../../WORKFLOW.md](../../WORKFLOW.md#evidence-bar-both-modes)).
+   Missing security headers, a missing SBOM or dependency inventory, and absent incident-response capability are hardening notes, not findings, unless you show a concrete exploit they enable (per the evidence bar in [../../WORKFLOW.md](../../SKILL.md#evidence-bar-both-modes)).
 
 3. **Framework-Specific Analysis** — Apply checks for detected framework (React, Angular, Vue, Express, Django, Flask, Rails, Spring, ASP.NET, Laravel).
 

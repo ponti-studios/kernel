@@ -1,3 +1,9 @@
+---
+name: security-guidance
+description: "ASVS-grounded guidance while writing security-sensitive code."
+license: MIT
+---
+
 # Security Guidance
 
 ## Core Principle
@@ -21,4 +27,4 @@ If the dataset files cannot be read, report that the reference index failed to l
 
 ## Reference Index
 
-The index is the dataset itself: every `../../data/asvs/V*.md` file carries `title`, `when_to_use`, `threats` and `summary` frontmatter (format in [../../data/asvs/README.md](../../data/asvs/README.md)). Scan the triggers with `grep -A12 '^when_to_use:' ../../data/asvs/V*.md`, then read the matched files in full.
+The index is the dataset itself: every `../../data/asvs/V*.md` file carries `title`, `when_to_use`, `threats` and `summary` frontmatter (format in `../kernel-audit-security/data/asvs/README.md`). Scan the triggers with `grep -A12 '^when_to_use:' ../../data/asvs/V*.md`, then read the matched files in full.
