@@ -1,3 +1,9 @@
+---
+name: file-organization
+description: Files of one kind are scattered and need consolidating and deduplicating into one folder.
+license: MIT
+---
+
 # File Organization
 
 Consolidate files of one kind that are scattered across a tree into a single destination directory, with deduplication and a provenance manifest. Works for resumes, receipts, contracts, or any repeated document type.
@@ -28,7 +34,7 @@ Consolidate files of one kind that are scattered across a tree into a single des
 - Filename scans false-positive on tokens embedded in other words (`cv` in CVS/CVG, `resume` in essay titles); inspect matches and filter by content before moving.
 - Exact-hash dedup catches byte-identical duplicates only; near-duplicate PDFs can differ in metadata or wording and need manual review.
 - Moving files breaks any references or scripts that pointed at the old paths; check before moving shared assets, and leave a symlink at the original path when apps or scripts still reference it.
-- iCloud/CloudStorage paths can be dataless placeholders; verify files are materialized before hashing or moving. See [iCloud containers](../disk-space-recovery/WORKFLOW.md#4-icloud-containers).
+- iCloud/CloudStorage paths can be dataless placeholders; verify files are materialized before hashing or moving. See `../disk-space-recovery/SKILL.md` §4 (iCloud containers).
 - macOS `Documents` and other TCC-protected folders require terminal access; if a scan returns nothing, confirm permissions rather than assuming no files.
 - When the destination lives inside the source tree, exclude it from candidate scans to avoid reprocessing moved files.
 - Filenames with spaces and parentheses need careful quoting in shell commands.

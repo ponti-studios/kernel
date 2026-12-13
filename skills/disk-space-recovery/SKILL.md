@@ -1,7 +1,13 @@
+---
+name: disk-space-recovery
+description: Disk is low, or a deletion did not free the expected space.
+license: MIT
+---
+
 # Reclaiming disk space on macOS
 
 > Invoke with: the disk that is full, or the folder suspected of holding the space.
-> Related: [macOS complete uninstall](../macos-complete-uninstall/WORKFLOW.md).
+> Related: the `macos-complete-uninstall` skill.
 
 ## When to Use
 
@@ -10,7 +16,7 @@
 - You need to reclaim space without destroying user data (models, photos, source, credentials).
 - An app's leftover data is suspected of hogging space (caches, VM images, private model stores).
 
-Not for: a full app uninstall — use the [macOS complete uninstall](../macos-complete-uninstall/WORKFLOW.md)
+Not for: a full app uninstall — use the the `macos-complete-uninstall` skill
 procedure for that. This procedure covers disk pressure and storage mechanics; the two overlap when an
 uninstall frees nothing.
 
@@ -161,7 +167,7 @@ Separate the three outcomes and say which is which:
 
 - **freed** — measured by `df` after the change
 - **inert residue** — present but harmless; see
-  [Inert residue](../macos-complete-uninstall/references/macos-residue-locations.md#8-inert-residue--report-dont-fight)
+  Inert residue: `../macos-complete-uninstall/references/macos-residue-locations.md` §8
 - **blocked** — needs the user's action (a snapshot they have not approved deleting, a file another
   process holds open)
 

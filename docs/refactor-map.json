@@ -6,7 +6,7 @@
   "deep-repo-code-scan": "engineering-workflows/references/code-cleanup/references/repo-deletion-scan.md",
   "dependabot-batch": "engineering-workflows/references/dependabot-batch/WORKFLOW.md",
   "essay": "writing-workflows/references/essay/WORKFLOW.md",
-  "file-organization": "computer-workflows/references/file-organization/WORKFLOW.md",
+  "file-organization": "file-organization/SKILL.md",
   "film-production": "studio-workflows/references/film-production/WORKFLOW.md",
   "generate-image": "studio-workflows/references/generate-image/WORKFLOW.md",
   "generate-podcast": "studio-workflows/references/generate-podcast/WORKFLOW.md",
@@ -35,8 +35,8 @@
   "kernel-ops-ship": "engineering-workflows/references/kernel-ops-ship/WORKFLOW.md",
   "llm-structured-extraction": "engineering-workflows/references/llm-structured-extraction/WORKFLOW.md",
   "macos-app-distribution": "apple-workflows/references/macos-distribution/WORKFLOW.md",
-  "macos-complete-uninstall": "computer-workflows/references/macos-complete-uninstall/WORKFLOW.md",
-  "macos-disk-space-recovery": "computer-workflows/references/disk-space-recovery/WORKFLOW.md",
+  "macos-complete-uninstall": "macos-complete-uninstall/SKILL.md",
+  "macos-disk-space-recovery": "disk-space-recovery/SKILL.md",
   "macos-menubar-swift-app": "apple-workflows/references/macos-app/WORKFLOW.md",
   "native-ios-builder": "apple-workflows/references/ios-app/WORKFLOW.md",
   "phrase-audit": "writing-workflows/references/phrase-audit/WORKFLOW.md",
@@ -76,7 +76,6 @@
   "write-docs": "writing-workflows/references/write-docs/WORKFLOW.md",
   "write-essay": "writing-workflows/references/essay/WORKFLOW.md",
   "write-incident-report": "writing-workflows/references/write-docs/references/incident-report.md",
-
   "create-presentation": "presentation-builder/references/video/WORKFLOW.md",
   "powerpoint": "presentation-builder/references/pptx/WORKFLOW.md",
   "code-cleanup": "engineering-workflows/references/code-cleanup/WORKFLOW.md"

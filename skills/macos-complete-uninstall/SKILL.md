@@ -1,3 +1,9 @@
+---
+name: macos-complete-uninstall
+description: An app or CLI must be removed completely, or it leaves data, services or login items behind.
+license: MIT
+---
+
 # Complete macOS uninstall
 
 Removing the `.app` and the data directory leaves the thing alive and re-installable. A complete
