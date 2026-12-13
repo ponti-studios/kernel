@@ -369,7 +369,7 @@ describe("command line", () => {
   test("says what to do without a backend", async () => {
     const result = await cli([makeDeck(["a"])]);
     expect(result.code).toBe(1);
-    expect(result.err).toContain("--command '<studio-imagegen command>'");
+    expect(result.err).toContain("--command '<generate-image command>'");
   });
 
   test("exits 1 when a slide fails", async () => {

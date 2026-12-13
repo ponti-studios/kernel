@@ -14,13 +14,13 @@ Concrete `AskUserQuestion` references below are examples — substitute the loca
 
 ## Image Generation Tools
 
-The skill uses one image-generation flow: **studio-imagegen**. Its CLI receives the slide prompt, output path, and 16:9 aspect ratio. It reads `$SLIDE_PROMPT_FILE` (never writes it), writes `$SLIDE_OUTPUT`, and `$SLIDE_NUMBER` is available for logging.
+The skill uses one image-generation flow: **generate-image**. Its CLI receives the slide prompt, output path, and 16:9 aspect ratio. It reads `$SLIDE_PROMPT_FILE` (never writes it), writes `$SLIDE_OUTPUT`, and `$SLIDE_NUMBER` is available for logging.
 
   ```bash
-  --command '<studio-imagegen>/scripts/generate-image.sh --prompt "@$SLIDE_PROMPT_FILE" --out "$SLIDE_OUTPUT" --aspect "$SLIDE_ASPECT" --format png'
+  --command '<generate-image>/scripts/generate-image.sh --prompt "@$SLIDE_PROMPT_FILE" --out "$SLIDE_OUTPUT" --aspect "$SLIDE_ASPECT" --format png'
   ```
 
-If studio-imagegen is unavailable, report that dependency and stop before generation. Do not select another image CLI.
+If generate-image is unavailable, report that dependency and stop before generation. Do not select another image CLI.
 
 **⛔ Raster only**: never substitute SVG, HTML/CSS, canvas, or other code-based rendering for a raster image, even for diagram-like content. If no raster backend resolves, go to step 4.
 
@@ -61,7 +61,7 @@ Respond in the user's language across questions, progress reports, error message
 | Script | Purpose |
 |--------|---------|
 | `scripts/assemble-prompts.ts` | Step 5: check the whole `outline.md`, then build `prompts/` from it. Unchanged prompts stay; changed or removed ones are backed up. |
-| `scripts/generate-images.ts` | Step 7: call studio-imagegen for slides that are missing, broken or out of date, then check aspect ratio, retries, and completeness. `--check` validates prepared slides without generating. |
+| `scripts/generate-images.ts` | Step 7: call generate-image for slides that are missing, broken or out of date, then check aspect ratio, retries, and completeness. `--check` validates prepared slides without generating. |
 | `scripts/merge-to-pptx.ts` | Step 8: merge slides into PowerPoint. Speaker notes are each slide's prompt. |
 | `scripts/merge-to-pdf.ts` | Step 8: merge slides into PDF |
 
@@ -69,8 +69,8 @@ Run the scripts with `bun`. Install the merge dependencies once with `bun instal
 
 ```bash
 bun {baseDir}/scripts/assemble-prompts.ts <slide-deck-dir>
-bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --command '<studio-imagegen command>' --dry-run
-bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --command '<studio-imagegen command>'
+bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --command '<generate-image command>' --dry-run
+bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --command '<generate-image command>'
 bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --check                          # validate prepared slides
 bun {baseDir}/scripts/merge-to-pdf.ts <slide-deck-dir>
 bun {baseDir}/scripts/merge-to-pptx.ts <slide-deck-dir>
@@ -189,7 +189,7 @@ Prompts come from the outline, so traits go there: deck-wide ones in `STYLE_INST
 **References**: refs/01-ref-brand.png (direct)
 ```
 
-`direct` needs a backend that accepts reference images. The canonical studio-imagegen command in this workflow passes the prompt and aspect ratio only; if references are required, use the studio-imagegen skill directly and attach them there. Otherwise fall back to `style`/`palette` traits. Check the files exist before generating.
+`direct` needs a backend that accepts reference images. The canonical generate-image command in this workflow passes the prompt and aspect ratio only; if references are required, use the generate-image skill directly and attach them there. Otherwise fall back to `style`/`palette` traits. Check the files exist before generating.
 
 ## File Layout
 
@@ -283,7 +283,7 @@ Display the prompts index (`# | Filename | Slide Title`) and ask: proceed / make
 
 ### Step 7: Generate Images
 
-1. Resolve the canonical studio-imagegen command shown under Image Generation Tools.
+1. Resolve the canonical generate-image command shown under Image Generation Tools.
 2. Run `--dry-run` and report count and cost (see Confirmation Policy). On the native path, `--check` lists what is pending.
 3. Generate per `## Batch Generation Policy`. The script prints one JSON line per slide (`ok`, `exists`, `failed`, `skipped`); report progress as `Generated X/N`. Exit codes: 0 all ready, 1 not, 2 bad arguments, 130 interrupted.
 4. On failure, read the reason and fix the cause before running again. A blind re-run pays for the same failure twice. A re-run only makes what is still missing or out of date.
@@ -354,6 +354,6 @@ EXTEND.md lives at the first matching path in Step 1.1.
 
 - **Edit directly** — full schema: `references/config/preferences-schema.md`.
 - **Common one-line edits**:
-  - `preferred_image_backend: studio-imagegen` — the only supported image-generation flow.
+  - `preferred_image_backend: generate-image` — the only supported image-generation flow.
   - `generation_batch_size: 4` — slides rendered at once (`--concurrency`, 1-8).
   - `preferred_style: blueprint`, `preferred_audience: experts`, `language: zh`.

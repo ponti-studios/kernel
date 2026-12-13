@@ -8,7 +8,7 @@ platforms: [macos]
 metadata:
   hermes:
     tags: [images, assets, canon, dedupe, generation]
-    related_skills: [studio-universe, studio-imagegen]
+    related_skills: [universe, generate-image]
 ---
 
 # Reference image libraries

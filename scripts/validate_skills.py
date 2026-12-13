@@ -235,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         migration = json.loads(migration_path.read_text(encoding='utf-8'))
         for old, target in migration.items():
-            base = ROOT if target.startswith('runtime/') else SKILLS_DIR
+            base = ROOT if target.startswith(('runtime/', 'docs/')) else SKILLS_DIR
             destination = (base / target).resolve()
             try:
                 destination.relative_to(base.resolve())

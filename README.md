@@ -10,14 +10,14 @@ below when that is all you need.
 
 | Package               | What's inside                                                                                                |
 | --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| apple-workflows       | iOS, macOS and watchOS apps in Swift and SwiftUI: app work, review, shared packages, distribution             |
+| apple-workflows       | iOS, macOS and watchOS apps in Swift and SwiftUI: app work, review, shared packages, distribution            |
 | engineering-workflows | Application development, tests, builds, reviews, architecture, repository maintenance, skill authoring       |
 | design-workflows      | Interface design, motion, brand systems, asset sourcing                                                      |
 | security-workflows    | Security reviews, audits, integration risk and requested security controls                                   |
 | writing-workflows     | All writing: documents, briefs, essays, scripts, social posts, written scenes, workshops and text extraction |
 | studio-workflows      | Image/audio/video production, film craft, physical editions, character canon, costs and project operations   |
 | computer-workflows    | File organization, disk space recovery and macOS uninstall procedures                                        |
-| ponti-principles      | Engineering preferences                                                                                   |
+| ponti-principles      | Engineering preferences                                                                                      |
 | ship-ios              | Executable iOS release integration used by project automation                                                |
 | studio-dev            | Executable repository setup and shared development conventions                                               |
 
@@ -55,9 +55,9 @@ or a particular machine layout.
 All writing lives in writing-workflows. Studio production consumes approved text
 and sends text revisions back to writing-workflows.
 
-Shared Studio starter lives in `runtime/`. Feed it with
-`python3 scripts/bundle_runtime.py` after editing; package copies are checked
-for equality. This lets writing and Studio production build independently.
+Shared Studio starter lives in `runtime/` — the only copy of the shared code.
+The studio procedures import it by repo-relative path; skill packages carry
+no bundled runtime copies.
 
 ## Previous catalog
 
@@ -67,8 +67,6 @@ Existing installations require an explicit migration; an ordinary update of an
 old name must not be assumed to install its replacement. Review installed-only
 changes before removing old packages, install the replacement, then remove old
 entries through the installer so agent links are handled too.
-
-See the [refactor review](docs/refactor.md) for migration evidence, validation and limitations.
 
 ## House rules
 

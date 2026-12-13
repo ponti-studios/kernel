@@ -25,27 +25,28 @@ Kernel defaults. A workflow does not grant new authorization for external action
 
 ## Runtime
 
-Maintain shared generation code in runtime/. Run
-`python3 scripts/bundle_runtime.py` to rebuild copies bundled into independently
-installable writing and Studio packages. Do not edit those copies directly.
-Resource and import paths must resolve inside an installed package. Generated
-runtime copies are intentional distribution resources, not disposable output.
+Maintain shared generation code in runtime/ — it is the only copy. runtime/
+is the installable `studio` CLI package (`package.json` `bin`); the
+image/video/podcast pipelines and the universe compiler live there
+(`scripts/image/`, `scripts/video/`, `scripts/podcast/`,
+`scripts/lib/universe/`). Skills are thin wrappers that invoke `studio ...`
+commands; they carry no generation code and no bundled runtime copies.
 
 ## Validation
 
 After a change, run the checks relevant to it. Before publication:
 
 ```sh
-python3 scripts/bundle_runtime.py --check
 python3 scripts/validate_skills.py
 python3 -m unittest discover -s tests
-python3 scripts/check_isolated_packages.py
+python3 scripts/check_runtime_entrypoints.py
 ```
 
 The structure validator checks catalog parity, names, metadata limits, links,
-nested entrypoints and symlinks. Isolated checks copy each generation package
-outside the repository, exercise its runtime tests and entrypoints, and use
-mocked providers rather than paid generation.
+nested entrypoints and symlinks. The runtime entrypoint check exercises the
+runtime tests, the studio CLI preflight, and the pipeline loaders in this
+repo, with an empty HOME and mocked providers rather
+than paid generation.
 These checks do not replace review of instruction quality or intended routing.
 
 Keep README, skills.sh.json and docs/refactor-map.json consistent with moves.

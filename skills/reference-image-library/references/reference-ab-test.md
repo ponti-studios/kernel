@@ -43,7 +43,7 @@ One render per call through the image skill, verbatim prompt plus explicit refer
 scene kind (4:5 singles, 16:9 groups), 2K, output named by code:
 
 ```bash
-<studio-imagegen>/scripts/generate-image.sh --prompt @plan.prompt.txt \
+<generate-image>/scripts/generate-image.sh --prompt @plan.prompt.txt \
   --ref bibles/character-a/turnaround-sheet.webp \
   --aspect 4:5 --resolution 2K --out "$OUT/s1-character-a__X.png"
 ```

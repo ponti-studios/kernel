@@ -215,10 +215,7 @@
         "remove the background from this product photo locally",
         "make this image a transparent-background PNG with rembg"
       ],
-      "kernel-ops-production": [
-        "decide substrate, framing and edition for this physical print",
-        "verify the material and edition facts for the physical production"
-      ],
+
       "programmatic-video": [
         "render this approved storyboard as a programmatic explainer video",
         "turn this short script into a rendered explainer video"
@@ -227,23 +224,23 @@
         "validate this project's frontmatter and fix its lifecycle state",
         "move this project from planned to active and update the work tracking"
       ],
-      "studio-imagegen": [
+      "generate-image": [
         "generate the keyframe image from this frame spec",
         "compile this frame spec and render the image into the inbox"
       ],
-      "studio-podcastgen": [
+      "generate-podcast": [
         "turn this script into a finished podcast audio file",
         "produce the episode audio with per-segment voices spliced together"
       ],
-      "studio-universe": [
+      "universe": [
         "update the character bible and registry for this cast",
         "compile a prompt from the universe canon for consistent generation"
       ],
-      "studio-upscale": [
+      "upscale-image": [
         "upscale this image 2x with Real-ESRGAN",
         "run the studio upscaler on this render"
       ],
-      "studio-videogen": [
+      "generate-video": [
         "generate the per-scene video clips and assemble the film with narration",
         "plan and deliver the video from the approved animatic and keyframes"
       ]
@@ -251,29 +248,39 @@
     "near_miss": [
       {
         "prompt": "generate keyframe images and assemble them into video with narration",
-        "procedure": "studio-videogen"
+        "procedure": "generate-video"
       },
       {
         "prompt": "upscale this generated render 2x, do not regenerate it",
-        "procedure": "studio-upscale"
+        "procedure": "upscale-image"
       }
     ]
   },
   "writing-workflows": {
     "should": {
-      "corpus-pipeline": [
-        "turn my essay corpus into maps, theses and claims with verdicts",
-        "structure my writing archive into a queryable topic map"
+      "write-docs": [
+        "write the README documentation for this feature",
+        "check the docs against the FORMAT.md standard and fix the structure",
+        "write the incident report from these logs and timeline",
+        "produce the evidence-backed incident record for this outage",
+        "convert this PRD into tasks",
+        "break this plan into tickets with acceptance criteria",
+        "convert this transcript into a brief",
+        "write the brief from the meeting notes"
       ],
       "essay": [
         "write an essay from this source material",
-        "draft the long-form essay with this argument"
+        "draft the long-form essay with this argument",
+        "turn my essay corpus into maps, theses and claims with verdicts",
+        "structure my writing archive into a queryable topic map",
+        "turn this raw thought into a video script",
+        "write the spoken script for this video idea"
       ],
-      "interface-copy": [
+      "copy": [
         "write the button labels and empty-state copy for this app",
-        "critique this microcopy in the product voice"
-      ],
-      "kernel-ops-production": [
+        "critique this microcopy in the product voice",
+        "write the studio production document for this project",
+        "draft the internal studio memo artifact",
         "write the physical production dossier and certificate for this edition",
         "document the conservation and certification details for the print"
       ],
@@ -281,63 +288,15 @@
         "find the stock phrases hiding in my writing corpus",
         "audit my drafts for repeated canned phrases and openers"
       ],
-      "plan-to-tasks": [
-        "convert this PRD into tasks",
-        "break this plan into tickets with acceptance criteria"
-      ],
-      "studio-clips": [
-        "write the clip metadata: the moment, the visual and the caption for this edit",
-        "name the clip moments and captions for the social cut"
-      ],
-      "studio-documents": [
-        "write the studio production document for this project",
-        "draft the internal studio memo artifact"
-      ],
-      "studio-scenes": [
-        "write the shot list handoff for video generation",
-        "break the script into scenes and shots for the generators"
-      ],
-      "studio-script": [
-        "create the master script JSON that feeds the studio generators",
-        "structure the master script for the downstream studio derivatives"
-      ],
-      "studio-social": [
-        "write social posts from this script, five different angles to choose from",
-        "turn the episode into X posts worth choosing between"
-      ],
-      "studio-video": [
-        "write the YouTube video script structure from this hook",
-        "derive the YouTube and short-video JSON scripts from this approved master script"
-      ],
       "workshop-design": [
         "design a workshop that ends in decisions and artifacts, not discussion",
         "plan the session so we leave the room with a decision made"
-      ],
-      "write-brief": [
-        "convert this transcript into a brief",
-        "write the brief from the meeting notes"
-      ],
-      "write-docs": [
-        "write the README documentation for this feature",
-        "check the docs against the FORMAT.md standard and fix the structure"
-      ],
-      "write-incident-report": [
-        "write the incident report from these logs and timeline",
-        "produce the evidence-backed incident record for this outage"
-      ],
-      "write-video-script": [
-        "turn this raw thought into a video script",
-        "write the spoken script for this video idea"
       ]
     },
     "near_miss": [
       {
         "prompt": "turn this plan into tasks with owners",
-        "procedure": "plan-to-tasks"
-      },
-      {
-        "prompt": "write the shot list from the master script",
-        "procedure": "studio-scenes"
+        "procedure": "write-docs"
       }
     ]
   }

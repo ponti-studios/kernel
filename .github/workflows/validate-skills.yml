@@ -7,8 +7,7 @@ on:
       - "skills/**"
       - "skills.sh.json"
       - "runtime/**"
-      - "scripts/bundle_runtime.py"
-      - "scripts/check_isolated_packages.py"
+      - "scripts/check_runtime_entrypoints.py"
       - "tests/**"
       - "scripts/validate_skills.py"
       - "scripts/ponti_skill.py"
@@ -18,8 +17,7 @@ on:
       - "skills/**"
       - "skills.sh.json"
       - "runtime/**"
-      - "scripts/bundle_runtime.py"
-      - "scripts/check_isolated_packages.py"
+      - "scripts/check_runtime_entrypoints.py"
       - "tests/**"
       - "scripts/validate_skills.py"
       - "scripts/ponti_skill.py"
@@ -38,9 +36,8 @@ jobs:
           node-version: "24"
       - uses: oven-sh/setup-bun@v2
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: python3 scripts/bundle_runtime.py --check
       - run: python3 scripts/validate_skills.py
       - run: python3 -m unittest discover -s tests
-      - run: python3 scripts/check_isolated_packages.py
+      - run: python3 scripts/check_runtime_entrypoints.py
       - run: bun install --frozen-lockfile && bun test
         working-directory: skills/presentation-builder/references/slide-deck/scripts

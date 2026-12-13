@@ -8,7 +8,7 @@ platforms: [macos]
 metadata:
   hermes:
     tags: [ponti-studios, retired]
-    related_skills: [studio-editorial, studio-imagegen]
+    related_skills: [studio-editorial, generate-image]
 ---
 
 # Retired — Ponti Studio dashboard
@@ -19,7 +19,7 @@ skills-only. There is no dev server, no route map, no `pnpm dev:web`. The last c
 the app is tagged `web-app-final` in the `studio` repo.
 
 Do not re-introduce app instructions here. If the work is "drive the pipeline", load
-`studio-editorial` / `studio-imagegen` / `studio-workflows` (the `studio-videogen` procedure) / `studio-podcastgen`; if it is
+`studio-editorial` / `generate-image` / `studio-workflows` (the `generate-video` procedure) / `generate-podcast`; if it is
 "delete another surface", load `subsystem-removal`.
 
 ## What survives from it

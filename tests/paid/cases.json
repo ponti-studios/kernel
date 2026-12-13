@@ -3,7 +3,7 @@
     "id": "podcast-preflight-quote",
     "skill": "studio-workflows",
     "kind": "dry_run",
-    "argv": ["bash", "skills/studio-workflows/references/studio-podcastgen/scripts/check-podcast.sh"],
+    "argv": ["node", "runtime/bin/studio.mjs", "check-podcast"],
     "cwd": "{root}",
     "expect_contains": ["price per token", "podcast side ready"]
   },
@@ -11,7 +11,7 @@
     "id": "podcast-dry-run-quote",
     "skill": "studio-workflows",
     "kind": "dry_run",
-    "argv": ["bash", "skills/studio-workflows/references/studio-podcastgen/scripts/podcast.sh", "--source", "tests/paid/fixtures/podcast-source.json", "--out", "{tmp}/ep.mp3", "--dry-run"],
+    "argv": ["node", "runtime/bin/studio.mjs", "podcast", "--source", "tests/paid/fixtures/podcast-source.json", "--out", "{tmp}/ep.mp3", "--dry-run"],
     "cwd": "{root}",
     "expect_contains": ["$"],
     "timeout_s": 180
@@ -20,7 +20,7 @@
     "id": "imagegen-preflight-quote",
     "skill": "studio-workflows",
     "kind": "dry_run",
-    "argv": ["bash", "skills/studio-workflows/references/studio-imagegen/scripts/check-imagegen.sh"],
+    "argv": ["node", "runtime/bin/studio.mjs", "check-image"],
     "cwd": "{root}",
     "expect_contains": ["image model"]
   },
@@ -29,7 +29,7 @@
     "skill": "studio-workflows",
     "kind": "live",
     "est_usd": 0.05,
-    "argv": ["bash", "skills/studio-workflows/references/studio-podcastgen/scripts/podcast.sh", "--source", "tests/paid/fixtures/podcast-source.json", "--out", "{tmp}/ep.mp3"],
+    "argv": ["node", "runtime/bin/studio.mjs", "podcast", "--source", "tests/paid/fixtures/podcast-source.json", "--out", "{tmp}/ep.mp3"],
     "cwd": "{root}",
     "expect_contains": [],
     "expect_file": "{tmp}/ep.mp3",

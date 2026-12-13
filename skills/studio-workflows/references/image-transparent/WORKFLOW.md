@@ -36,15 +36,16 @@ and there is no spend.
 # one-time setup: one shared venv (outside the checkout — a venv inside the
 # package breaks scripts/validate_skills.py with symlinks and vendored docs)
 python3 -m venv ~/.venvs/image-transparent-rembg
-~/.venvs/image-transparent-rembg/bin/pip install -r scripts/requirements-rembg.txt
+~/.venvs/image-transparent-rembg/bin/pip install -r runtime/scripts/tools/requirements-rembg.txt
+export PATH="$HOME/.venvs/image-transparent-rembg/bin:$PATH"  # studio transparent uses this python3
 
-# the cutout (run from this procedure's folder)
-~/.venvs/image-transparent-rembg/bin/python scripts/remove_background.py photo.jpg
+# the cutout
+studio transparent photo.jpg
 # -> photo-transparent.png beside the input, with the verification line
 
-~/.venvs/image-transparent-rembg/bin/python scripts/remove_background.py photo.jpg --out cutout.png
-~/.venvs/image-transparent-rembg/bin/python scripts/remove_background.py photo.jpg --model isnet-general-use
-~/.venvs/image-transparent-rembg/bin/python scripts/remove_background.py photo.jpg --trim --check check.png
+studio transparent photo.jpg --out cutout.png
+studio transparent photo.jpg --model isnet-general-use
+studio transparent photo.jpg --trim --check check.png
 ```
 
 rembg downloads its model weights on first use (birefnet-general is ~1GB);
@@ -55,12 +56,12 @@ at that size.
 
 ## Models and settings
 
-| Choice | Use |
-|---|---|
+| Choice                       | Use                                                                                                                                            |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `birefnet-general` (default) | People, products, multi-subject scenes — the proven default: sharper than isnet on hair, wicker, spokes and crowded frames, with alpha matting |
-| `isnet-general-use` | Fallback when birefnet is unavailable or too heavy for the machine |
-| `u2net` | Lighter fallback, less detail on hair and thin structures |
-| `u2net_cloth_seg` | Garments: returns clothing segments rather than one silhouette |
+| `isnet-general-use`          | Fallback when birefnet is unavailable or too heavy for the machine                                                                             |
+| `u2net`                      | Lighter fallback, less detail on hair and thin structures                                                                                      |
+| `u2net_cloth_seg`            | Garments: returns clothing segments rather than one silhouette                                                                                 |
 
 Alpha matting is on by default with the settings proven on portraits and
 logos: foreground threshold 240, background threshold 10, erode size 10.
@@ -100,6 +101,6 @@ punctuation in the name are a proven upload-failure mode.
 
 ## Files
 
-- [scripts/remove_background.py](scripts/remove_background.py) — the CLI.
-- [scripts/requirements-rembg.txt](scripts/requirements-rembg.txt) — the venv manifest.
-- [tests/test_remove_background.py](tests/test_remove_background.py) — no-download tests: naming, overwrite refusal and the alpha verification math, with the rembg call faked.
+- `runtime/scripts/tools/remove_background.py` — the CLI implementation, behind `studio transparent`.
+- `runtime/scripts/tools/requirements-rembg.txt` — the venv manifest.
+- `runtime/test/test_remove_background.py` — no-download tests: naming, overwrite refusal and the alpha verification math, with the rembg call faked.

@@ -82,7 +82,7 @@ instrumentation). It needs no Node patching and lands in the same place.
 
 Attributes beat log parsing: tool, operation, model, `cost_usd`, `cost_source`, units, tokens,
 latency, status, project id. One span per model call makes "spend and latency by operation" a query
-instead of a grep. Cost semantics (reported vs estimated vs unpriced) belong to the ledger — see the studio ledger in studio-workflows (`studio-core/LEDGER.md`).
+instead of a grep. Cost semantics (reported vs estimated vs unpriced) belong to the ledger — see the studio ledger documentation in the kernel repo (`docs/LEDGER.md`).
 
 ## 4. Prove it with one real request
 

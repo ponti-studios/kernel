@@ -59,8 +59,8 @@ class ProcedureEvalsTests(unittest.TestCase):
             "kernel-dev-build",
         )
         self.assertEqual(
-            resolve_procedure_pick("writing-workflows", '{"procedure": "Corpus pipeline"}'),
-            "corpus-pipeline",
+            resolve_procedure_pick("writing-workflows", '{"procedure": "Essay"}'),
+            "essay",
         )
         self.assertEqual(
             resolve_procedure_pick("studio-workflows", "Image Transparent — image to transparent-background PNG"),

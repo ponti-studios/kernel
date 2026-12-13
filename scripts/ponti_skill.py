@@ -36,12 +36,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Where each trial's state lands, so a run never touches the real ledger.
+# Where each trial's skill state lands. The studio ledger is not redirected: it is
+# set only by ~/.studio/config.yml, and paid calls made in a trial are real spend.
 STATE_ENV = {
     "HOMINEM_HOME": "state/hominem",
-    "STUDIO_LEDGER_ROOT": "state/studio",
-    "OPENROUTER_IMAGE_USAGE_DIR": "state/usage",
-    "STUDIO_USAGE_DIR": "state/studio-usage",
 }
 
 

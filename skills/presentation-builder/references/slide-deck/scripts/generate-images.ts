@@ -2,7 +2,7 @@
 /**
  * Generate one slide image per prompt.
  *
- * Use the canonical studio-imagegen CLI through --command '<shell>'
+ * Use the canonical generate-image CLI through --command '<shell>'
  * (or $SLIDE_IMAGE_COMMAND). It runs once per attempt and reads:
  *         SLIDE_PROMPT_FILE  the slide's prompt file (read it, never write it)
  *         SLIDE_OUTPUT       where the image must be written (a temporary path)
@@ -15,7 +15,7 @@
  * An image replaces a slide only once it is complete and 16:9; the old one is
  * backed up. A slide is redone when it is missing, broken, or its prompt changed.
  *
- * `--check` validates slide images generated through studio-imagegen or prepared
+ * `--check` validates slide images generated through generate-image or prepared
  * elsewhere, without making provider calls.
  *
  * Usage:
@@ -214,7 +214,7 @@ export function commandBackend(
       timeoutMs,
       signal: job.signal,
     });
-    // studio-imagegen prints "cost:  $0.0123"; read it now, a good slide deletes its log.
+    // generate-image prints "cost:  $0.0123"; read it now, a good slide deletes its log.
     const printed = existsSync(job.logPath) ? /^cost:\s+\$(\d+(?:\.\d+)?)/m.exec(readFileSync(job.logPath, "utf8")) : null;
     const spent = printed ? { costUsd: Number(printed[1]) } : {};
     const failed = (reason: string, retry: boolean, fatal = false): AttemptOutcome => ({
@@ -306,8 +306,8 @@ export async function generateSlides(deckDir: string, options: GenerateOptions =
   const { backend } = options;
   if (plan.generate.length > 0 && !backend) {
     throw new Error(
-      "no image backend: pass --command '<studio-imagegen command>' (or set SLIDE_IMAGE_COMMAND). " +
-        "Use the studio-imagegen CLI through --command or SLIDE_IMAGE_COMMAND.",
+      "no image backend: pass --command '<generate-image command>' (or set SLIDE_IMAGE_COMMAND). " +
+        "Use the generate-image CLI through --command or SLIDE_IMAGE_COMMAND.",
     );
   }
   const attempts = 1 + (options.retries ?? 1);
@@ -435,7 +435,7 @@ export function checkSlides(deckDir: string, only?: string[]): CheckResult {
   return result;
 }
 
-export const USAGE = `Usage: bun generate-images.ts <slide-deck-dir> --command '<studio-imagegen command>'
+export const USAGE = `Usage: bun generate-images.ts <slide-deck-dir> --command '<generate-image command>'
          [--only 01,03] [--concurrency 4] [--timeout-min 4] [--retries 1] [--force] [--dry-run]
        bun generate-images.ts <slide-deck-dir> --check [--only 01,03]`;
 

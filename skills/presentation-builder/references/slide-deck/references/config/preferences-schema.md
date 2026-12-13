@@ -10,7 +10,7 @@ style: blueprint              # Preset name OR "custom"
 audience: general             # beginners | intermediate | experts | executives | general
 language: auto                # auto | en | zh | ja | etc.
 review: true                  # true = review outline before generation
-preferred_image_backend: studio-imagegen
+preferred_image_backend: generate-image
 generation_batch_size: 4      # 1-8, slides generated at once
 
 ## Custom Dimensions (only when style: custom)
@@ -40,7 +40,7 @@ custom_styles:
 | `audience` | string | `general` | Default target audience |
 | `language` | string | `auto` | Output language (auto = detect from input) |
 | `review` | boolean | `true` | Show outline review before generation |
-| `preferred_image_backend` | string | `studio-imagegen` | The only supported image generator. Its CLI is passed to the slide renderer with `--command` (see `SKILL.md` `## Image Generation Tools` for its `$SLIDE_*` environment). |
+| `preferred_image_backend` | string | `generate-image` | The only supported image generator. Its CLI is passed to the slide renderer with `--command` (see `SKILL.md` `## Image Generation Tools` for its `$SLIDE_*` environment). |
 | `generation_batch_size` | int | 4 | Slides generated at once by the slide renderer's `--concurrency`. Clamp invalid values to 1-8. Current user request overrides this value. |
 
 ### Custom Dimensions

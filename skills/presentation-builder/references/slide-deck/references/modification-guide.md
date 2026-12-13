@@ -6,13 +6,13 @@ Every change ends the same way:
 
 ```bash
 bun {baseDir}/scripts/assemble-prompts.ts <slide-deck-dir>
-bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --command '<studio-imagegen command>' --dry-run
-bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --command '<studio-imagegen command>'
+bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --command '<generate-image command>' --dry-run
+bun {baseDir}/scripts/generate-images.ts <slide-deck-dir> --command '<generate-image command>'
 bun {baseDir}/scripts/merge-to-pdf.ts <slide-deck-dir>
 bun {baseDir}/scripts/merge-to-pptx.ts <slide-deck-dir>
 ```
 
-Use studio-imagegen through `--command`. Check the dry run before generation: it should list only the slides you meant to change.
+Use generate-image through `--command`. Check the dry run before generation: it should list only the slides you meant to change.
 
 ## Edit a Slide
 
