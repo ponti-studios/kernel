@@ -81,7 +81,7 @@ of truth.
 
 ### Copy Rules
 
-Writing rules live in writing-workflows (interface-copy procedure). Draft and
+Writing rules live in writing-workflows (copy procedure). Draft and
 revise text there; the points below are the design-side checks a layout must
 leave room for, and writing-workflows wins if they ever disagree.
 

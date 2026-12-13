@@ -59,7 +59,7 @@ asks otherwise.
 Copied from the Thames review notes, now folded into `ponti-principles`. The user's preferences as inferred
 from how they steered that work, not a style guide they wrote; what they say in the
 moment wins, and this file should be updated. Drafting and revising the strings
-themselves goes through writing-workflows (interface-copy procedure); feed it
+themselves goes through writing-workflows (copy procedure); feed it
 these preferences as inputs.
 
 ### UI says less

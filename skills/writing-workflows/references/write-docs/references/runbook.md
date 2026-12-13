@@ -75,7 +75,7 @@ unticked and the block becomes the report.
   memory — confirm it in the repo's docs/operations files and the owning
   config before writing it.
 - Never turn a runbook into an incident retrospective. If an incident happened,
-  that is [write-incident-report](../../write-incident-report/WORKFLOW.md)'s job; the runbook then carries the
+  that is [incident-report.md](incident-report.md)'s job; the runbook then carries the
   prevention, not the story.
 - Never write a checklist item that has no way to prove it. If it can't be
   checked, it isn't a checklist item — it's a goal, and belongs in a proposal.

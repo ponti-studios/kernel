@@ -8,10 +8,14 @@
 - Artifact claims are verified against code, not asserted from memory
 - Frontmatter and internal links validate against the reference's rules
 
-One skill routing across five documentation workflows plus a shared voice.
+One skill routing across the documentation workflows plus a shared voice.
 Use the voice and shape below as defaults after the user’s instructions and the
 target repository’s document contract. Pick the reference that matches the task and follow it
-end-to-end.
+end-to-end. Artifact kinds covered: repo docs, PRDs and product briefs, task
+plans, an incident report built from logs and a timeline (an evidence-backed
+operational record with observed facts, inferences and unknowns separated), a
+plan decomposed into dependency-ordered task files with acceptance criteria, a
+brief converted from a transcript, audit reports, and runbooks.
 
 ## Default documentation voice
 
@@ -56,31 +60,33 @@ Say the fact first, then the reason if the reason is non-obvious. Don't warm up.
 | PRD / product brief | requirements artifact upstream of code                                                                               | `proposed` until shipped, then graduates to reference/architecture or is deleted |
 | task plan           | executor-ready change spec; plans live in `plans/`, one per finding                                                  | per-plan status in its header block                                              |
 | audit report        | evidence-dense findings with `file:line` citations                                                                   | reflects the audit date                                                          |
+| incident report     | operational record: symptom → impact → investigation → root cause → fix → verification → prevention                  | `resolved` only once deployed                                                    |
+| transcript brief    | decisions, disagreements, evidence, open questions, next actions from a transcript                                   | operational, not lyrical                                                         |
 | runbook / checklist | ordered operational flow with a verification step per phase                                                          | `active`                                                                         |
 
 ## References
 
-| Task                                                              | Reference                                                                                                                                                                                     |
-| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Write or edit repo docs (`docs/*`) against the FORMAT.md contract | [repo-docs.md](references/repo-docs.md)                                                                                                                                                       |
-| Write a PRD, feature spec, or product brief                       | [prd.md](references/prd.md)                                                                                                                                                                   |
-| Turn audit findings into self-contained implementation plans      | [task-plan.md](references/task-plan.md) (one plan per finding — the plan shape; for decomposing a plan into dependency-ordered tasks, route to [plan-to-tasks](../plan-to-tasks/WORKFLOW.md)) |
-| Produce an audit report or evidence-dense deliverable             | [audit-report.md](references/audit-report.md)                                                                                                                                                 |
-| Write a runbook, checklist, or operational guide                  | [runbook.md](references/runbook.md)                                                                                                                                                           |
+| Task                                                              | Reference                                                                                                                                                                                  |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Write or edit repo docs (`docs/*`) against the FORMAT.md contract | [repo-docs.md](references/repo-docs.md)                                                                                                                                                    |
+| Write a PRD, feature spec, or product brief                       | [prd.md](references/prd.md)                                                                                                                                                                |
+| Turn audit findings into self-contained implementation plans      | [task-plan.md](references/task-plan.md) (one plan per finding — the plan shape; for decomposing a plan into dependency-ordered tasks, see [plan-to-tasks.md](references/plan-to-tasks.md)) |
+| Produce an audit report or evidence-dense deliverable             | [audit-report.md](references/audit-report.md)                                                                                                                                              |
+| Write an incident report (evidence-backed operational record)     | [incident-report.md](references/incident-report.md)                                                                                                                                        |
+| Convert a transcript into an operational brief                    | [brief.md](references/brief.md)                                                                                                                                                            |
+| Write a runbook, checklist, or operational guide                  | [runbook.md](references/runbook.md)                                                                                                                                                        |
 
 ## Routing to existing skills — do not duplicate
 
 These specialized skills already own a single artifact type. Route to them
 instead of re-authoring the format:
 
-| Artifact                                                       | Skill                                                               |
-| -------------------------------------------------------------- | ------------------------------------------------------------------- |
-| Incident reports (`docs/incidents/NNN-*.md`)                   | [write-incident-report](../write-incident-report/WORKFLOW.md)       |
-| Decomposing a plan/spec/PRD into dependency-ordered task files | [plan-to-tasks](../plan-to-tasks/WORKFLOW.md)                       |
-| Print / archival / technical-dossier docs                      | [Physical production writing](../kernel-ops-production/WORKFLOW.md) |
-| Commit messages                                                | `engineering-workflows`                                             |
-| Review verdicts on completed work                              | `engineering-workflows`                                             |
-| Security requirements for a PRD (ASVS/FIASSE)                  | `prd-securability-enhancement` (inside `security-workflows`)        |
+| Artifact                                      | Skill                                                        |
+| --------------------------------------------- | ------------------------------------------------------------ |
+| Print / archival / technical-dossier docs     | [Copy](../copy/WORKFLOW.md) (physical production section)    |
+| Commit messages                               | `engineering-workflows`                                      |
+| Review verdicts on completed work             | `engineering-workflows`                                      |
+| Security requirements for a PRD (ASVS/FIASSE) | `prd-securability-enhancement` (inside `security-workflows`) |
 
 ## Pre-flight (every task)
 

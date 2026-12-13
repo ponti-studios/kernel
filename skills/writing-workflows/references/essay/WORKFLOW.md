@@ -8,7 +8,9 @@ This workflow owns the approved-essay trunk. Run the stages in order and load on
 2. Draft, critique, edit, and approve: the corresponding `stage-*.md` reference.
 3. Derive self-contained posts or video only after approval: [extract-posts.md](extract-posts.md), [video.md](video.md), and [video-production.md](video-production.md).
 
-For a raw thought-to-camera script, use [write-video-script](../write-video-script/WORKFLOW.md).
+Before intake, if the source is a writing corpus or archive to cluster first,
+use the [corpus pipeline](references/corpus-pipeline.md) to turn it into essay
+maps, theses, claims with verdicts, and a queryable topic map.
 
 ## Canon (inlined)
 
