@@ -1,3 +1,9 @@
+---
+name: film-production
+description: "Invoke with: the film task (plan, capture, sound, design, edit)."
+license: MIT
+---
+
 # Film Production
 
 > Invoke with: the film task (plan, capture, sound, design, edit).
@@ -14,4 +20,4 @@ Load the relevant craft reference only: capture, sound, production design, editi
 Read the applicable file before acting:
 
 - [canon-design.md](references/canon-design.md)
-- [canon-principles.md](../project-operations/references/canon-principles.md)
+- canon-principles.md (`../project-operations/references/canon-principles.md`)

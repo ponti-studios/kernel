@@ -1,3 +1,9 @@
+---
+name: upscale-image
+description: "The studio's upscaler, owned by the kernel. Vendored network architectures \u2014."
+license: MIT
+---
+
 # Upscale Image — Real-ESRGAN image upscaling
 
 The studio's upscaler, owned by the kernel. Vendored network architectures —

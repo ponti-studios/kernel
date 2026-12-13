@@ -1,3 +1,9 @@
+---
+name: image-transparent
+description: "Remove the background from an existing image locally with **rembg**, producing a."
+license: MIT
+---
+
 # Image Transparent — image to transparent-background PNG
 
 Remove the background from an existing image locally with **rembg**, producing a

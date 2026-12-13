@@ -1,3 +1,9 @@
+---
+name: project-operations
+description: "Invoke with: the project operation to perform."
+license: MIT
+---
+
 # Project Operations
 
 > Invoke with: the project operation to perform.

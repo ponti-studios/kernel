@@ -1,3 +1,9 @@
+---
+name: generate-image
+description: "**HARD RULES.** Every generated image goes to the `inbox` folder (default `~/Pictures/_inbox`), named."
+license: MIT
+---
+
 # Generate Image — frame spec to image
 
 > **HARD RULES.** Every generated image goes to the `inbox` folder (default `~/Pictures/_inbox`), named
@@ -14,7 +20,7 @@ prompt, attach the spec's character reference plates, generate, save.
 --spec` calls the same `compileSpec` the app calls, so the prompt is
 byte-identical to the one the pipeline recorded, and the spec's reference images
 are attached automatically. Paraphrasing a character block into a prompt is how
-identity drifts (see [universe](../universe/WORKFLOW.md)).
+identity drifts (see universe (`../universe/SKILL.md`)).
 
 ## Commands
 
@@ -70,7 +76,7 @@ Per the spec, mirroring the app's image stage:
   Reference count did not move the price on qwen across 1–3 refs.
 - qwen accepts at most **4** references; 6 returns HTTP 400. For a three-character
   frame, attach one reference per character.
-- For scale: video clips are $0.084/second ([generate-video](../generate-video/WORKFLOW.md)), so an 8s clip ≈ $0.67.
+- For scale: video clips are $0.084/second (generate-video (`../generate-video/SKILL.md`)), so an 8s clip ≈ $0.67.
 
 Check the key before a batch:
 `curl -H "Authorization: Bearer $(sed -n 's/^openrouter_api_key: *//p' ~/.studio/config.yml)" https://openrouter.ai/api/v1/key`
@@ -115,7 +121,7 @@ per line. It compiles each spec, checks its references and requested aspect and
 resolution, and fetches model capabilities once for the batch.
 
 Scene-based video keyframes are orchestrated by
-[generate-video](../generate-video/WORKFLOW.md); this skill owns generic still
+generate-video (`../generate-video/SKILL.md`); this skill owns generic still
 generation and reference handling.
 
 ## Pitfalls

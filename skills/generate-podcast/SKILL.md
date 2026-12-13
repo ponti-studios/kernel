@@ -1,3 +1,9 @@
+---
+name: generate-podcast
+description: "Takes a script, notes, or editorial draft and produces a single finished audio."
+license: MIT
+---
+
 # Generate Podcast — a script becomes one audio file
 
 Takes a script, notes, or editorial draft and produces a single finished audio
@@ -6,7 +12,7 @@ documented with a manifest.
 
 ## Not this skill
 
-[generate-video](../generate-video/WORKFLOW.md) speaks **per scene, for video** (`<sceneId>.mp3`, one file
+generate-video (`../generate-video/SKILL.md`) speaks **per scene, for video** (`<sceneId>.mp3`, one file
 each, no splicing, no tags). This skill produces **one episode file** for
 listening. Both use the same speech model and voice routing.
 

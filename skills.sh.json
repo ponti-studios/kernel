@@ -27,7 +27,15 @@
         "security-guidance",
         "securability-engineering",
         "prd-securability-enhancement",
-        "studio-workflows",
+        "generate-image",
+        "upscale-image",
+        "image-transparent",
+        "generate-video",
+        "generate-podcast",
+        "universe",
+        "film-production",
+        "programmatic-video",
+        "project-operations",
         "writing-workflows"
       ]
     },

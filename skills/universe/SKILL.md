@@ -1,3 +1,9 @@
+---
+name: universe
+description: "The universe is the owner's cast and the rules that keep it consistent across every."
+license: MIT
+---
+
 # Universe — canon and the prompt compiler
 
 The universe is the owner's cast and the rules that keep it consistent across every
@@ -62,8 +68,8 @@ dress-swap generator.
    still shipping negation, which is the rewrite workload.
 4. Use `--voice legacy` when you need the app's exact output.
 5. Use the compiled prompt through the relevant production procedure. For still
-   images, see [generate-image](../generate-image/WORKFLOW.md); for video,
-   see [generate-video](../generate-video/WORKFLOW.md).
+   images, see generate-image (`../generate-image/SKILL.md`); for video,
+   see generate-video (`../generate-video/SKILL.md`).
 6. If a compiled prompt exposes a canon or spec inconsistency, fix it at its
    source and recompile. Never patch the prompt text by hand.
 
@@ -134,7 +140,7 @@ fallback.
 ## Pitfalls
 
 - Comparative image-model experiments and render-quality evidence live in
-  [Generate Image model-craft notes](../generate-image/references/model-craft/MODEL-CRAFT.md). Universe records the
+  Generate Image model-craft notes (`../generate-image/references/model-craft/MODEL-CRAFT.md`). Universe records the
   canon and compiler contracts those experiments evaluate.
 
 - **The shared render grade stays negative on purpose.** It contributes 5
@@ -143,7 +149,7 @@ fallback.
   negative earns its keep: the training signal is unusually strong there, and
   across the inspected renders it worked — no text, lettering or logo appeared.
   Leave it; revisit only if an image actually ships with text. See the
-  [image-model-craft evidence](../generate-image/references/model-craft/references/prompt-mechanics.md).
+  image-model-craft evidence (`../generate-image/references/model-craft/references/prompt-mechanics.md`).
 - An unmatched negative in a spec's `negatives` list is **kept and reported**
   rather than dropped, because silently discarding a constraint loses
   information. Prohibitory garment tails (`— never the X`) are stripped while
@@ -172,7 +178,7 @@ fallback.
 - **State the state of hands and props anyway.** Where the spec _is_ silent about a
   hand, a pocket, a tray or a posture, the model decides for itself: prefer _"her hands
   are empty and resting in her lap"_, _"the tray of the case is empty"_, _"both feet
-  flat on the stage boards"_. (Hypothesis, not measured — see [image-model-craft notes](../generate-image/references/model-craft/MODEL-CRAFT.md).)
+  flat on the stage boards"_. (Hypothesis, not measured — see image-model-craft notes (`../generate-image/references/model-craft/MODEL-CRAFT.md`).)
 
 ## Reference images
 
@@ -180,7 +186,7 @@ The registry's `plates.turnaround` entry identifies the authoritative character
 turnaround reference. Keep the canon path and register here. Generate Image and
 Generate Video keyframes automatically attach each cast member's
 `reference_images`; `spec.references` adds scene-specific references. Comparative
-reference tests are recorded in [Generate Image's model-craft notes](../generate-image/references/model-craft/MODEL-CRAFT.md).
+reference tests are recorded in Generate Image's model-craft notes (`../generate-image/references/model-craft/MODEL-CRAFT.md`).
 
 Register policy: **animated-cel only**. Photoreal is paused; no photoreal reference is held, and
 photoreal prose in the bibles is history, not guidance.

@@ -47,7 +47,7 @@ measured ~$0.16. The plate count is the lever, not the prompt length.
 | Operation                                  | Cost                                         | How known                                                          |
 | ------------------------------------------ | -------------------------------------------- | ------------------------------------------------------------------ |
 | Video `kwaivgi/kling-v3.0-std`             | **$0.084/s** silent, **$0.126/s** with audio | published `pricing_skus` [M]; durations 3-15s, 720p, `seed: false` |
-| Speech                                     | per model; read live from `pricing.prompt`  | estimate only; see [generate-podcast](../../../../generate-podcast/WORKFLOW.md) for `reprice-speech` |
+| Speech                                     | per model; read live from `pricing.prompt`  | estimate only; see generate-podcast (`../generate-podcast/SKILL.md`) for `reprice-speech` |
 | Text `deepseek-chat-v3-0324`               | $0.0003-$0.0005 per draft                    | provider-reported [M]                                              |
 
 ## What cannot be measured (stop trying)

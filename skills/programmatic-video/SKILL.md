@@ -1,3 +1,9 @@
+---
+name: programmatic-video
+description: "Render an approved short script or storyboard as a video. Drafting or revising."
+license: MIT
+---
+
 # Programmatic explainer video
 
 Render an approved short script or storyboard as a video. Drafting or revising
