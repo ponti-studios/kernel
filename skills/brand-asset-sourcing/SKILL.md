@@ -1,3 +1,9 @@
+---
+name: brand-asset-sourcing
+description: "Use when a project needs logos or icons for brands named in its data, with a source manifest."
+license: MIT
+---
+
 # Brand Asset Sourcing
 
 Source logos/icons for the brands named in a project's data, place them in the repo, and record a machine-readable manifest mapping source strings to files.

@@ -5,7 +5,7 @@ design-workflows skill, so every agent follows the same rules. Follow them
 in every design and layout change, and do not re-litigate them. When the user
 states a new design preference or corrects a layout, add it right away, with
 the reason, so it applies to future work. Edit it in the Kernel source repo
-(`skills/design-workflows/references/kernel-design/references/personal-style-rules.md`),
+(`skills/kernel-design/references/personal-style-rules.md`),
 not an installed copy, which a reinstall overwrites. Do not copy rules into a
 consuming repo.
 

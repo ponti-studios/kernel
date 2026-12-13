@@ -1,3 +1,9 @@
+---
+name: kernel-design
+description: "Use when designing, changing or reviewing UI in a project: brand and token decisions, accessibility, redesigns, Figma sync, and the user's recorded style rules."
+license: MIT
+---
+
 # Kernel Design — consolidated UI, brand, and personal style skill
 
 One skill routing across the consolidated reference workflows plus the user's
@@ -114,7 +120,7 @@ layout. Where a recorded rule speaks to the task, it wins over a generic
 default — do not re-litigate it. When the user states a new preference or
 corrects a layout, record it with the rule, the why, and how to apply, so it
 governs future work. Make that edit in the Kernel source repo
-(`skills/design-workflows/references/kernel-design/references/personal-style-rules.md`),
+(`skills/kernel-design/references/personal-style-rules.md`),
 not in an installed copy, which a reinstall overwrites; if the source repo is
 not available, give the user the entry to add.
 
@@ -144,8 +150,8 @@ not available, give the user the entry to add.
 
 ## Cross-cutting rules
 
-- **Motion boundary with [animation](../animation/WORKFLOW.md).** This skill decides motion values,
-  tokens, and reduced-motion behavior; [animation](../animation/WORKFLOW.md) implements and audits
+- **Motion boundary with animation (`../animation/SKILL.md`).** This skill decides motion values,
+  tokens, and reduced-motion behavior; animation (`../animation/SKILL.md`) implements and audits
   animation code. Neither duplicates the other.
 
 - **Reuse the project’s token system.** Prefer existing shared values and avoid

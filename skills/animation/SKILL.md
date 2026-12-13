@@ -1,3 +1,9 @@
+---
+name: animation
+description: "Use when building, reviewing or auditing animation code, or naming a motion effect."
+license: MIT
+---
+
 # Animation — consolidated motion skill
 
 One skill routing across ten references: build, review, audit-and-plan,
@@ -25,8 +31,8 @@ Pick the reference that matches the task and follow it end-to-end.
 
 ## Cross-cutting rules
 
-- **Boundary with [kernel-design](../kernel-design/WORKFLOW.md).** This skill implements and audits animation
-  code; [kernel-design](../kernel-design/WORKFLOW.md) decides motion values, tokens, brand, and
+- **Boundary with kernel-design (`../kernel-design/SKILL.md`).** This skill implements and audits animation
+  code; kernel-design (`../kernel-design/SKILL.md`) decides motion values, tokens, brand, and
   reduced-motion behavior. Motion values resolve to the project's shared token
   source — extend it, don't fork a parallel system.
 
@@ -42,7 +48,7 @@ Pick the reference that matches the task and follow it end-to-end.
   follow-up.
 - **Exception: the user's recorded personal rules.** In the user's own projects,
   a motion rule recorded in kernel-design's
-  [personal-style-rules.md](../kernel-design/references/personal-style-rules.md)
+  personal-style-rules.md (`../kernel-design/references/personal-style-rules.md`)
   wins over the rules above where they conflict (for example the "Settle"
   form-message motion, which animates height and exits with a 250ms ease-in).
   Apply it only where it speaks to the task, and only in their projects; everywhere

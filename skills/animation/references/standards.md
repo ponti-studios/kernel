@@ -17,7 +17,7 @@ Valid purposes for motion: spatial consistency, state indication, explanation, f
 
 ## Easing
 
-Curves come from the project's shared motion tokens; kernel-design owns those values. Its fixture [`tokens/motion.json`](../../kernel-design/tokens/motion.json) defines `easing.standard` = `cubic-bezier(0.2, 0, 0, 1)` (a strong ease-out) and `easing.linear`. The examples on this page use those values. Built-in CSS keywords (`ease`, `ease-out`) are too weak, and a one-off local curve forks the token system.
+Curves come from the project's shared motion tokens; kernel-design owns those values. Its fixture `tokens/motion.json` (`../kernel-design/tokens/motion.json`) defines `easing.standard` = `cubic-bezier(0.2, 0, 0, 1)` (a strong ease-out) and `easing.linear`. The examples on this page use those values. Built-in CSS keywords (`ease`, `ease-out`) are too weak, and a one-off local curve forks the token system.
 
 Decision order (curve family → token):
 

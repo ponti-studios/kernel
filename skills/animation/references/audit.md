@@ -1,6 +1,6 @@
 # Animation Audit Playbook
 
-The eight audit categories, what to look for in each, and the target values to cite in findings and plans. Distilled from Emil Kowalski's design engineering philosophy ([emilkowal.ski](https://emilkowal.ski/)). Curves and durations come from the project's shared motion tokens (kernel-design owns them; fixture: [`tokens/motion.json`](../../kernel-design/tokens/motion.json)) and the single table in [standards.md](standards.md). Cite those values; don't approximate them.
+The eight audit categories, what to look for in each, and the target values to cite in findings and plans. Distilled from Emil Kowalski's design engineering philosophy ([emilkowal.ski](https://emilkowal.ski/)). Curves and durations come from the project's shared motion tokens (kernel-design owns them; fixture: `tokens/motion.json` (`../kernel-design/tokens/motion.json`)) and the single table in [standards.md](standards.md). Cite those values; don't approximate them.
 
 ## 1. Purpose & frequency
 

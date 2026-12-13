@@ -4,4 +4,4 @@ The interface-copy rules (voice, tone by state, formulas, pre-ship checklist) li
 writing-workflows, in its copy procedure: `voice-tone.md` there. Read and apply
 that file when reviewing or drafting copy. Its rules win if this skill ever disagrees.
 
-Design-side checks for a layout are in [WORKFLOW.md](../WORKFLOW.md#copy-rules).
+Design-side checks for a layout are in [WORKFLOW.md](../SKILL.md#copy-rules).

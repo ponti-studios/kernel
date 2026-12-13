@@ -1,3 +1,9 @@
+---
+name: web-designs
+description: "Use when a page should borrow a known site's visual language; supplies 54 real design systems as CSS values."
+license: MIT
+---
+
 # Popular Web Designs
 
 54 real-world design systems ready for use when generating HTML/CSS. Each template captures a

@@ -1,3 +1,9 @@
+---
+name: tailwind-cdn-static-page
+description: "Use for the mechanics of a no-build, single-file page: Tailwind Play CDN, import maps, local checks."
+license: MIT
+---
+
 # Single-File HTML Page with Tailwind CDN and CDN-Loaded Dependencies
 
 ## When to use
@@ -6,7 +12,7 @@
 - When the user wants Tailwind styling without a Vite/Webpack setup.
 - When embedding a React component (from npm) into a static page via CDN.
 
-This procedure covers CDN mechanics only (Tailwind Play CDN, import maps, local verification). For the design process and taste (brief, variants, visual direction) use the `claude-design` skill; for a known brand's visual language use [web-designs](../web-designs/WORKFLOW.md); for a project with a shared design system use [kernel-design](../kernel-design/WORKFLOW.md).
+This procedure covers CDN mechanics only (Tailwind Play CDN, import maps, local verification). For the design process and taste (brief, variants, visual direction) use the `claude-design` skill; for a known brand's visual language use web-designs (`../web-designs/SKILL.md`); for a project with a shared design system use kernel-design (`../kernel-design/SKILL.md`).
 
 ## Setup
 
