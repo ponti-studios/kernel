@@ -1,3 +1,9 @@
+---
+name: copy
+description: "Use for interface/UX copy, studio documentation, product emails and marketing copy, and physical production dossiers and certificates."
+license: MIT
+---
+
 # Copy and specialized writing
 
 Writing whose format is fixed by its surface: interface copy, studio documents
@@ -48,7 +54,7 @@ for projects that use those conventions.
   architecture and implementation documents.
 - [Product email](references/product-emails.md): product communication copy.
 - [Marketing](references/marketing.md): positioning and marketing artifacts.
-- Write PRDs with [Write Docs](../write-docs/references/prd.md).
+- Write PRDs with Write Docs (`../write-docs/references/prd.md`).
 
 Project lifecycle and operational changes use studio-workflows. Writing an
 artifact does not authorize sending an email, posting marketing copy or

@@ -1,3 +1,9 @@
+---
+name: write-docs
+description: "Use for repo docs, PRDs and product briefs (sole PRD owner), task plans, decomposing a plan into tasks, incident reports, transcript briefs, audit reports, runbooks."
+license: MIT
+---
+
 # Write Docs — consolidated documentation skill
 
 > Invoke with: the documentation task (write/edit X, or audit docs/ against FORMAT.md).
@@ -83,7 +89,7 @@ instead of re-authoring the format:
 
 | Artifact                                      | Skill                                                        |
 | --------------------------------------------- | ------------------------------------------------------------ |
-| Print / archival / technical-dossier docs     | [Copy](../copy/WORKFLOW.md) (physical production section)    |
+| Print / archival / technical-dossier docs     | Copy (`../copy/SKILL.md`) (physical production section)    |
 | Commit messages                               | `engineering-workflows`                                      |
 | Review verdicts on completed work             | `engineering-workflows`                                      |
 | Security requirements for a PRD (ASVS/FIASSE) | `prd-securability-enhancement` (inside `security-workflows`) |

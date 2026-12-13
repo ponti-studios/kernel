@@ -1,3 +1,9 @@
+---
+name: essay
+description: "Use to take an essay from goal and sources to an approved draft, to cluster a writing corpus into essay maps, theses and claims (corpus pipeline)."
+license: MIT
+---
+
 # Essay
 
 > Invoke with: the essay goal and source material.

@@ -1,3 +1,9 @@
+---
+name: workshop-design
+description: "Use to design a workshop agenda with deciders, outcomes and a playbook."
+license: MIT
+---
+
 # Workshop Design
 
 > Invoke with: the workshop to design.
@@ -121,7 +127,7 @@ Default to this order:
 8. Follow-up plan plus named unresolved decisions and risks
 
 For client-facing copy, keep it polished and concise and follow the voice in
-[canon-brand-copy.md](../essay/canon-brand-copy.md). For internal facilitation, make it practical
+canon-brand-copy.md (`../essay/canon-brand-copy.md`). For internal facilitation, make it practical
 and detailed enough that a different facilitator could run the session cold.
 
 ## Quality bar

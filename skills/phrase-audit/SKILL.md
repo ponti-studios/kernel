@@ -1,3 +1,9 @@
+---
+name: phrase-audit
+description: "Use to find stock phrases and their rates across a Markdown corpus."
+license: MIT
+---
+
 # Phrase Audit
 
 Find the stock phrases hiding in a body of writing — and their rates. Scans a
