@@ -5,7 +5,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { test } from "node:test";
 
-// The runtime lives at runtime/ in this repo; skills import it by repo-relative path.
+// The runtime lives at runtime/ in this repo and is the only copy of the
+// generation code; skills are thin wrappers that invoke the studio CLI.
 const core = join(import.meta.dirname, "..");
 const parent = join(core, "..");
 
@@ -18,11 +19,12 @@ function scripts(dir) {
   });
 }
 
-// The runtime itself, plus the studio procedures that import it in this repo.
-const roots = [core, join(parent, "skills", "studio-workflows", "references")];
+const roots = [core];
 
 test("no script reads a STUDIO_ or OPENROUTER_ environment variable", () => {
-  const offenders = roots.flatMap(scripts).flatMap((path) =>
+  const files = roots.flatMap(scripts);
+  assert.ok(files.length > 50, `scan matched only ${files.length} scripts — layout changed?`);
+  const offenders = files.flatMap((path) =>
     readFileSync(path, "utf8")
       .split("\n")
       .map((line, i) => [line, `${relative(parent, path)}:${i + 1}`])
