@@ -7,7 +7,7 @@ license: MIT
 # Programmatic explainer video
 
 Render an approved short script or storyboard as a video. Drafting or revising
-its text belongs to writing-workflows. Choose a renderer based on the requested
+its text belongs to the writing skills. Choose a renderer based on the requested
 motion and the tools actually present:
 
 - Pillow plus ffmpeg for simple title cards and deterministic frame sequences.

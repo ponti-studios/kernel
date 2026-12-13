@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [design, html, prototype, ux, ui, creative, artifact, deck, motion, design-system]
-    related_skills: [design-md, design-workflows, excalidraw, architecture-diagram]
+    related_skills: [design-md, kernel-design, excalidraw, architecture-diagram]
 ---
 
 # Claude Design for CLI/API Agents
@@ -17,9 +17,9 @@ Use this skill when the user asks for design work that would normally fit Claude
 
 The goal is to preserve Claude Design's useful design behavior and taste while removing hosted-tool plumbing that does not exist in normal agent environments.
 
-**Before starting, check for the `web-designs` procedure in `design-workflows` (ready-to-paste design systems for Stripe, Linear, Vercel, Notion, etc.) and `design-md` (Google's DESIGN.md token spec format).** If the user wants a known brand's look, load the `web-designs` procedure alongside this one and let it supply the visual vocabulary. If the deliverable is a token spec file rather than a rendered artifact, use `design-md` instead. Full decision table below.
+**Before starting, check for the `web-designs` skill (ready-to-paste design systems for Stripe, Linear, Vercel, Notion, etc.) and `design-md` (Google's DESIGN.md token spec format).** If the user wants a known brand's look, load the `web-designs` procedure alongside this one and let it supply the visual vocabulary. If the deliverable is a token spec file rather than a rendered artifact, use `design-md` instead. Full decision table below.
 
-## When To Use This Skill vs `web-designs` (in `design-workflows`) vs `design-md`
+## When To Use This Skill vs `web-designs` vs `design-md`
 
 Hermes has three design-related skills under `skills/creative/`. They do different jobs — load the right one (or combine them):
 
@@ -32,7 +32,7 @@ Hermes has three design-related skills under `skills/creative/`. They do differe
 Rule of thumb:
 
 - **Process + taste, one-off artifact** → claude-design
-- **Match a known brand's look** → `design-workflows` `web-designs` procedure (and let claude-design drive the process)
+- **Match a known brand's look** → the `web-designs` skill (and let claude-design drive the process)
 - **Author the tokens spec itself** → design-md
 
 These compose: use the `web-designs` procedure for the visual vocabulary, `claude-design` for how to turn a brief into a thoughtful local HTML file, and `design-md` when the output is the token file rather than a rendered artifact.

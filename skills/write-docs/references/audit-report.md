@@ -100,7 +100,7 @@ don't assert.
 - The audit report is a map; the fixes are task plans. Convert each top finding
   into a plan per `task-plan.md` when execution is next.
 - If the ask was "review this completed work" rather than "audit this
-  codebase", that is `engineering-workflows`'s job (verdict: approve / approve
+  codebase", that is the `kernel-audit-review` skill's job (verdict: approve / approve
   with changes / needs rework) — do not run both workflows on the same input.
 
 ## Quality checklist (run before emitting)

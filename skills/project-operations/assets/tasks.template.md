@@ -1,6 +1,6 @@
 # Tasks — {{Change title}}
 
-> **Scope boundary:** this checklist format is for work tracked inside a change folder (`changes/<date>-<slug>/`). For standalone, multi-file task breakdowns that live as their own task files with full frontmatter (`status/priority/depends_on/blocks/estimated_size`), use the `writing-workflows` skill instead.
+> **Scope boundary:** this checklist format is for work tracked inside a change folder (`changes/<date>-<slug>/`). For standalone, multi-file task breakdowns that live as their own task files with full frontmatter (`status/priority/depends_on/blocks/estimated_size`), use the `write-docs` skill instead.
 
 Each line: `- [ ] T00N [P]? Description (depends on T00M)?`
 

@@ -10,7 +10,6 @@ on:
       - "scripts/check_runtime_entrypoints.py"
       - "tests/**"
       - "scripts/validate_skills.py"
-      - "scripts/ponti_skill.py"
       - ".github/workflows/validate-skills.yml"
   pull_request:
     paths:
@@ -20,7 +19,6 @@ on:
       - "scripts/check_runtime_entrypoints.py"
       - "tests/**"
       - "scripts/validate_skills.py"
-      - "scripts/ponti_skill.py"
       - ".github/workflows/validate-skills.yml"
 
 jobs:

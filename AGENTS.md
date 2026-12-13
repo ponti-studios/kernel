@@ -1,22 +1,25 @@
 # Working on Kernel
 
 Kernel is the canonical source of the skills installed from ponti-studios/kernel.
-The catalog exposes six domain routers plus ponti-principles and the executable
-project integrations ship-ios and studio-dev. Consumers pull updates explicitly.
+The catalog is flat: every skill is a top-level package under `skills/<name>/`
+with its `SKILL.md` at the root — there are no domain routers. Consumers pull
+updates explicitly.
 
 ## Authoring
 
-Extend a relevant domain router with a procedure under
-`references/<procedure>/WORKFLOW.md`. Give the entrypoint a short description and
-a meaningful selection index. Keep detailed schemas, examples and resources
-beside the procedure. Do not add nested SKILL.md files or symlinks: they create
-extra discovery entries or unsafe packages. A separate top-level package needs
-a concrete independent installation use and a skills.sh.json catalog entry.
+A new skill is a new top-level directory `skills/<name>/SKILL.md` with a short,
+selection-grade frontmatter description (≤1024 chars). Keep detailed schemas,
+examples and resources beside it under `references/`, `scripts/`, `templates/`
+or `assets/`. Do not add nested SKILL.md files or symlinks: they create extra
+discovery entries or unsafe packages. Add the name to `skills.sh.json` (the
+validator enforces catalog parity) and record any rename in
+`docs/refactor-map.json`.
 
-All writing belongs to writing-workflows, including documentation, scripts,
-social derivatives, podcast copy and written scenes. Studio-workflows owns
-non-writing production and operations. Procedures consume approved writing;
-text revisions return to writing-workflows.
+All writing belongs to the writing skills (`write-docs`, `essay`, `copy`,
+`phrase-audit`, `workshop-design`), including documentation, scripts, social
+derivatives, podcast copy and written scenes. The studio production skills own
+non-writing production and operations and run through the `studio` CLI.
+Production consumes approved writing; text revisions return to the writing skills.
 
 Keep domain expertise and demonstrated failure modes. Remove generic advice,
 duplicated rules, stale machine paths and historical anecdotes without an active

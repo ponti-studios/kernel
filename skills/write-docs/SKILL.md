@@ -90,9 +90,9 @@ instead of re-authoring the format:
 | Artifact                                      | Skill                                                        |
 | --------------------------------------------- | ------------------------------------------------------------ |
 | Print / archival / technical-dossier docs     | Copy (`../copy/SKILL.md`) (physical production section)    |
-| Commit messages                               | `engineering-workflows`                                      |
-| Review verdicts on completed work             | `engineering-workflows`                                      |
-| Security requirements for a PRD (ASVS/FIASSE) | `prd-securability-enhancement` (inside `security-workflows`) |
+| Commit messages                               | `github` (commit discipline)                                 |
+| Review verdicts on completed work             | `kernel-audit-review`                                        |
+| Security requirements for a PRD (ASVS/FIASSE) | `prd-securability-enhancement`                               |
 
 ## Pre-flight (every task)
 

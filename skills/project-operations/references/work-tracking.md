@@ -9,7 +9,7 @@ workflow unless migration was requested.
 For planned work, create a dated `changes/<date>-<slug>/` directory only when the
 project uses that structure. Keep the problem and decision in proposal.md and
 concrete tasks with dependencies in tasks.md. Writing those artifacts uses
-writing-workflows; do not invent implementation status from the existence of a plan.
+the `write-docs` skill; do not invent implementation status from the existence of a plan.
 
 Before archiving, inspect each task's actual completion evidence. Move a completed
 change into changes/archive/ only when the project's contract permits it and every

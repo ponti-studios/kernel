@@ -1,7 +1,7 @@
 # Personal Style Rules
 
 Rules the user has stated while building. This reference ships in the Kernel
-design-workflows skill, so every agent follows the same rules. Follow them
+kernel-design skill, so every agent follows the same rules. Follow them
 in every design and layout change, and do not re-litigate them. When the user
 states a new design preference or corrects a layout, add it right away, with
 the reason, so it applies to future work. Edit it in the Kernel source repo
@@ -59,7 +59,7 @@ asks otherwise.
 Copied from the Thames review notes, now folded into `ponti-principles`. The user's preferences as inferred
 from how they steered that work, not a style guide they wrote; what they say in the
 moment wins, and this file should be updated. Drafting and revising the strings
-themselves goes through writing-workflows (copy procedure); feed it
+themselves goes through the `copy` skill; feed it
 these preferences as inputs.
 
 ### UI says less

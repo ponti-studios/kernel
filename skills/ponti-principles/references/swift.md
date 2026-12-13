@@ -1,6 +1,6 @@
 # Swift, SwiftUI, native modules, watchOS
 
-The full style rules live in the `apple-workflows` swift-style procedure
+The full style rules live in the `swift-style` skill
 (its WORKFLOW.md in that package); load it before writing or reviewing Swift.
 This file keeps the review checklist and the architecture laws around it.
 

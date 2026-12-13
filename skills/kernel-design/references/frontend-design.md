@@ -38,6 +38,6 @@ Spend your boldness in one place. Let the signature element be the one memorable
 
 ## More on writing in design
 
-Draft and revise the actual copy with writing-workflows (copy procedure); it owns the writing rules. The notes below are design context for that handoff.
+Draft and revise the actual copy with the `copy` skill; it owns the writing rules. The notes below are design context for that handoff.
 
-The writing rules themselves (active voice, errors, empty states, register) are in writing-workflows' copy procedure; don't restate them here. Design owns where copy sits and how much room it gets. Copy is part of the layout, so give it the same care as spacing and color, and let each element do one job: a label labels, an example demonstrates.
+The writing rules themselves (active voice, errors, empty states, register) are in the `copy` skill; don't restate them here. Design owns where copy sits and how much room it gets. Copy is part of the layout, so give it the same care as spacing and color, and let each element do one job: a label labels, an example demonstrates.

@@ -19,7 +19,7 @@ skills-only. There is no dev server, no route map, no `pnpm dev:web`. The last c
 the app is tagged `web-app-final` in the `studio` repo.
 
 Do not re-introduce app instructions here. If the work is "drive the pipeline", load
-`studio-editorial` / `generate-image` / `studio-workflows` (the `generate-video` procedure) / `generate-podcast`; if it is
+`generate-image` / `generate-video` / `generate-podcast`; if it is
 "delete another surface", load `subsystem-removal`.
 
 ## What survives from it

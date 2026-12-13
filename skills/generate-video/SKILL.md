@@ -10,7 +10,7 @@ The media half of Ponti Studio: per-scene narration, one silent clip per scene,
 then assembly into a single video. Driven from the terminal instead of the
 studio.
 
-Read [production.md](references/production.md) for the production sequence, keyframe hosting and timing. Use approved writing from writing-workflows. This procedure owns scene-based keyframe generation; generic still-image rendering and reference handling live in generate-image (`../generate-image/SKILL.md`), and character canon comes from universe (`../universe/SKILL.md`). Watch and approve the animatic before motion generation. Text-to-video requires explicit `--text-to-video` and is an alternative when keyframe continuity is not required.
+Read [production.md](references/production.md) for the production sequence, keyframe hosting and timing. Use approved writing from the writing skills (`essay`, `copy`). This procedure owns scene-based keyframe generation; generic still-image rendering and reference handling live in generate-image (`../generate-image/SKILL.md`), and character canon comes from universe (`../universe/SKILL.md`). Watch and approve the animatic before motion generation. Text-to-video requires explicit `--text-to-video` and is an alternative when keyframe continuity is not required.
 
 ## The pipeline
 

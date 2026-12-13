@@ -1,25 +1,42 @@
 # Kernel
 
-Agent skills from Ponti Studios. Ten packages, one repo — detailed procedures
-load only when needed.
+Agent skills from Ponti Studios. 123 flat skills, one repo — each skill is a
+single self-contained package that loads only when needed. There are no
+router indirection layers: what you install is exactly the procedure you get.
 
-**House policy: whole set, no slices.** Take the full set, or one of the packages
-below when that is all you need.
+**House policy: whole set, no slices.** Take the full set, or individual
+skills below when that is all you need.
 
-## Packages
+## Skills by area
 
-| Package               | What's inside                                                                                                |
-| --------------------- | ------------------------------------------------------------------------------------------------------------ |
-| apple-workflows       | iOS, macOS and watchOS apps in Swift and SwiftUI: app work, review, shared packages, distribution            |
-| engineering-workflows | Application development, tests, builds, reviews, architecture, repository maintenance, skill authoring       |
-| design-workflows      | Interface design, motion, brand systems, asset sourcing                                                      |
-| security-workflows    | Security reviews, audits, integration risk and requested security controls                                   |
-| writing-workflows     | All writing: documents, briefs, essays, scripts, social posts, written scenes, workshops and text extraction |
-| studio-workflows      | Image/audio/video production, film craft, physical editions, character canon, costs and project operations   |
-| computer-workflows    | File organization, disk space recovery and macOS uninstall procedures                                        |
-| ponti-principles      | Engineering preferences                                                                                      |
-| ship-ios              | Executable iOS release integration used by project automation                                                |
-| studio-dev            | Executable repository setup and shared development conventions                                               |
+- **Apple & Swift:** `ios-app`, `ios-swiftui-review`, `macos-app`,
+  `macos-distribution`, `swift-package`, `swift-style`, plus the Apple app
+  wrappers (`apple-notes`, `apple-reminders`, `imessage`, `findmy`).
+- **Engineering:** the `kernel-dev-*` procedures (api, auth, build, database,
+  docker, react, react-native, typescript), `kernel-audit-*`, `code-cleanup`,
+  `github`, `delegate-coding-agents`, `test-driven-development`, `react-doctor`,
+  `dependabot-batch`, `agent-knowledge-loops`, `llm-structured-extraction`,
+  `project-quality-gates`, `kernel-ops-ship`, and the standalone debugging/
+  review/release procedures.
+- **Design:** `kernel-design`, `animation`, `brand-asset-sourcing`,
+  `web-designs`, `tailwind-cdn-static-page`, `claude-design`, `design-md`,
+  `architecture-diagram`.
+- **Security:** `kernel-audit-security`, `kernel-audit-integration-security`,
+  `security-guidance`, `securability-engineering`,
+  `prd-securability-enhancement`.
+- **Writing:** `write-docs`, `essay`, `copy`, `phrase-audit`, `workshop-design`
+  — documents, PRDs, essays, interface and marketing copy, workshops, corpus
+  work. All writing lives in these skills.
+- **Studio production:** `generate-image`, `generate-video`, `generate-podcast`,
+  `universe`, `upscale-image`, `image-transparent`, `film-production`,
+  `programmatic-video`, `project-operations` — thin wrappers over the
+  installable `studio` CLI in `runtime/` (see below).
+- **Computer:** `computer-workflows` (macOS cleanup just toolbox),
+  `disk-space-recovery`, `file-organization`, `macos-complete-uninstall`.
+- **Standing packages:** `ponti-principles` (engineering preferences),
+  `ship-ios` (executable iOS release integration), `studio-dev` (executable
+  repository setup and shared development conventions), and the project
+  tools (notion, google-workspace, maps, research, office formats, …).
 
 ## Take it home
 
@@ -29,10 +46,10 @@ Everything:
 npx skills add ponti-studios/kernel --all -g --yes
 ```
 
-Just the writing package:
+Just one skill:
 
 ```sh
-npx skills add ponti-studios/kernel --skill writing-workflows -g --yes
+npx skills add ponti-studios/kernel --skill essay -g --yes
 ```
 
 Projects with their own release pipeline can pin the helper packages:
@@ -47,26 +64,30 @@ staleness.
 
 ## How it works
 
-`SKILL.md` is the index: it points you to the right procedure under
-`references/`. Each procedure keeps its scripts and resources beside `WORKFLOW.md`,
-with paths relative to its own folder. A package never depends on personal files
-or a particular machine layout.
+Each skill is flat: `SKILL.md` at its root, with any scripts and resources
+beside it under `scripts/`, `references/`, `templates/` or `assets/`, paths
+relative to its own folder. A skill never depends on personal files or a
+particular machine layout, and never links into another skill's package —
+cross-references name the other skill instead.
 
-All writing lives in writing-workflows. Studio production consumes approved text
-and sends text revisions back to writing-workflows.
+All writing lives in the writing skills (`write-docs`, `essay`, `copy`,
+`phrase-audit`, `workshop-design`). Studio production consumes approved text
+and sends text revisions back to them.
 
-Shared Studio starter lives in `runtime/` — the only copy of the shared code.
-The studio procedures import it by repo-relative path; skill packages carry
-no bundled runtime copies.
+The `studio` CLI lives in `runtime/` — an installable package (`package.json`,
+`bin`) and the only copy of the generation code. The studio production skills
+are thin wrappers that invoke `studio ...` commands; media generation does
+not live in the skills.
 
 ## Previous catalog
 
-This is a breaking change from 60 specialist skills to ten packages.
-[The migration map](docs/refactor-map.json) shows where every old skill went.
-Existing installations require an explicit migration; an ordinary update of an
-old name must not be assumed to install its replacement. Review installed-only
-changes before removing old packages, install the replacement, then remove old
-entries through the installer so agent links are handled too.
+This is a breaking change from ten router packages to flat skills (itself a
+break from 60 specialist skills). [The migration map](docs/refactor-map.json)
+shows where every old router, procedure and merged skill went. Existing
+installations require an explicit migration; an ordinary update of an old
+name must not be assumed to install its replacement. Review installed-only
+changes before removing old packages, install the replacements, then remove
+old entries through the installer so agent links are handled too.
 
 ## House rules
 

@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [observability, logging, opentelemetry, apm, node, sveltekit]
-    related_skills: [studio-workflows, kernel-ops-ship, studio-dashboard]
+    related_skills: [kernel-ops-ship, studio-dashboard]
 ---
 
 # Node service observability

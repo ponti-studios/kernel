@@ -12,7 +12,7 @@ applies_to: []
 
 # Studio Documentation System
 
-> **Boundary with essay:** this reference owns WHAT documentation must exist and where (structure, naming, one-home-per-fact). writing-workflows owns HOW to write a document once you know it is needed (choosing shapes, filling content). Structure questions come here; writing-craft questions go there.
+> **Boundary with essay:** this reference owns WHAT documentation must exist and where (structure, naming, one-home-per-fact). the `write-docs` skill owns HOW to write a document once you know it is needed (choosing shapes, filling content). Structure questions come here; writing-craft questions go there.
 
 This is the canonical rule set for structuring documentation. Its two goals, in order:
 

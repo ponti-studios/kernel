@@ -56,7 +56,7 @@ for projects that use those conventions.
 - [Marketing](references/marketing.md): positioning and marketing artifacts.
 - Write PRDs with Write Docs (`../write-docs/references/prd.md`).
 
-Project lifecycle and operational changes use studio-workflows. Writing an
+Project lifecycle and operational changes use the `project-operations` skill. Writing an
 artifact does not authorize sending an email, posting marketing copy or
 changing lifecycle state.
 

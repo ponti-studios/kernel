@@ -87,9 +87,9 @@ of truth.
 
 ### Copy Rules
 
-Writing rules live in writing-workflows (copy procedure). Draft and
+Writing rules live in the `copy` skill. Draft and
 revise text there; the points below are the design-side checks a layout must
-leave room for, and writing-workflows wins if they ever disagree.
+leave room for, and `copy` wins if they ever disagree.
 
 - Give every string room for its longest approved version, including translation and wrapping.
 - Keep one name per action across a flow, so a control and its result use the same words.
