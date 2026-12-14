@@ -86,5 +86,6 @@
   "studio-dashboard": "node-service-observability/SKILL.md",
   "document-to-action-items": "action-items/SKILL.md",
   "meeting-action-items": "action-items/SKILL.md",
-  "security-guidance": "kernel-audit-security/reviews/security-guidance.md"
+  "security-guidance": "kernel-audit-security/reviews/security-guidance.md",
+  "dogfood": "dogfood-web/SKILL.md"
 }

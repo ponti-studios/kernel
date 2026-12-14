@@ -34,6 +34,8 @@ Enforced by tools where possible (see the end); this file holds the rest.
   inside an app (only a published library has callers to protect).
 - A comment says why (an invariant, a constraint, a surprise), never what the
   code says. Good: "The key format is shared across platforms; keep it stable."
+- In Thames, keep the `Swift:` teaching comments (project rule); they are the
+  one place a comment may explain the language.
 
 ## 2. Naming
 

@@ -1,5 +1,5 @@
 ---
-name: dogfood
+name: dogfood-web
 description: "Exploratory QA of web apps: find bugs, evidence, reports."
 version: 1.0.0
 author: Teknium (teknium1), Hermes Agent
