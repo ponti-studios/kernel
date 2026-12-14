@@ -1,6 +1,6 @@
 ---
 name: ponti-principles
-description: "Use when writing, reviewing or refactoring the user's code: the engineering laws for architecture, code shape, data and secrets, tests and dependencies."
+description: "Use when writing, reviewing or refactoring the user's code: the engineering laws for architecture, code shape, data and secrets, tests and dependencies, plus Thames-specific review and product preferences."
 license: MIT
 compatibility: Any repo. TypeScript, React Native and Swift are covered in depth; the laws carry to other stacks.
 metadata:
@@ -17,7 +17,7 @@ has had to _correct_ an agent into them — the top of a section is what agents 
 
 **The laws are code craft, not work management.** Branches, PRs, merges, deploys, tickets and voice are not
 laws here: they are detail in the references below, and operationally they live in `linear-tickets` and
-`switchyard-fleet-ops` (lives in the switchyard repo at `docs/skills/switchyard-fleet-ops`). Design has its own depth in [product-and-design.md](references/product-and-design.md).
+`switchyard-fleet-ops` (lives in the switchyard repo at `docs/skills/switchyard-fleet-ops`). Design has its own depth in [product-and-design.md](references/product-and-design.md). Thames-specific preferences (review process, design-canvas sync, product hard constraints) are in [thames-preferences.md](references/thames-preferences.md).
 
 Load this before writing code and before reviewing a file or a diff. Where a law conflicts with a framework
 default or your own habit, the law wins. A law is not always the user's literal words: one that began as an
@@ -153,8 +153,8 @@ overrules both.
 | Screens, copy, motion, errors, PRDs, design files                   | [product-and-design.md](references/product-and-design.md)           |
 | Secrets, user data, telemetry, auth, databases, APIs                | [data-and-trust.md](references/data-and-trust.md)                   |
 | Branches, commits, PRs, merges, deploys, tickets, debugging, checks | [workflow.md](references/workflow.md)                               |
-| Claims that something is missing, broken, unsupported or fixed    | [verify-before-asserting.md](references/verify-before-asserting.md) |
-| Reports, summaries and how to talk to the user                       | [communication.md](references/communication.md)                     |
+| Claims that something is missing, broken, unsupported or fixed      | [verify-before-asserting.md](references/verify-before-asserting.md) |
+| Reports, summaries and how to talk to the user                      | [communication.md](references/communication.md)                     |
 
 ## Final checklist
 
