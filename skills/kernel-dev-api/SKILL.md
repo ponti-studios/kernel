@@ -25,7 +25,7 @@ This skill owns the inbound boundary:
 - response envelope consistency
 - handoff from transport layer to service layer
 
-It does not own end-to-end subsystem tracing (kernel-audit-trace (`../kernel-audit-trace/SKILL.md`)), auth system design (kernel-dev-auth (`../kernel-dev-auth/SKILL.md`)), test strategy (kernel-dev-testing (`../kernel-dev-testing/SKILL.md`)), or general type-system rules (kernel-dev-typescript (`../kernel-dev-typescript/SKILL.md`)).
+It does not own end-to-end subsystem tracing (kernel-audit-trace (`../kernel-audit-trace/SKILL.md`)), auth system design (kernel-dev-auth (`../kernel-dev-auth/SKILL.md`)), test strategy (test-driven-development (`../test-driven-development/SKILL.md`)), or general type-system rules (kernel-dev-typescript (`../kernel-dev-typescript/SKILL.md`)).
 
 ## Design Principles
 

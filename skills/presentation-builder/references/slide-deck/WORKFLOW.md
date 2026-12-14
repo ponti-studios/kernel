@@ -17,7 +17,7 @@ Concrete `AskUserQuestion` references below are examples — substitute the loca
 The skill uses one image-generation flow: **generate-image**. Its CLI receives the slide prompt, output path, and 16:9 aspect ratio. It reads `$SLIDE_PROMPT_FILE` (never writes it), writes `$SLIDE_OUTPUT`, and `$SLIDE_NUMBER` is available for logging.
 
   ```bash
-  --command '<generate-image>/scripts/generate-image.sh --prompt "@$SLIDE_PROMPT_FILE" --out "$SLIDE_OUTPUT" --aspect "$SLIDE_ASPECT" --format png'
+  --command 'studio image --prompt "@$SLIDE_PROMPT_FILE" --out "$SLIDE_OUTPUT" --aspect "$SLIDE_ASPECT" --format png'
   ```
 
 If generate-image is unavailable, report that dependency and stop before generation. Do not select another image CLI.

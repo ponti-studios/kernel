@@ -19,7 +19,7 @@ metadata:
         shaders,
         animation,
       ]
-    related_skills: [ascii-video, video-math-animation, excalidraw]
+    related_skills: [ascii-video, video-math-animation]
 ---
 
 # p5.js Production Pipeline

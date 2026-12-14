@@ -29,7 +29,7 @@ Do not invent a new pipeline if the repo already has one. Read `package.json`, w
 If a failure is clearly domain-specific, keep ownership of the pipeline run but use the narrower skill for the fix:
 
 - kernel-dev-typescript (`../kernel-dev-typescript/SKILL.md`) for type-system issues
-- kernel-dev-testing (`../kernel-dev-testing/SKILL.md`) for test design, flaky tests, or coverage questions
+- test-driven-development (`../test-driven-development/SKILL.md`) for test design, flaky tests, or coverage questions
 - kernel-dev-react (`../kernel-dev-react/SKILL.md`) / kernel-dev-react-native (`../kernel-dev-react-native/SKILL.md`) for UI-layer failures
 - kernel-dev-database (`../kernel-dev-database/SKILL.md`) for migration or schema failures
 

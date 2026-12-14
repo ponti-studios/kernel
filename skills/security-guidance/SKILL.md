@@ -27,4 +27,4 @@ If the dataset files cannot be read, report that the reference index failed to l
 
 ## Reference Index
 
-The index is the dataset itself: every `../../data/asvs/V*.md` file carries `title`, `when_to_use`, `threats` and `summary` frontmatter (format in `../kernel-audit-security/data/asvs/README.md`). Scan the triggers with `grep -A12 '^when_to_use:' ../../data/asvs/V*.md`, then read the matched files in full.
+The index is the dataset itself: every `../kernel-audit-security/data/asvs/V*.md` file carries `title`, `when_to_use`, `threats` and `summary` frontmatter (format in `../kernel-audit-security/data/asvs/README.md`). Scan the triggers with `grep -A12 '^when_to_use:' ../kernel-audit-security/data/asvs/V*.md`, then read the matched files in full.

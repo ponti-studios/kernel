@@ -8,7 +8,7 @@ platforms: [linux, macos]
 metadata:
   hermes:
     tags: [refactor, deletion, monorepo, migration]
-    related_skills: [code-cleanup, docs-curation, kernel-git-commit]
+    related_skills: [code-cleanup, docs-curation, github]
 ---
 
 # Removing a subsystem

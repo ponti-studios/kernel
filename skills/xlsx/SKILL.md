@@ -9,7 +9,7 @@ metadata:
   hermes:
     tags: [excel, spreadsheet, xlsx, csv, openpyxl, productivity]
     category: productivity
-    related_skills: [docx, pdf, powerpoint]
+    related_skills: [docx, pdf, presentation-builder]
 ---
 
 # Xlsx Skill

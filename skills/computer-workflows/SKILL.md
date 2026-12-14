@@ -17,7 +17,7 @@ just --justfile <this-skill-dir>/justfile install   # puts `computer-workflows` 
 computer-workflows inventory ExampleApp
 ```
 
-`just` is required. Recipes run from this skill's folder
+`just` is required, as is `mac-kit` — the toolbox CLI from `~/Developer/toolbox/apps/mac-kit` (on this machine resolved via a mise shim; install it from that repo on a fresh machine). Recipes run from this skill's folder
 (`just <recipe> ...`) or through the installed `computer-workflows` command.
 
 ## Recipes

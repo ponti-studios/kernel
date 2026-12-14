@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [design, design-system, tokens, ui, accessibility, wcag, tailwind, dtcg, google]
-    related_skills: [kernel-design, claude-design, excalidraw, architecture-diagram]
+    related_skills: [kernel-design, claude-design, architecture-diagram]
 ---
 
 # DESIGN.md Skill

@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [docs, documentation, cleanup, links, adr]
-    related_skills: [code-cleanup, kernel-git-commit, project-operations]
+    related_skills: [code-cleanup, github, project-operations]
 ---
 
 # Pruning a repo's docs

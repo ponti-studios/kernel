@@ -13,7 +13,6 @@ import re
 import sys
 from pathlib import Path
 
-
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
 MANIFEST = ROOT / "skills.sh.json"
@@ -61,6 +60,35 @@ def frontmatter_contract(values: dict[str, str]) -> list[str]:
         errors.append("'description' must be at most 1024 characters")
 
     return errors
+
+
+def related_skill_names(text: str) -> list[str]:
+    """Names declared in any `related_skills:` frontmatter list (inline or block)."""
+    if not text.startswith("---"):
+        return []
+    try:
+        head = text.split("---", 2)[1]
+    except IndexError:
+        return []
+    names: list[str] = []
+    lines = head.splitlines()
+    for i, line in enumerate(lines):
+        match = re.match(r"\s*related_skills:\s*(.*)$", line)
+        if not match:
+            continue
+        rest = match.group(1).strip()
+        if rest.startswith("["):
+            names += [x.strip().strip("\"'") for x in rest.strip("[]").split(",") if x.strip()]
+        elif rest:
+            names.append(rest.strip("\"'"))
+        else:
+            for nxt in lines[i + 1:]:
+                item = re.match(r"\s*-\s*(\S+)", nxt)
+                if item:
+                    names.append(item.group(1).strip("\"'"))
+                elif nxt.strip():
+                    break
+    return names
 
 
 def authored_files(root: Path):
@@ -212,6 +240,9 @@ def main(argv: list[str] | None = None) -> int:
         if declared in seen_names:
             errors.append(f"duplicate skill name: {declared}")
         seen_names.add(declared)
+        for related in related_skill_names(entrypoint.read_text(encoding="utf-8")):
+            if related not in installable:
+                errors.append(f"{entrypoint.relative_to(ROOT)}: unknown related skill '{related}'")
         errors.extend(local_link_errors(entrypoint))
         errors.extend(code_path_errors(entrypoint))
         for markdown in (p for p in authored_files(skill_dir) if p.suffix == ".md"):
