@@ -32,7 +32,7 @@ Use the vendored specialist skills under `reviews/` with their procedures under 
 - [WORKFLOW.md](reviews/iac-security-review/WORKFLOW.md) — Terraform, Kubernetes, CloudFormation
 - [WORKFLOW.md](reviews/sca-audit/WORKFLOW.md) — CVEs, unmaintained packages, lockfiles
 - [WORKFLOW.md](reviews/secrets-scan/WORKFLOW.md) — source and Git history credential exposure
-- `security-guidance` skill (`../security-guidance/SKILL.md`) — ASVS-grounded guidance while writing new code
+- [security-guidance.md](reviews/security-guidance.md) — ASVS-grounded guidance while writing new code
 - `prd-securability-enhancement` skill (`../prd-securability-enhancement/SKILL.md`) — embed ASVS/FIASSE coverage in PRDs and specs
 - `securability-engineering` skill (`../securability-engineering/SKILL.md`) — generate hardened, securable code
 - [WORKFLOW.md](reviews/securability-engineering-review/WORKFLOW.md) — SSEM scorecard for existing code

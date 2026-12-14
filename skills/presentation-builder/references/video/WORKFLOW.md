@@ -150,3 +150,5 @@ of the generated audio (not from the TTS). For a TTS that returns word timings
 natively (OpenAI TTS, ElevenLabs, Google Cloud TTS), use the same seam.
 
 Full provider source: `references/openrouter-tts.md`. Working implementation: `scripts/openrouter_tts.py` beside this file.
+
+See also: [programmatic-video.md](../programmatic-video.md) — choosing a renderer (Pillow + ffmpeg vs Remotion) and frame-sequence mechanics.

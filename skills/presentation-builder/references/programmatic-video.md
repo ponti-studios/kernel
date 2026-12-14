@@ -1,9 +1,3 @@
----
-name: programmatic-video
-description: "Render an approved short script or storyboard as a video. Drafting or revising."
-license: MIT
----
-
 # Programmatic explainer video
 
 Render an approved short script or storyboard as a video. Drafting or revising
@@ -34,7 +28,7 @@ arbitrary scene count. Check scaling, legibility and audio synchronization.
 ## Remotion composition
 
 Use one sequence per slide, with media placed in the project's served assets.
-The reference [composition](references/remotion-composition.tsx) illustrates the
+The reference [composition](video/remotion-composition.tsx) illustrates the
 shape; adapt it to the installed Remotion version. Compute each sequence's frame
 count from its measured audio duration and accumulate those frame counts for
 start offsets. Round consistently so slides neither overlap nor leave gaps.

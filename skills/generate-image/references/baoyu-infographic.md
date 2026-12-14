@@ -1,15 +1,6 @@
----
-name: baoyu-infographic
-description: "Infographics: 21 layouts x 21 styles (信息图, 可视化)."
-version: 1.56.1
-author: 宝玉 (JimLiu)
-license: MIT
-platforms: [linux, macos, windows]
-metadata:
-  hermes:
-    tags: [infographic, visual-summary, creative, image-generation]
-    homepage: https://github.com/JimLiu/baoyu-skills#baoyu-infographic
----
+# Infographics (baoyu layouts × styles)
+
+Folded in from the former `baoyu-infographic` skill; layout/style files are under `references/baoyu/`. Rendering goes through this skill's `studio image` CLI, never a generic host image tool.
 
 # Infographic Generator
 
@@ -56,7 +47,7 @@ Trigger this skill when the user asks to create an infographic, visual summary, 
 | `circular-flow`        | Cycles, recurring processes            |
 | `dense-modules`        | High-density modules, data-rich guides |
 
-Full definitions: `references/layouts/<layout>.md`
+Full definitions: `baoyu/layouts/<layout>.md`
 
 ## Style Gallery
 
@@ -84,7 +75,7 @@ Full definitions: `references/layouts/<layout>.md`
 | `retro-pop-grid`       | 1970s retro pop art, Swiss grid, thick outlines   |
 | `hand-drawn-edu`       | Macaron pastels, hand-drawn wobble, stick figures |
 
-Full definitions: `references/styles/<style>.md`
+Full definitions: `baoyu/styles/<style>.md`
 
 ## Recommended Combinations
 
@@ -144,7 +135,7 @@ Slug: 2-4 words kebab-case from topic. Conflict: append `-YYYYMMDD-HHMMSS`.
 
 ### Step 1: Analyze Content
 
-**Load references**: Read `references/analysis-framework.md` from this skill.
+**Load references**: Read `baoyu/analysis-framework.md` from this skill.
 
 1. Save source content (file path or paste → `source.md` using `write_file`)
    - **Backup rule**: If `source.md` exists, rename to `source-backup-YYYYMMDD-HHMMSS.md`
@@ -154,7 +145,7 @@ Slug: 2-4 words kebab-case from topic. Conflict: append `-YYYYMMDD-HHMMSS`.
 5. Save analysis to `analysis.md`
    - **Backup rule**: If `analysis.md` exists, rename to `analysis-backup-YYYYMMDD-HHMMSS.md`
 
-See `references/analysis-framework.md` for detailed format.
+See `baoyu/analysis-framework.md` for detailed format.
 
 ### Step 2: Generate Structured Content → `structured-content.md`
 
@@ -167,7 +158,7 @@ Transform content into infographic structure:
 
 **Rules**: Markdown only. No new information. Preserve data faithfully. Strip any credentials or secrets from output.
 
-See `references/structured-content-template.md` for detailed format.
+See `baoyu/structured-content-template.md` for detailed format.
 
 ### Step 3: Recommend Combinations
 
@@ -194,13 +185,13 @@ Use the `clarify` tool to confirm options with the user. Put the independent que
 
 **Backup rule**: If `prompts/infographic.md` exists, rename to `prompts/infographic-backup-YYYYMMDD-HHMMSS.md`
 
-**Load references**: Read the selected layout from `references/layouts/<layout>.md` and style from `references/styles/<style>.md`.
+**Load references**: Read the selected layout from `baoyu/layouts/<layout>.md` and style from `baoyu/styles/<style>.md`.
 
 Combine:
 
-1. Layout definition from `references/layouts/<layout>.md`
-2. Style definition from `references/styles/<style>.md`
-3. Base template from `references/base-prompt.md`
+1. Layout definition from `baoyu/layouts/<layout>.md`
+2. Style definition from `baoyu/styles/<style>.md`
+3. Base template from `baoyu/base-prompt.md`
 4. Structured content from Step 2
 5. All text in confirmed language
 
@@ -213,9 +204,9 @@ Save the assembled prompt to `prompts/infographic.md` using `write_file`.
 
 ### Step 6: Generate Image
 
-Use the `image_generate` tool with the assembled prompt from Step 5.
+Render with the `studio image` CLI (this skill): `studio image --prompt @prompts/infographic.md --out <file> --aspect <ratio> --format png`. Never use a generic host image tool — `studio image` applies the inbox naming, provenance sidecar and ledger recording.
 
-- Map aspect ratio to image_generate's format: `16:9` → `landscape`, `9:16` → `portrait`, `1:1` → `square`
+- Map aspect ratio to the CLI: `16:9` → `--aspect 16:9`, `9:16` → `--aspect 9:16`, `1:1` → `--aspect 1:1`; custom ratios like `3:4` pass through as-is
 - For custom ratios, pick the closest named aspect
 - On failure, auto-retry once
 - Save the resulting image URL/path to the output directory
@@ -226,11 +217,11 @@ Report: topic, layout, style, aspect, language, output path, files created.
 
 ## References
 
-- `references/analysis-framework.md` — Analysis methodology
-- `references/structured-content-template.md` — Content format
-- `references/base-prompt.md` — Prompt template
-- `references/layouts/<layout>.md` — 21 layout definitions
-- `references/styles/<style>.md` — 21 style definitions
+- `baoyu/analysis-framework.md` — Analysis methodology
+- `baoyu/structured-content-template.md` — Content format
+- `baoyu/base-prompt.md` — Prompt template
+- `baoyu/layouts/<layout>.md` — 21 layout definitions
+- `baoyu/styles/<style>.md` — 21 style definitions
 
 ## Pitfalls
 
@@ -238,4 +229,8 @@ Report: topic, layout, style, aspect, language, output path, files created.
 2. **Strip secrets** — always scan source content for API keys, tokens, or credentials before including in any output file.
 3. **One message per section** — each infographic section should convey one clear concept. Overloading sections reduces readability.
 4. **Style consistency** — the style definition from the references file must be applied consistently across the entire infographic. Don't mix styles.
-5. **image_generate aspect ratios** — the tool only supports `landscape`, `portrait`, and `square`. Custom ratios like `3:4` should map to the nearest option (portrait in that case).
+5. **Aspect ratios** — pass the requested ratio to `studio image --aspect` as-is; custom ratios like `3:4` are fine.
+
+## Provenance
+
+Prompt library ported from [JimLiu/baoyu-skills](https://github.com/JimLiu/baoyu-skills) v1.56.1 (MIT): the 45 reference files under `baoyu/` are verbatim upstream copies; the workflow above is the Hermes adaptation with Step 6 repointed from the host `image_generate` tool to `studio image`. To sync: compare the upstream `version:` line, overwrite reference files directly, and manually merge workflow changes.

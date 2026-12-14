@@ -1,9 +1,3 @@
----
-name: tailwind-cdn-static-page
-description: "Use for the mechanics of a no-build, single-file page: Tailwind Play CDN, import maps, local checks."
-license: MIT
----
-
 # Single-File HTML Page with Tailwind CDN and CDN-Loaded Dependencies
 
 ## When to use

@@ -737,3 +737,7 @@ You are running in CLI/API mode, not hosted Claude Design. Ignore references to 
 - When the user says "that's so lazy" or shows a dashboard reference, they want visual richness — sidebar navigation, stat cards, grid layouts, syntax-highlighted code previews. Do not produce text-heavy pages with just headings and paragraphs. A Monitor surface (dashboard, status page, test index) needs density and glanceable hierarchy, not a centered hero and three feature cards.
 - For dashboard layouts, load the `web-designs` procedure and read its dashboard-patterns reference for the Vercel design system dashboard patterns (sidebar + main, stats grid, test card grid, code previews, responsive breakpoints).
 - When documenting API responses or test results, replace placeholder comments like `// Returns: ...` with exact JSON objects showing the full response structure. Placeholders force the reader to guess the shape; exact objects make the documentation self-contained.
+
+## Folded reference
+
+- [tailwind-cdn-static-page.md](references/tailwind-cdn-static-page.md) — mechanics of a no-build, single-file Tailwind CDN page (folded in from the former `tailwind-cdn-static-page` skill); this skill owns the design process, that file owns the CDN/import-map mechanics.

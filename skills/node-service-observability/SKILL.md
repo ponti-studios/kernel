@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [observability, logging, opentelemetry, apm, node, sveltekit]
-    related_skills: [kernel-ops-ship, studio-dashboard]
+    related_skills: [kernel-ops-ship]
 ---
 
 # Node service observability
@@ -172,6 +172,23 @@ number of log files. Rules that decide whether it works:
   nobody can enforce.
 
 ## Pitfalls
+
+- **One green route is not a working app.** Check two routes that read different stores before
+  concluding a boot is healthy.
+- **Relative hrefs resolve one level too high** on routes served without a trailing slash
+  (`trailingSlash: 'never'`): `href="outputs?tab=essay"` becomes `/projects/outputs?…` → 404.
+  Build links from the id, and request every `?tab=` value a user has never clicked.
+- **`200` proves the route exists, not that the page is right.** Assert on counts, on painted
+  values (`getComputedStyle`, not class attributes), and on hrefs extracted from the HTML.
+- **Prove a write path with the cheapest real call**, not by mutating the user's data; prove an
+  unreachable read branch by temporarily forcing the `load` value, then restoring it and
+  re-verifying.
+- **A gate that flips state must hand over to the next choice.** A button that only recolours a
+  status pill reads as "nothing happened" even when the server did the work.
+- **Derive status from data, never from page copy**, and never compare a derived count to a
+  literal — a five-item list can never equal seven, so the step silently never completes.
+- **A UI that claims provenance must persist it server-side.** Client-state-only pins forget
+  their source on reload.
 
 - **A tracer that throws must not take the request with it.** No-op when absent, `try/catch` when
   present, and never `await` telemetry on the request path.

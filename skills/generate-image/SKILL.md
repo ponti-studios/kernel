@@ -124,6 +124,10 @@ Scene-based video keyframes are orchestrated by
 generate-video (`../generate-video/SKILL.md`); this skill owns generic still
 generation and reference handling.
 
+For infographics (21 layouts × 21 styles), see
+[baoyu-infographic.md](references/baoyu-infographic.md) — prompt library under
+`references/baoyu/`, rendered through this skill's `studio image`.
+
 ## Pitfalls
 
 - Asking for `webp` and getting `png` is normal, not a failure. The script

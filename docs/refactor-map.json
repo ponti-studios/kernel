@@ -43,7 +43,7 @@
   "plan-to-tasks": "write-docs/references/plan-to-tasks.md",
   "ponti-principles": "ponti-principles/SKILL.md",
   "pr-comments": "github/references/pr-comment-triage.md",
-  "programmatic-video": "programmatic-video/SKILL.md",
+  "programmatic-video": "presentation-builder/references/programmatic-video.md",
   "project-operations": "project-operations/SKILL.md",
   "project-quality-gates": "project-quality-gates/SKILL.md",
   "react-doctor": "react-doctor/SKILL.md",
@@ -65,7 +65,7 @@
   "studio-video": "docs/STUDIO.md",
   "swift-package-multiplatform-verification": "swift-package/SKILL.md",
   "swift-style": "swift-style/SKILL.md",
-  "tailwind-cdn-static-page": "tailwind-cdn-static-page/SKILL.md",
+  "tailwind-cdn-static-page": "claude-design/references/tailwind-cdn-static-page.md",
   "tower-bridge": "presentation-builder/references/video/WORKFLOW.md",
   "tower-bridge-tb": "presentation-builder/references/video/WORKFLOW.md",
   "universe": "universe/SKILL.md",
@@ -81,5 +81,10 @@
   "code-cleanup": "code-cleanup/SKILL.md",
   "claude-code": "delegate-coding-agents/SKILL.md",
   "codex": "delegate-coding-agents/SKILL.md",
-  "opencode": "delegate-coding-agents/SKILL.md"
+  "opencode": "delegate-coding-agents/SKILL.md",
+  "baoyu-infographic": "generate-image/references/baoyu-infographic.md",
+  "studio-dashboard": "node-service-observability/SKILL.md",
+  "document-to-action-items": "action-items/SKILL.md",
+  "meeting-action-items": "action-items/SKILL.md",
+  "security-guidance": "kernel-audit-security/reviews/security-guidance.md"
 }
