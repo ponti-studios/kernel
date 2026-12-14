@@ -84,7 +84,7 @@ Now native side always receives exactly 3 children.
 
 ## Debugging View Hierarchy
 
-![View Hierarchy Flattening](images/view-hierarchy-flattening.png)
+Screenshot “View Hierarchy Flattening” — `docs/assets/kernel-dev-react-native/view-hierarchy-flattening.png`
 
 Use native debugging tools to see the actual view hierarchy:
 

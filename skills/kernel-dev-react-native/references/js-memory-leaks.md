@@ -65,7 +65,7 @@ useEffect(() => {
 
 ### 4. Investigate Leaking Objects
 
-![Memory Heap Snapshot](images/memory-heap-snapshot.png)
+Screenshot “Memory Heap Snapshot” — `docs/assets/kernel-dev-react-native/memory-heap-snapshot.png`
 
 The Memory tab shows:
 

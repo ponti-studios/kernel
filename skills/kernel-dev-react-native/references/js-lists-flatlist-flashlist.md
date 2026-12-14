@@ -47,7 +47,7 @@ Replace ScrollView with FlatList or FlashList for performant large list renderin
 
 ### 1. Identify the Problem
 
-![FPS Drop Graph](images/fps-drop-graph.png)
+Screenshot “FPS Drop Graph” — `docs/assets/kernel-dev-react-native/fps-drop-graph.png`
 
 The FPS graph shows a severe performance problem during list rendering:
 

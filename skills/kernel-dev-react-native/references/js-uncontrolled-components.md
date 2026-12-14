@@ -36,7 +36,7 @@ Fix TextInput synchronization and flickering issues by using uncontrolled compon
 
 ## Problem Description
 
-![Controlled TextInput Ping-Pong Communication](images/controlled-textinput-pingpong.png)
+Screenshot “Controlled TextInput Ping-Pong Communication” — `docs/assets/kernel-dev-react-native/controlled-textinput-pingpong.png`
 
 The diagram shows what happens when typing "TEST" with a controlled `TextInput`:
 

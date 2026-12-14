@@ -146,7 +146,7 @@ Upload IPA, APK, or AAB through their web interface or CI integration.
 
 ### Features
 
-![Emerge Tools X-Ray for iOS](images/emerge-xray-ios.png)
+Screenshot “Emerge Tools X-Ray for iOS” — `docs/assets/kernel-dev-react-native/emerge-xray-ios.png`
 
 - **X-Ray**: Treemap visualization (like source-map-explorer for binaries)
   - Shows Frameworks (hermes.framework), Mach-O sections (TEXT, DATA), etc.

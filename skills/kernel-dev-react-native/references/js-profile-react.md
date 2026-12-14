@@ -61,7 +61,7 @@ Identify unnecessary re-renders and performance bottlenecks in React Native apps
 
 ### 4. Analyze the Flame Graph
 
-![React DevTools Flamegraph](images/devtools-flamegraph.png)
+Screenshot “React DevTools Flamegraph” — `docs/assets/kernel-dev-react-native/devtools-flamegraph.png`
 
 The flame graph shows component render hierarchy with timing:
 

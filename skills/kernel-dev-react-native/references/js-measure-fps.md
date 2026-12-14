@@ -60,7 +60,7 @@ flashlight measure
 
 > Android only. Provides detailed reports and JSON export.
 
-![Flashlight FlatList vs FlashList Comparison](images/flashlight-flatlist-vs-flashlist.png)
+Screenshot “Flashlight FlatList vs FlashList Comparison” — `docs/assets/kernel-dev-react-native/flashlight-flatlist-vs-flashlist.png`
 
 Flashlight shows comparative performance data:
 
