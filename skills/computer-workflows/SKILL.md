@@ -1,6 +1,6 @@
 ---
 name: computer-workflows
-description: macOS cleanup toolbox — the installable `computer-workflows` just command: disk and uninstall inventory, Xcode cache cleanup, Full Disk Access and login-item (BTM) inspection and removal, and post-removal verification. Companion procedure skills: disk-space-recovery, macos-complete-uninstall, file-organization.
+description: "macOS cleanup toolbox — the installable `computer-workflows` just command: disk and uninstall inventory, Xcode cache cleanup, Full Disk Access and login-item (BTM) inspection and removal, and post-removal verification. Companion procedure skills: disk-space-recovery, macos-complete-uninstall, file-organization."
 license: MIT
 ---
 

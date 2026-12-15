@@ -1,6 +1,6 @@
 ---
 name: wide-research
-description: Bulk lookup across many independent inputs with one normalized result set and coverage reported: latest versions, licenses, prices, specs. Use for high-volume screening where every input yields the same fields; not for single-item tasks or dependent subtasks.
+description: "Bulk lookup across many independent inputs with one normalized result set and coverage reported: latest versions, licenses, prices, specs. Use for high-volume screening where every input yields the same fields; not for single-item tasks or dependent subtasks."
 license: MIT
 ---
 
