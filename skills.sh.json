@@ -36,6 +36,7 @@
         "project-quality-gates",
         "kernel-ops-ship",
         "agent-knowledge-loops",
+        "agent-sdlc-audit",
         "llm-structured-extraction",
         "presentation-builder",
         "kernel-audit-security",

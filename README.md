@@ -1,6 +1,6 @@
 # Kernel
 
-Agent skills from Ponti Studios. 123 flat skills, one repo — each skill is a
+Agent skills from Ponti Studios. 117 flat skills, one repo — each skill is a
 single self-contained package that loads only when needed. There are no
 router indirection layers: what you install is exactly the procedure you get.
 
@@ -15,7 +15,8 @@ skills below when that is all you need.
 - **Engineering:** the `kernel-dev-*` procedures (api, auth, build, database,
   docker, react, react-native, typescript), `kernel-audit-*`, `code-cleanup`,
   `github`, `delegate-coding-agents`, `test-driven-development`, `react-doctor`,
-  `dependabot-batch`, `agent-knowledge-loops`, `llm-structured-extraction`,
+  `dependabot-batch`, `agent-knowledge-loops`, `agent-sdlc-audit`,
+  `llm-structured-extraction`,
   `project-quality-gates`, `kernel-ops-ship`, and the standalone debugging/
   review/release procedures.
 - **Design:** `kernel-design`, `animation`, `brand-asset-sourcing`,
