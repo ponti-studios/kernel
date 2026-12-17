@@ -1,14 +1,14 @@
 ---
 name: subsystem-removal
-description: "Use when deleting a whole subsystem from a codebase."
+description: "Use when deleting or removing a whole subsystem or package from a codebase."
 version: 1.0.0
-author: Charles Ponti, Hermes Agent
+author: Hermes Agent
 license: MIT
 platforms: [linux, macos]
 metadata:
   hermes:
     tags: [refactor, deletion, monorepo, migration]
-    related_skills: [kernel-clean-code, docs-curation, kernel-git-commit]
+    related_skills: [code-cleanup, docs-curation, github]
 ---
 
 # Removing a subsystem

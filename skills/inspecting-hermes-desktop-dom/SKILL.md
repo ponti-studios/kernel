@@ -8,7 +8,7 @@ platforms: [linux, macos, windows]
 metadata:
   hermes:
     tags: [desktop, electron, cdp, dom, ui-verification, self-inspection]
-    related_skills: [node-inspect-debugger, systematic-debugging, dogfood]
+    related_skills: [node-inspect-debugger, systematic-debugging, dogfood-web]
 ---
 
 # Inspecting the live Hermes desktop DOM
@@ -70,7 +70,7 @@ their state. Launch your own isolated instance instead (below).
 
 ```bash
 cd apps/desktop
-node scripts/eval.mjs "document.querySelectorAll('[data-slot]').length"
+node ./scripts/eval.mjs "document.querySelectorAll('[data-slot]').length"
 ```
 
 For multi-step work use the shared client — it has target discovery and
@@ -87,7 +87,7 @@ const out = await cdp.eval(`JSON.stringify({
 cdp.close();
 ```
 
-`SELECTORS` in `scripts/perf/lib/cdp.mjs` holds the stable `data-slot` hooks
+`SELECTORS` in `apps/desktop/scripts/perf/lib/cdp.mjs` holds the stable `data-slot` hooks
 (composer, thread viewport, assistant message, turn pair, profile rail). Prefer
 them over inventing a `querySelector` — they are updated as a unit when
 components move.

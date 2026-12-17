@@ -19,7 +19,7 @@ metadata:
         shaders,
         animation,
       ]
-    related_skills: [ascii-video, manim-video, excalidraw]
+    related_skills: [ascii-video, video-math-animation]
 ---
 
 # p5.js Production Pipeline
@@ -31,6 +31,12 @@ Use when users request: p5.js sketches, creative coding, generative art, interac
 ## What's inside
 
 Production pipeline for interactive and generative visual art using p5.js. Creates browser-based sketches, generative art, data visualizations, interactive experiences, 3D scenes, audio-reactive visuals, and motion graphics — exported as HTML, PNG, GIF, MP4, or SVG. Covers: 2D/3D rendering, noise and particle systems, flow fields, shaders (GLSL), pixel manipulation, kinetic typography, WebGL scenes, audio analysis, mouse/keyboard interaction, and headless high-res export.
+
+## Budgets
+
+- **Export wall-clock:** headless frame capture runs at redraw pace, not instant — a 30s @ 30fps export is 900 frames and takes minutes, not seconds. Preview with a 2s export before committing to a long one.
+- **Timeouts:** give ≥30s exports a ≥600s timeout, or use the per-clip architecture (one HTML per scene, render independently, stitch) so a failure costs one clip, not the whole video.
+- **Retries:** if a capture stalls or comes out blank twice on the same sketch, stop and report it — check `noLoop()` + `window._p5Ready` and console errors before re-exporting.
 
 ## Creative Standard
 

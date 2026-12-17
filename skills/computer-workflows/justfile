@@ -1,0 +1,70 @@
+# macOS app cleanup helpers. Install the `computer-workflows` command with:
+#   just --justfile <skill-dir>/justfile install
+# Then run commands like: computer-workflows inventory ExampleApp
+skill_dir := justfile_directory()
+
+default:
+    @just --justfile {{ justfile() }} --list
+
+# Install the command-line entry point under /usr/local/bin.
+install:
+    "{{ skill_dir }}/scripts/install.sh"
+
+# Clear Xcode caches (DerivedData, old iOS DeviceSupport). Dry run by default.
+# `just clean-xcode --yes` applies; items go to the Trash.
+# Unavailable simulators are only deleted with `--yes --include-simulators`, which is permanent.
+clean-xcode *args:
+    mac-kit clean-xcode {{ args }}
+
+# Read-only disk space inventory: home sizes, caches, build dirs, files older than 180 days.
+disk-inventory:
+    mac-kit disk-inventory
+
+# Run the evidence-based uninstall inventory for an app or binary name.
+inventory term:
+    mac-kit uninstall-inventory {{ quote(term) }}
+
+# Open Full Disk Access so entries can be reviewed.
+fda:
+    open 'x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_AllFiles'
+
+# Remove a uniquely named Full Disk Access row only; the app itself is not uninstalled.
+# Preview by default. `just fda-remove <name> --yes` applies.
+fda-remove name confirm="":
+    "{{ skill_dir }}/scripts/remove-fda-entry.sh" {{ if confirm == "--yes" { "" } else { "--dry-run" } }} {{ quote(name) }}
+
+# Remove a specific matching row after previewing duplicates; row is rechecked before removal.
+# Preview by default. `just fda-remove-row <row> <name> --yes` applies.
+fda-remove-row row name confirm="":
+    "{{ skill_dir }}/scripts/remove-fda-entry.sh" {{ if confirm == "--yes" { "" } else { "--dry-run" } }} --row {{ quote(row) }} {{ quote(name) }}
+
+# Preview matching Full Disk Access rows without changing them.
+fda-remove-preview name:
+    "{{ skill_dir }}/scripts/remove-fda-entry.sh" --dry-run {{ quote(name) }}
+
+# Open the Login Items / Allow in Background controls.
+login-items:
+    open 'x-apple.systempreferences:com.apple.LoginItems-Settings.extension'
+
+# Show matching Background Task Management records; this only inspects the registry.
+btm term:
+    #!/usr/bin/env bash
+    set -o pipefail
+    sfltool dumpbtm | grep -i -C 5 -- {{ quote(term) }} || true
+
+# Preview the exact Allow in Background item without changing it.
+btm-disable-preview name:
+    "{{ skill_dir }}/scripts/set-background-entry.sh" --dry-run {{ quote(name) }}
+
+# Turn off one exact Allow in Background item; never edits the BTM database directly.
+# Preview by default. `just btm-disable <name> --yes` applies.
+btm-disable name confirm="":
+    "{{ skill_dir }}/scripts/set-background-entry.sh" {{ if confirm == "--yes" { "" } else { "--dry-run" } }} {{ quote(name) }}
+
+# Report an app bundle's path, bundle identity, version, signature and size, or inspect a command.
+app-info target:
+    mac-kit app-info {{ quote(target) }}
+
+# Check common paths, PATH, processes, launchd and BTM for remaining traces; read-only.
+verify-removed term:
+    mac-kit verify-removed {{ quote(term) }}

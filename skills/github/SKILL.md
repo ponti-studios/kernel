@@ -1,6 +1,6 @@
 ---
 name: github
-description: "GitHub via gh CLI: PRs, issues, reviews, repos, auth."
+description: "Work GitHub end to end via the gh CLI (REST fallback): authentication, issues, the PR lifecycle (branch, commits, open, watch CI, merge), carrying an issue to a verified PR, reviewing other people's PRs with inline comments and formal verdicts, triaging incoming review comments (verify each claim, reply on the original thread, resolve only addressed threads, REST vs GraphQL ID handling), repo management, releases, and CI troubleshooting. Commit discipline included: explicit staging (never blanket add), staged diff must match the message, Conventional Commits format, validation before committing, and push/history-rewrite only within authorisation — every remote-state claim backed by a fresh gh read."
 version: 2.0.0
 author: Ben Barclay (benbarclay), Hermes Agent
 license: MIT
@@ -9,7 +9,7 @@ metadata:
   hermes:
     tags: [github, gh, git, pull-requests, issues, code-review, repos, auth, ci]
     category: software-development
-    related_skills: [codebase-inspection, requesting-code-review]
+    related_skills: [kernel-audit-review]
 ---
 
 # GitHub
@@ -29,6 +29,8 @@ starting that workflow, the body below only routes.
 | Branch, commit, open PR, watch CI, merge                                         | `references/pr-workflow.md`     |
 | Carry an ISSUE to a verified PR (full delivery loop)                             | `references/issue-to-pr.md`     |
 | Review someone's PR: diffs, inline comments, verdict                             | `references/code-review.md`     |
+| Address review feedback on your PR: verify, reply, resolve threads              | `references/pr-comment-triage.md` |
+| Commit discipline: staging, message format, validate-before-commit, pushing     | `references/commit-discipline.md` |
 | Clone/create/fork repos, remotes, releases, consolidate repos, change visibility | `references/repo-management.md` |
 
 Supporting assets: `scripts/gh-env.sh` + `scripts/git-credential-token.py`

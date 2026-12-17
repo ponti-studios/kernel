@@ -5,7 +5,7 @@
 - **Never print or commit** `.env`, `.env.*`, keys or tokens. Not in logs, PR text, chat or tests.
 - A shipped build carries no shared key. Each person signs in and gets a key of their own; the build
   script fails if it finds one. Keep real keys out of builds that do not need them.
-- Do not repeat the same warning once he has acknowledged it. (Thames: the `.env.testflight` key
+- Do not repeat the same warning once they have acknowledged it. (Thames: the `.env.testflight` key
   note is dropped. Still never print or commit the key.)
 
 ## User data
@@ -51,7 +51,7 @@
 ## Dev services
 
 - You may start local dev services (Metro, `pnpm dev`, API, workers, databases, Docker) to verify a
-  change. Confirm before asking him to run anything with `sudo`.
+  change. Confirm before asking them to run anything with `sudo`.
 - Fixed-port and proxied services differ (`localhost:4040` vs `https://api.lvh.me`); an
   unauthenticated 302 to hosted login is not a service failure.
 - A stale running process can load mismatched dependencies; restart it before blaming the code.

@@ -1,6 +1,6 @@
 ---
 name: ponti-principles
-description: "Use when writing, reviewing or refactoring Charles's code: the engineering laws for architecture, code shape, data and secrets, tests and dependencies."
+description: "Use when writing, reviewing or refactoring the user's code: the engineering laws for architecture, code shape, data and secrets, tests and dependencies, plus Thames-specific review and product preferences."
 license: MIT
 compatibility: Any repo. TypeScript, React Native and Swift are covered in depth; the laws carry to other stacks.
 metadata:
@@ -12,25 +12,25 @@ metadata:
 
 # Ponti principles
 
-How Charles wants code written, in one place. Twenty-five laws, ordered inside each section by how often he
+How the user wants code written, in one place. Twenty-six laws, ordered inside each section by how often they
 has had to _correct_ an agent into them — the top of a section is what agents most reliably get wrong.
 
 **The laws are code craft, not work management.** Branches, PRs, merges, deploys, tickets and voice are not
 laws here: they are detail in the references below, and operationally they live in `linear-tickets` and
-`switchyard-fleet-ops` (lives in the switchyard repo at `docs/skills/switchyard-fleet-ops`). Design has its own depth in [product-and-design.md](references/product-and-design.md).
+`switchyard-fleet-ops` (lives in the switchyard repo at `docs/skills/switchyard-fleet-ops`). Design has its own depth in [product-and-design.md](references/product-and-design.md). Thames-specific preferences (review process, design-canvas sync, product hard constraints) are in [thames-preferences.md](references/thames-preferences.md).
 
 Load this before writing code and before reviewing a file or a diff. Where a law conflicts with a framework
-default or your own habit, the law wins. A law is not always his literal words: one that began as an
-inference from how he reviews is marked _(inferred)_ in the reference behind it, and his next correction
+default or your own habit, the law wins. A law is not always the user's literal words: one that began as an
+inference from how the user reviews is marked _(inferred)_ in the reference behind it, and their next correction
 overrules both.
 
 ## Precedence
 
-1. What Charles says in the moment wins. Record a durable preference in the canonical source when the user asks to retain it.
+1. What the user says in the moment wins. Record a durable preference in the canonical source when the user asks to retain it.
 2. A repo's own written rules (`AGENTS.md`, `CLAUDE.md`, a repo-local skill) beat this skill where they
    conflict. They usually add to it.
 3. This skill fills every gap the repo leaves open.
-4. Charles is the product manager and architect. Never invent product behavior, navigation or
+4. The user is the product manager and architect. Never invent product behavior, navigation or
    architecture and present it as decided ([workflow.md](references/workflow.md), "Decision authority").
 
 ## The laws
@@ -130,6 +130,10 @@ overrules both.
 25. **Prove with evidence.** Logs and measurements before rebuilds; run it, test it, read it back. "Done"
     means verified — never claim a state you did not check.
 
+26. **Verify the contract before claiming absence.** A claim that something is missing, broken, unsupported or
+    fixed carries the live check behind it — schema confirmed, filters widened, a control probe, a read-back —
+    or it is reported as unverified ([verify-before-asserting.md](references/verify-before-asserting.md)).
+
 ## How to run a review
 
 1. Read the file, diff or PR in full before judging it.
@@ -149,7 +153,8 @@ overrules both.
 | Screens, copy, motion, errors, PRDs, design files                   | [product-and-design.md](references/product-and-design.md)           |
 | Secrets, user data, telemetry, auth, databases, APIs                | [data-and-trust.md](references/data-and-trust.md)                   |
 | Branches, commits, PRs, merges, deploys, tickets, debugging, checks | [workflow.md](references/workflow.md)                               |
-| Reports, summaries and how to talk to Charles                       | [communication.md](references/communication.md)                     |
+| Claims that something is missing, broken, unsupported or fixed      | [verify-before-asserting.md](references/verify-before-asserting.md) |
+| Reports, summaries and how to talk to the user                      | [communication.md](references/communication.md)                     |
 
 ## Final checklist
 
@@ -172,4 +177,5 @@ overrules both.
 - [product-and-design.md](references/product-and-design.md) — product framing, screens, copy, motion, PRDs, design laws.
 - [data-and-trust.md](references/data-and-trust.md) — secrets, personal data, telemetry, auth, databases, APIs.
 - [workflow.md](references/workflow.md) — scope, branches, commits, tickets, PRs, merges, deploys, checks.
-- [communication.md](references/communication.md) — how to talk to Charles, reports and summaries.
+- [verify-before-asserting.md](references/verify-before-asserting.md) — proving absence, breakage and fix claims against the live surface.
+- [communication.md](references/communication.md) — how to talk to the user, reports and summaries.

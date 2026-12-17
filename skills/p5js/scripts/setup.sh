@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # p5.js Skill — Dependency Verification
-# Run: bash skills/creative/p5js/scripts/setup.sh
+# Run: bash skills/p5js/scripts/setup.sh
 
 set -euo pipefail
 

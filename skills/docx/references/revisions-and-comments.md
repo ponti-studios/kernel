@@ -1,6 +1,6 @@
 # Revisions and Comments — XML details
 
-Deep reference for `docx_revisions.py` and `docx_comments.py`. Read this
+Deep reference for `officekit docx docx_revisions` and `officekit docx docx_comments`. Read this
 when you need to reason about the raw WordprocessingML, extend the
 scripts, or debug an unusual document. Everyday use only needs SKILL.md.
 
@@ -40,7 +40,7 @@ Key facts the script relies on:
   session may produce several elements. `accept`/`reject --id` acts on
   exactly the element(s) carrying that id.
 
-Not handled by the script (detected by `docx_read.py --revisions` but
+Not handled by the script (detected by `officekit docx docx_read --revisions` but
 left alone): paragraph-mark revisions (`w:rPr/w:ins` on `w:pPr`), table
 row insertions/deletions (`w:trPr/w:ins`), format-change records
 (`w:rPrChange`, `w:pPrChange`), and moves (`w:moveFrom`/`w:moveTo`).
@@ -64,7 +64,7 @@ Three cooperating pieces:
    w:id="N"`, placed right after the range end; it ties the balloon to
    the location.
 
-`docx_comments.py` behavior:
+`officekit docx docx_comments` behavior:
 
 - **list / delete** always work at the XML level, so they handle files
   from any producer. `anchored_text` is reconstructed by walking each

@@ -2,7 +2,6 @@
 name: local-services-tailnet
 description: "Use when publishing a local service on the tailnet."
 version: 1.0.0
-author: Charles Ponti
 license: MIT
 metadata:
   author: ponti-studios

@@ -10,7 +10,7 @@ metadata:
     tags: [spec, conformance, standards, research, architecture, alignment, rfc2119]
     category: software-development
     related_skills:
-      [grounded-citations, plan-to-tasks, write-docs, deep-repo-code-scan, kernel-audit-trace]
+      [grounded-citations, plan-to-tasks, write-docs, code-cleanup, kernel-audit-trace]
 ---
 
 # Spec conformance alignment

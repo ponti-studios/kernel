@@ -20,7 +20,7 @@ metadata:
         mvp,
         proof-of-concept,
       ]
-    related_skills: [sketch, subagent-driven-development]
+    related_skills: []
 ---
 
 # Spike

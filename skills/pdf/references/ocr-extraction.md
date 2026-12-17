@@ -60,12 +60,12 @@ pip install pymupdf pymupdf4llm
 **Via helper script**:
 
 ```bash
-python scripts/extract_pymupdf.py document.pdf              # Plain text
-python scripts/extract_pymupdf.py document.pdf --markdown    # Markdown
-python scripts/extract_pymupdf.py document.pdf --tables      # Tables
-python scripts/extract_pymupdf.py document.pdf --images out/ # Extract images
-python scripts/extract_pymupdf.py document.pdf --metadata    # Title, author, pages
-python scripts/extract_pymupdf.py document.pdf --pages 0-4   # Specific pages
+officekit pdf extract_pymupdf document.pdf              # Plain text
+officekit pdf extract_pymupdf document.pdf --markdown    # Markdown
+officekit pdf extract_pymupdf document.pdf --tables      # Tables
+officekit pdf extract_pymupdf document.pdf --images out/ # Extract images
+officekit pdf extract_pymupdf document.pdf --metadata    # Title, author, pages
+officekit pdf extract_pymupdf document.pdf --pages 0-4   # Specific pages
 ```
 
 **Inline**:
@@ -85,7 +85,7 @@ for page in doc:
 
 ```bash
 # Check disk space first
-python scripts/extract_marker.py --check
+officekit pdf extract_marker --check
 
 pip install marker-pdf
 ```
@@ -93,11 +93,11 @@ pip install marker-pdf
 **Via helper script**:
 
 ```bash
-python scripts/extract_marker.py document.pdf                # Markdown
-python scripts/extract_marker.py document.pdf --json         # JSON with metadata
-python scripts/extract_marker.py document.pdf --output_dir out/  # Save images
-python scripts/extract_marker.py scanned.pdf                 # Scanned PDF (OCR)
-python scripts/extract_marker.py document.pdf --use_llm      # LLM-boosted accuracy
+officekit pdf extract_marker document.pdf                # Markdown
+officekit pdf extract_marker document.pdf --json         # JSON with metadata
+officekit pdf extract_marker document.pdf --output_dir out/  # Save images
+officekit pdf extract_marker scanned.pdf                 # Scanned PDF (OCR)
+officekit pdf extract_marker document.pdf --use_llm      # LLM-boosted accuracy
 ```
 
 **CLI** (installed with marker-pdf):

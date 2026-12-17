@@ -37,8 +37,8 @@ already has.
 ## Render it
 
 ```bash
-cd ~/.agents/skills/studio-imagegen
-scripts/generate-image.sh --prompt @/tmp/<name>-turnaround.txt \
+cd ~/.agents/skills/generate-image
+./scripts/generate-image.sh --prompt @/tmp/<name>-turnaround.txt \
   --ref bibles/<char>/<ground-truth>.jpg \
   --ref bibles/<char>/identity-plate.webp \
   --ref bibles/<char>/full-body-plate.webp \

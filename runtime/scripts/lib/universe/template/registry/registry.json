@@ -1,0 +1,29 @@
+{
+  "version": 7,
+  "source_of_truth": "bibles/ hold every character fact. This file holds pointers, extraction rules and structured data. Identity blocks carry no outfit sentence; never duplicate block prose.",
+  "delimiter_convention": "Machine markers look like <!-- PROMPT-BLOCK-START: <id> --> and <!-- PROMPT-BLOCK-END: <id> -->. The compiler extracts marker-to-marker and strips the marker lines themselves.",
+  "layout": "Each character lives in its own folder with a bible file (PROMPT.md) and any reference images. Paths in this file are relative to the universe root.",
+  "units": {
+    "height": "cm"
+  },
+  "shared_blocks": {
+    "render_grade_animated": "Replace this with your render grade: style, outlines, shading, composition. The compiler appends it verbatim to every frame."
+  },
+  "characters": {
+    "example-character": {
+      "display_name": "Example Character",
+      "bible": "bibles/example-character/PROMPT.md",
+      "identity_block": {
+        "start_marker": "<!-- PROMPT-BLOCK-START: example-character -->",
+        "end_marker": "<!-- PROMPT-BLOCK-END: example-character -->",
+        "strip_outer_quotes": true
+      },
+      "height_cm": 170,
+      "proportions": "Replace with this character's proportions.",
+      "constants": ["Replace with facts that hold in every outfit."],
+      "reference_images": [],
+      "plates": {},
+      "outfits": {}
+    }
+  }
+}

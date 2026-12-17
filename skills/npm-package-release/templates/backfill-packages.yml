@@ -1,0 +1,62 @@
+# One-off: backfill GitHub Packages with versions that were published elsewhere
+# (npmjs) before a registry migration. Idempotent — versions already on GitHub
+# Packages are skipped. Takes the package name as input so it can be reused per
+# package. Delete the workflow once the registry has the full history.
+name: backfill-packages
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Package name (must be in the org scope)'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+      - name: Authenticate to GitHub Packages
+        env:
+          GH_PACKAGES_TOKEN: ${{ github.token }}
+        run: echo "//npm.pkg.github.com/:_authToken=${GH_PACKAGES_TOKEN}" >> ~/.npmrc
+      - name: Republish source-registry tarballs that GitHub Packages is missing
+        # The input goes through env, not straight into the script text: GitHub
+        # pastes ${{ }} values into the script before bash runs, so a crafted
+        # package name would execute as shell code.
+        env:
+          PKG: ${{ inputs.package }}
+        run: |
+          set -euo pipefail
+          pkg="$PKG"
+          dest="$RUNNER_TEMP/backfill"
+          mkdir -p "$dest"
+          # Sort by version number, not by whatever order npm lists them in.
+          versions=$(npm view "$pkg" versions --json | jq -r '.[]' | sort -V)
+          # npm refuses to move the "latest" dist-tag backwards — historical
+          # versions publish under a "backfill" tag and only the newest version
+          # applies "latest" (which can only move forward).
+          max=$(echo "$versions" | tail -1)
+          for v in $versions; do
+            if npm view "$pkg@$v" version --registry https://npm.pkg.github.com >/dev/null 2>&1; then
+              echo "skip $v (already on GitHub Packages)"
+              continue
+            fi
+            echo "backfilling $v"
+            npm pack "$pkg@$v" --pack-destination "$dest" >/dev/null
+            filename=$(ls "$dest" | grep "$(basename "$pkg" | sed 's/@//' )-$v.tgz$" | head -1)
+            tag=backfill
+            [[ "$v" == "$max" ]] && tag=latest
+            npm publish "$dest/$filename" --registry https://npm.pkg.github.com --tag "$tag"
+            sleep 1
+          done
+          echo "latest dist-tag: $(npm view "$pkg" dist-tags --json --registry https://npm.pkg.github.com | jq -r '.latest')"
+          echo "done: $(npm view "$pkg" versions --json --registry https://npm.pkg.github.com | jq '. | length') versions on GitHub Packages"

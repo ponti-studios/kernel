@@ -2,7 +2,7 @@
 name: tanstack-start-shadcn
 description: "TanStack Start + shadcn/ui setup. Use for React web apps."
 version: 1.0.0
-author: Charles Ponti, Hermes Agent
+author: Hermes Agent
 license: MIT
 platforms: [macos, linux]
 metadata:
