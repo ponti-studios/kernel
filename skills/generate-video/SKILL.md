@@ -66,6 +66,12 @@ studio video timings --scenes scenes.json --voiceover ~/Documents/studio/output/
 # 3. keyframes — dry run by default; --yes generates stills, one per scene
 studio video keyframes --scenes scenes.timed.json --out ~/Documents/studio/output/keyframes
 studio video keyframes --scenes scenes.timed.json --out ~/Documents/studio/output/keyframes --yes
+# keyframes run a promise pool (default 4); 1 is the old sequential loop
+studio video keyframes --scenes scenes.timed.json --out ~/Documents/studio/output/keyframes --yes --concurrency 4
+# opt in to cached JPEG reference plates (≤1024px, quality 88)
+studio video keyframes --scenes scenes.timed.json --out ~/Documents/studio/output/keyframes --yes --stage-refs
+# explicitly keep full-size references
+studio video keyframes --scenes scenes.timed.json --out ~/Documents/studio/output/keyframes --yes --no-stage-refs
 
 # 4. watch and approve the free animatic before buying motion
 studio video animatic --scenes scenes.timed.json --keyframes keyframes/ \
@@ -166,8 +172,9 @@ Seedance bills per token; until a reliable estimate is supported, paid submissio
 ## Configuration
 
 Provider modules and schemas are bundled; no Studio checkout or dist-module
-path overrides are required. Everything is set in `~/.studio/config.yml`;
-environment variables are not read.
+path overrides are required. Settings live in `~/.studio/config.yml`; the two
+documented rollback knobs stay environment-driven: `STUDIO_LEGS=off` turns
+retries off and `STUDIO_STAGE_DIR` overrides `stage_dir`.
 
 | Key                  | Used for                                           |
 | -------------------- | -------------------------------------------------- |
@@ -180,6 +187,15 @@ environment variables are not read.
 | `output_dir`         | generated media when `--out` is omitted            |
 | `video_runs_dir`     | folder for `video-runs.jsonl`                      |
 | `caption_font`       | font file for captions                             |
+| `stage_dir`          | staged reference cache (default `~/.cache/studio/refs/`) |
+
+Keyframes retry once after 750ms on a network error, HTTP 429 or HTTP 5xx (never
+402, 400/401/403/404, malformed responses or empty bytes). Each record and
+usage-log entry carries `attempts`. Reference staging is opt-in with
+`--stage-refs`, content-keyed by file bytes and staging parameters; without
+`sharp` or ImageMagick the original bytes are sent and the run prints
+`staged: passthrough`. `--no-stage-refs` permanently selects full-size
+references.
 
 ## Pitfalls
 

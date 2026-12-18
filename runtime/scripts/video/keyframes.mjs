@@ -167,8 +167,9 @@ mkdirSync(outDir, { recursive: true });
 const image = new OpenRouterImageModel(apiKey(), model);
 const started = Date.now();
 const calls = [];
+const ledgerJobs = [];
 const executor = new BatchExecutor({ concurrency });
-const stager = values["stage-refs"] ? new RefStager() : null;
+const stager = values["stage-refs"] && !values["no-stage-refs"] ? new RefStager() : null;
 const results = await executor.run(selected, async (scene) => {
   const file = join(outDir, `${scene.id}.png`);
   try {
@@ -212,34 +213,23 @@ const results = await executor.run(selected, async (scene) => {
       });
     } catch (err) {
       // a refused or filtered render can still be billed, so it goes in the books too
-      await recordImageCall({ ...call, ok: false, error: err, latencyMs: Date.now() - submitted });
+      ledgerJobs.push({
+        call: { ...call, ok: false, error: err, latencyMs: Date.now() - submitted },
+      });
       throw err;
     }
     const latencyMs = Date.now() - submitted;
-    let written;
-    let costUsd;
-    let recorded;
-    // The call is paid for as soon as it returns, so it is recorded even if saving fails.
+    // Deliver-first: bytes land in the file before anything books the spend.
+    let writeError;
     try {
       writeFileSync(file, res.bytes);
-      written = file;
-    } finally {
-      const cost = await imageCost(res, (generationId) => image.generationCost(generationId)).catch(
-        () => ({}),
-      );
-      costUsd = cost.totalCost;
-      recorded = await recordImageCall({
-        ...call,
-        latencyMs,
-        requestId: res.generationId,
-        costUsd,
-        costBasis:
-          res.usage?.costUsd !== undefined
-            ? "provider response usage.cost"
-            : "provider generation record",
-        outputPath: written,
-      });
+    } catch (err) {
+      writeError = err;
     }
+    const cost = await imageCost(res, (generationId) => image.generationCost(generationId)).catch(
+      () => ({}),
+    );
+    const costUsd = cost.totalCost;
     const record = {
       id: scene.id,
       output: file,
@@ -251,8 +241,23 @@ const results = await executor.run(selected, async (scene) => {
       aspect: scene.aspect,
       spec: scene.specPath ?? null,
       promptSha256,
-      ledger_event_id: recorded?.eventId ?? null,
+      ledger_event_id: null,
     };
+    ledgerJobs.push({
+      call: {
+        ...call,
+        latencyMs,
+        requestId: res.generationId,
+        costUsd,
+        costBasis:
+          res.usage?.costUsd !== undefined
+            ? "provider response usage.cost"
+            : "provider generation record",
+        outputPath: writeError ? null : file,
+      },
+      record,
+    });
+    if (writeError) throw writeError;
     calls.push(record);
     console.log(
       `  ${scene.id}: ${record.bytes} bytes${costUsd === undefined ? " (unpriced)" : ` — $${costUsd.toFixed(4)}`} (attempts ${record.attempts})`,
@@ -269,29 +274,42 @@ const failures = results.failed.map(
   ({ job, error }) => `${job.id}: ${error.message} (attempts ${error.attempts ?? 1})`,
 );
 
-mkdirSync(USAGE_DIR, { recursive: true });
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const logPath = join(USAGE_DIR, `${stamp}-videogen-keyframes.json`);
 const reported = calls.filter((c) => c.costUsd !== undefined);
-writeFileSync(
-  logPath,
-  JSON.stringify(
-    {
-      kind: "videogen-keyframes",
-      model,
-      shape: { aspect: values.aspect, resolution: values.resolution },
-      scenes: calls,
-      failed: failures,
-      // Absent cost is unpriced, never zero.
-      cost_usd_reported: reported.length ? reported.reduce((a, c) => a + c.costUsd, 0) : null,
-      unpriced: calls.length - reported.length,
-      scene_file: values.scenes,
-      seconds: (Date.now() - started) / 1000,
-    },
-    null,
-    2,
-  ),
-);
+const logBody = () => ({
+  kind: "videogen-keyframes",
+  model,
+  shape: { aspect: values.aspect, resolution: values.resolution },
+  scenes: calls,
+  failed: failures,
+  // Absent cost is unpriced, never zero.
+  cost_usd_reported: reported.length ? reported.reduce((a, c) => a + c.costUsd, 0) : null,
+  unpriced: calls.length - reported.length,
+  scene_file: values.scenes,
+  seconds: (Date.now() - started) / 1000,
+});
+let usageLogged = false;
+try {
+  mkdirSync(USAGE_DIR, { recursive: true });
+  writeFileSync(logPath, JSON.stringify(logBody(), null, 2));
+  usageLogged = true;
+} finally {
+  // Ledger last, after every file and usage log is already on disk — but still
+  // flushed if usage logging throws, so paid calls never lose their records.
+  // The bridge reports a ledger failure and returns null; it never blocks delivery.
+  for (const job of ledgerJobs) {
+    try {
+      const recorded = await recordImageCall(job.call);
+      if (job.record) job.record.ledger_event_id = recorded?.eventId ?? null;
+    } catch (err) {
+      console.error(`ledger: ${err instanceof Error ? err.message : err}`);
+    }
+  }
+  if (usageLogged && ledgerJobs.some((job) => job.record)) {
+    writeFileSync(logPath, JSON.stringify(logBody(), null, 2));
+  }
+}
 
 console.log(`\ngenerated: ${calls.length}/${selected.length}`);
 if (reported.length)

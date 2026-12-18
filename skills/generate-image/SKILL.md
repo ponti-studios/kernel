@@ -98,8 +98,9 @@ Check the key before a batch:
 ## Configuration
 
 Provider modules and schemas are bundled; no Studio checkout or dist-module
-path overrides are required. Everything is set in `~/.studio/config.yml`;
-environment variables are not read.
+path overrides are required. Settings live in `~/.studio/config.yml`; the two
+documented rollback knobs stay environment-driven: `STUDIO_LEGS=off` turns
+retries off and `STUDIO_STAGE_DIR` overrides `stage_dir`.
 
 | Key | Used for |
 | --- | --- |
@@ -110,15 +111,26 @@ environment variables are not read.
 | `model_image` | image model |
 | `stage_dir` | staged reference cache (default `~/.cache/studio/refs/`) |
 
-Reference staging is opt-in with `--stage-refs` for `generate-image`; it caches
-by file content and staging parameters. If neither `sharp` nor ImageMagick is
-available, the original bytes are sent and each run reports `staged: passthrough`.
+Reference staging is opt-in with `--stage-refs` for `generate-image` and
+`keyframes`; it caches by file content and staging parameters. If neither
+`sharp` nor ImageMagick is available, the original bytes are sent and each run
+reports `staged: passthrough`.
 Keep staging opt-in until a staged/full-size canon frame has been compared.
 `--no-stage-refs` explicitly selects full-size references and cannot be combined
 with `--stage-refs`.
 `check-imagegen --specs` accepts either a JSON array of spec paths or one path
 per line. It compiles each spec, checks its references and requested aspect and
 resolution, and fetches model capabilities once for the batch.
+
+## Transport semantics
+
+The provider retries once, after 750ms, and only on a network error, HTTP 429 or
+HTTP 5xx. `402` (credits), `400/401/403/404`, a malformed response and empty
+image bytes fail immediately with their typed error. Every record and usage log
+carries `attempts`, so a recovered retry is visible rather than folklore.
+`STUDIO_LEGS=off` disables the retry for a run. The same table is pinned in
+`runtime/test/fixtures/openrouter-image-contract.json`, which the provider
+tests assert against.
 
 Scene-based video keyframes are orchestrated by
 generate-video (`../generate-video/SKILL.md`); this skill owns generic still

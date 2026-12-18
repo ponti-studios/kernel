@@ -21,6 +21,11 @@ function scripts(dir) {
 
 const roots = [core];
 
+// Two documented rollback knobs stay environment-driven because a run needs
+// them without editing ~/.studio/config.yml: STUDIO_LEGS=off turns retries off,
+// STUDIO_STAGE_DIR points the reference cache somewhere else.
+const ROLLBACK_ENV = /process\.env\.(STUDIO_LEGS|STUDIO_STAGE_DIR)\b/;
+
 test("no script reads a STUDIO_ or OPENROUTER_ environment variable", () => {
   const files = roots.flatMap(scripts);
   assert.ok(files.length > 50, `scan matched only ${files.length} scripts — layout changed?`);
@@ -29,6 +34,7 @@ test("no script reads a STUDIO_ or OPENROUTER_ environment variable", () => {
       .split("\n")
       .map((line, i) => [line, `${relative(parent, path)}:${i + 1}`])
       .filter(([line]) => /process\.env(\.|\[["'`])(STUDIO_|OPENROUTER_)/.test(line))
+      .filter(([line]) => !ROLLBACK_ENV.test(line))
       .map(([, where]) => where),
   );
   assert.deepEqual(offenders, []);

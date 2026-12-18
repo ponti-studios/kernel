@@ -13,6 +13,7 @@ Written next to the image as `<name>.json`:
 | `model`                                                           | the model actually used                                                  |
 | `aspect_ratio`, `resolution_requested`, `format_returned`, `mime` | request vs reality                                                       |
 | `generation_id`                                                   | provider id (not usable for cost lookup — see below)                     |
+| `attempts`                                                        | transport attempts; `2` means one retry recovered the render             |
 | `bytes`, `cost_usd`, `cost_source`, `image_tokens`, `tokens`      | output size and the response's `usage` block; `null` when it had none    |
 
 For a verbatim `--prompt` run the sidecar keeps `prompt_sha256` and the request
