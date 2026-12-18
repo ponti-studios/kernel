@@ -274,7 +274,6 @@ const failures = results.failed.map(
   ({ job, error }) => `${job.id}: ${error.message} (attempts ${error.attempts ?? 1})`,
 );
 
-mkdirSync(USAGE_DIR, { recursive: true });
 const stamp = new Date().toISOString().replace(/[:.]/g, "-");
 const logPath = join(USAGE_DIR, `${stamp}-videogen-keyframes.json`);
 const reported = calls.filter((c) => c.costUsd !== undefined);
@@ -290,20 +289,26 @@ const logBody = () => ({
   scene_file: values.scenes,
   seconds: (Date.now() - started) / 1000,
 });
-writeFileSync(logPath, JSON.stringify(logBody(), null, 2));
-
-// Ledger last, after every file and usage log is already on disk. The bridge
-// reports a ledger failure and returns null; it never blocks delivery.
-for (const job of ledgerJobs) {
-  try {
-    const recorded = await recordImageCall(job.call);
-    if (job.record) job.record.ledger_event_id = recorded?.eventId ?? null;
-  } catch (err) {
-    console.error(`ledger: ${err instanceof Error ? err.message : err}`);
-  }
-}
-if (ledgerJobs.some((job) => job.record)) {
+let usageLogged = false;
+try {
+  mkdirSync(USAGE_DIR, { recursive: true });
   writeFileSync(logPath, JSON.stringify(logBody(), null, 2));
+  usageLogged = true;
+} finally {
+  // Ledger last, after every file and usage log is already on disk — but still
+  // flushed if usage logging throws, so paid calls never lose their records.
+  // The bridge reports a ledger failure and returns null; it never blocks delivery.
+  for (const job of ledgerJobs) {
+    try {
+      const recorded = await recordImageCall(job.call);
+      if (job.record) job.record.ledger_event_id = recorded?.eventId ?? null;
+    } catch (err) {
+      console.error(`ledger: ${err instanceof Error ? err.message : err}`);
+    }
+  }
+  if (usageLogged && ledgerJobs.some((job) => job.record)) {
+    writeFileSync(logPath, JSON.stringify(logBody(), null, 2));
+  }
 }
 
 console.log(`\ngenerated: ${calls.length}/${selected.length}`);

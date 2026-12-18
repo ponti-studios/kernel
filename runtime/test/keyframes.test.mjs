@@ -158,6 +158,33 @@ describe("keyframes batch CLI", () => {
     assert.match(result.stderr, /ledger:/);
   });
 
+  it("flushes queued ledger events even when usage logging fails", async () => {
+    const f = await fixture([scene("one")]);
+    // A regular file where the usage directory should be makes usage logging fail
+    // after the image is written. The paid call still needs its ledger event.
+    const blocked = join(f.dir, "not-a-usage-dir");
+    await writeFileSync(blocked, "x");
+    const home = configHome(f.dir, {
+      openrouter_api_key: "test-key",
+      ledger_root: join(f.dir, "ledger-blocked-usage"),
+      usage_dir: blocked,
+    });
+    const result = run(f, ["--scenes", f.scenesPath, "--out", f.out, "--yes"], { HOME: home });
+    assert.notEqual(result.status, 0);
+    assert.equal((await readFile(join(f.out, "one.png"))).length, 3);
+    const db = new DatabaseSync(join(f.dir, "ledger-blocked-usage", "ai.db"));
+    try {
+      const events = db.prepare("select body from ledger_events order by seq").all();
+      assert.equal(events.length, 1);
+      const event = JSON.parse(events[0].body);
+      assert.equal(event.tool, "studio-videogen");
+      assert.equal(event.stage, "render");
+      assert.equal(event.status, "succeeded");
+    } finally {
+      db.close();
+    }
+  });
+
   it("stages references only with --stage-refs", async () => {
     const dir = mkdtempSync(join(tmpdir(), "keyframes-stage-"));
     tempDirs.push(dir);
